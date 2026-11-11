@@ -48,16 +48,6 @@
                 ];
             @endphp
 
-            <!-- Officer Role & Scope Clearance Card -->
-            <div class="sidebar-officer-card">
-                <div class="officer-card-header">
-                    <span class="officer-card-role">{{ $u->role_label }}</span>
-                    <span class="officer-card-dot" title="Authorized System Node"></span>
-                </div>
-                <div class="officer-card-agency">{{ $u->institution ?? 'Uganda Prisons Service' }}</div>
-                <div class="officer-card-scope">{{ $scopeLabels[$role] ?? 'Operational Clearance' }}</div>
-            </div>
-
             <div class="sidebar-scroll">
                 <!-- Group 1: Core Operations -->
                 <div>
@@ -226,8 +216,18 @@
             </div>
 
             <div class="sidebar-footer">
-                <span>MUBS BBC 2026</span>
-                <span style="color: #10b981;">● Online</span>
+                <div class="sidebar-officer-badge">
+                    <div class="officer-badge-top">
+                        <span class="officer-badge-role">{{ $u->role_label }}</span>
+                        <span class="officer-badge-dot" title="Authorized System Node"></span>
+                    </div>
+                    <div class="officer-badge-agency">{{ $u->institution ?? 'Uganda Prisons Service' }}</div>
+                    <div class="officer-badge-scope">{{ $scopeLabels[$role] ?? 'Operational Clearance' }}</div>
+                </div>
+                <div class="sidebar-footer-bottom">
+                    <span>MUBS BBC 2026</span>
+                    <span style="color: #10b981;">● Online</span>
+                </div>
             </div>
         </aside>
 

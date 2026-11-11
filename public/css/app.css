@@ -180,65 +180,6 @@ html, body {
     text-overflow: ellipsis;
 }
 
-/* Officer Clearance Context Card */
-.sidebar-officer-card {
-    margin: 10px 10px 14px;
-    padding: 9px 12px;
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: var(--radius-sm);
-}
-
-.officer-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    margin-bottom: 2px;
-}
-
-.officer-card-role {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #facc15;
-    letter-spacing: 0.2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.officer-card-dot {
-    width: 7px;
-    height: 7px;
-    background: #10b981;
-    border-radius: 50%;
-    flex-shrink: 0;
-    box-shadow: 0 0 6px #10b981;
-}
-
-.officer-card-agency {
-    font-size: 10px;
-    color: #ffffff;
-    opacity: 0.9;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.officer-card-scope {
-    font-size: 9px;
-    color: #f3e8ff;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-weight: 600;
-    margin-top: 5px;
-    padding-top: 4px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
 .sidebar-close-btn {
     display: none;
     background: transparent;
@@ -380,14 +321,80 @@ html, body {
 }
 
 .sidebar-footer {
-    padding: 12px 16px;
+    padding: 10px 12px;
     background-color: #4a0e4e;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.sidebar-officer-badge {
+    padding: 7px 10px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.officer-badge-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 6px;
+}
+
+.officer-badge-role {
+    font-size: 11px;
+    font-weight: 700;
+    color: #facc15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.officer-badge-dot {
+    width: 6px;
+    height: 6px;
+    background: #10b981;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 5px #10b981;
+}
+
+.officer-badge-agency {
+    font-size: 9.5px;
+    color: #ffffff;
+    opacity: 0.9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.officer-badge-scope {
+    font-size: 8.5px;
+    color: #e9d5ff;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 600;
+    margin-top: 3px;
+    padding-top: 3px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.65);
+    padding: 0 2px;
 }
 
 /* ==========================================================================
