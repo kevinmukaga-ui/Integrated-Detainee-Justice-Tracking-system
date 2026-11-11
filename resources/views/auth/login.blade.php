@@ -130,23 +130,23 @@
             padding-right: 18px; /* account for right slant */
         }
 
-        .hero-crest-circle {
-            width: 76px;
-            height: 76px;
+        .hero-crest-wrap {
             margin: 0 auto 12px;
-            background-color: #38083c; /* Solid flat color */
-            border: 2px solid #facc15; /* Judicial Gold border */
-            border-radius: 50%;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
         }
 
         .hero-crest-img {
-            width: 54px;
-            height: 54px;
+            width: 78px;
+            height: 78px;
             object-fit: contain;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+            transition: transform 0.2s ease;
+        }
+
+        .hero-crest-img:hover {
+            transform: scale(1.04);
         }
 
         .hero-system-title {
@@ -523,16 +523,14 @@
                 text-align: left;
             }
 
-            .hero-crest-circle {
-                width: 44px;
-                height: 44px;
+            .hero-crest-wrap {
                 margin: 0;
                 flex-shrink: 0;
             }
 
             .hero-crest-img {
-                width: 32px;
-                height: 32px;
+                width: 44px;
+                height: 44px;
             }
 
             .hero-system-title {
@@ -622,7 +620,7 @@
 
             <!-- Centerpiece Branding: IDJTS Luzira -->
             <div class="hero-centerpiece">
-                <div class="hero-crest-circle">
+                <div class="hero-crest-wrap">
                     <img src="{{ asset('images/judiciary-logo.png') }}" alt="Judiciary Emblem" class="hero-crest-img">
                 </div>
                 <div>
