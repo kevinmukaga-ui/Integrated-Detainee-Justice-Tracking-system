@@ -126,7 +126,7 @@
 
     <!-- MODAL: Log Court Appearance Outcome & Adjournment -->
     <div class="modal-overlay" id="modalOutcome">
-        <div class="modal-box">
+        <div class="modal-box modal-lg">
             <div class="modal-header">
                 <h3>Record Court Hearing Outcome</h3>
                 <button onclick="closeModal('modalOutcome')" class="modal-close">&times;</button>

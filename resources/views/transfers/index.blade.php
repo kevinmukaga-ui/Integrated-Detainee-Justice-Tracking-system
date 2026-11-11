@@ -111,7 +111,7 @@
 
     <!-- MODAL: New Transfer Request -->
     <div class="modal-overlay" id="modalNewTransfer">
-        <div class="modal-box">
+        <div class="modal-box modal-lg">
             <div class="modal-header">
                 <h3>Request Inter-Station Transfer</h3>
                 <button onclick="closeModal('modalNewTransfer')" class="modal-close">&times;</button>
@@ -119,58 +119,66 @@
             <form action="{{ route('transfers.store') }}" method="POST">
                 @csrf
                 <div class="modal-body">
-                    <div class="form-group">
-                        <label for="detainee_id">Select Detainee <span style="color: red;">*</span></label>
-                        <select name="detainee_id" id="detainee_id" class="form-control" required onchange="updateOriginStation(this)">
-                            <option value="">-- Choose detainee --</option>
-                            @foreach($detainees as $d)
-                                <option value="{{ $d->id }}" data-station-id="{{ $d->station_id }}" data-station-name="{{ $d->station->name }}">
-                                    {{ $d->full_name }} ({{ $d->prison_number }}) - At {{ $d->station->code }}
-                                </option>
-                            @endforeach
-                        </select>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="detainee_id">Select Detainee <span style="color: red;">*</span></label>
+                            <select name="detainee_id" id="detainee_id" class="form-control" required onchange="updateOriginStation(this)">
+                                <option value="">-- Choose detainee --</option>
+                                @foreach($detainees as $d)
+                                    <option value="{{ $d->id }}" data-station-id="{{ $d->station_id }}" data-station-name="{{ $d->station->name }}">
+                                        {{ $d->full_name }} ({{ $d->prison_number }}) - At {{ $d->station->code }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Current Station</label>
+                            <input type="text" id="origin_station_display" class="form-control" disabled placeholder="Select detainee first">
+                        </div>
                     </div>
 
                     <input type="hidden" name="from_station_id" id="from_station_id">
 
-                    <div class="form-group">
-                        <label>Current Station</label>
-                        <input type="text" id="origin_station_display" class="form-control" disabled placeholder="Select detainee first">
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="to_station_id">Destination Station <span style="color: red;">*</span></label>
+                            <select name="to_station_id" id="to_station_id" class="form-control" required>
+                                @foreach($stations as $s)
+                                    <option value="{{ $s->id }}">{{ $s->name }} ({{ $s->code }})</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transfer_date">Transfer Date <span style="color: red;">*</span></label>
+                            <input type="date" name="transfer_date" id="transfer_date" class="form-control" required value="{{ date('Y-m-d') }}">
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="to_station_id">Destination Station <span style="color: red;">*</span></label>
-                        <select name="to_station_id" id="to_station_id" class="form-control" required>
-                            @foreach($stations as $s)
-                                <option value="{{ $s->id }}">{{ $s->name }} ({{ $s->code }})</option>
-                            @endforeach
-                        </select>
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="transfer_reason">Transfer Reason <span style="color: red;">*</span></label>
+                            <select name="transfer_reason" id="transfer_reason" class="form-control" required>
+                                <option value="Security Re-classification (Capital Committal)">Security Re-classification (Capital Committal)</option>
+                                <option value="Medical Referral / Hospital Ward Placement">Medical Referral / Hospital Ward Placement</option>
+                                <option value="Court Proximity & Escort Logistics">Court Proximity & Escort Logistics</option>
+                                <option value="De-congestion of Cell Blocks">De-congestion of Cell Blocks</option>
+                                <option value="Disciplinary Transfer">Disciplinary Transfer</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="authorized_by">Authorizing Officer <span style="color: red;">*</span></label>
+                            <input type="text" name="authorized_by" id="authorized_by" class="form-control" required value="Commissioner of Prisons (Custodial)">
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="transfer_date">Transfer Date <span style="color: red;">*</span></label>
-                        <input type="date" name="transfer_date" id="transfer_date" class="form-control" required value="{{ date('Y-m-d') }}">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="transfer_reason">Transfer Reason <span style="color: red;">*</span></label>
-                        <select name="transfer_reason" id="transfer_reason" class="form-control" required>
-                            <option value="Security Re-classification (Capital Committal)">Security Re-classification (Capital Committal)</option>
-                            <option value="Medical Referral / Hospital Ward Placement">Medical Referral / Hospital Ward Placement</option>
-                            <option value="Court Proximity & Escort Logistics">Court Proximity & Escort Logistics</option>
-                            <option value="De-congestion of Cell Blocks">De-congestion of Cell Blocks</option>
-                            <option value="Disciplinary Transfer">Disciplinary Transfer</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="authorized_by">Authorizing Officer <span style="color: red;">*</span></label>
-                        <input type="text" name="authorized_by" id="authorized_by" class="form-control" required value="Commissioner of Prisons (Custodial)">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="escort_officer_name">Escort Officer Assigned</label>
-                        <input type="text" name="escort_officer_name" id="escort_officer_name" class="form-control" placeholder="e.g. Principal Officer II James Mukasa">
+                    <div class="form-row-1" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="escort_officer_name">Escort Officer Assigned</label>
+                            <input type="text" name="escort_officer_name" id="escort_officer_name" class="form-control" placeholder="e.g. Principal Officer II James Mukasa">
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">

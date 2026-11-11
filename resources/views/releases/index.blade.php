@@ -82,7 +82,7 @@
 
     <!-- MODAL: Issue Discharge Warrant -->
     <div class="modal-overlay" id="modalNewRelease">
-        <div class="modal-box">
+        <div class="modal-box modal-lg">
             <div class="modal-header">
                 <h3>Execute Discharge / Release Warrant</h3>
                 <button onclick="closeModal('modalNewRelease')" class="modal-close">&times;</button>
@@ -90,52 +90,60 @@
             <form action="{{ route('releases.store') }}" method="POST">
                 @csrf
                 <div class="modal-body">
-                    <div class="form-group">
-                        <label for="detainee_id">Select Detainee in Custody <span style="color: red;">*</span></label>
-                        <select name="detainee_id" id="detainee_id" class="form-control" required>
-                            <option value="">-- Choose active detainee --</option>
-                            @foreach($detainees as $d)
-                                <option value="{{ $d->id }}">
-                                    {{ $d->full_name }} ({{ $d->prison_number }}) - At {{ $d->station->code }} [{{ $d->custody_status }}]
-                                </option>
-                            @endforeach
-                        </select>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="detainee_id">Select Detainee in Custody <span style="color: red;">*</span></label>
+                            <select name="detainee_id" id="detainee_id" class="form-control" required>
+                                <option value="">-- Choose active detainee --</option>
+                                @foreach($detainees as $d)
+                                    <option value="{{ $d->id }}">
+                                        {{ $d->full_name }} ({{ $d->prison_number }}) - At {{ $d->station->code }} [{{ $d->custody_status }}]
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="release_type">Discharge Order Type <span style="color: red;">*</span></label>
+                            <select name="release_type" id="release_type" class="form-control" required>
+                                <option value="Bail Granted (Article 23(6) Compliance)">Bail Granted (Article 23(6) Compliance)</option>
+                                <option value="Acquitted by Court">Acquitted by Court</option>
+                                <option value="Charges Dismissed / Nolle Prosequi">Charges Dismissed / Nolle Prosequi</option>
+                                <option value="Sentence Served Fully">Sentence Served Fully</option>
+                                <option value="Presidential Pardon / Prerogative of Mercy">Presidential Pardon / Prerogative of Mercy</option>
+                            </select>
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="release_type">Discharge Order Type <span style="color: red;">*</span></label>
-                        <select name="release_type" id="release_type" class="form-control" required>
-                            <option value="Bail Granted (Article 23(6) Compliance)">Bail Granted (Article 23(6) Compliance)</option>
-                            <option value="Acquitted by Court">Acquitted by Court</option>
-                            <option value="Charges Dismissed / Nolle Prosequi">Charges Dismissed / Nolle Prosequi</option>
-                            <option value="Sentence Served Fully">Sentence Served Fully</option>
-                            <option value="Presidential Pardon / Prerogative of Mercy">Presidential Pardon / Prerogative of Mercy</option>
-                        </select>
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="release_warrant_number">Court Release Warrant Number <span style="color: red;">*</span></label>
+                            <input type="text" name="release_warrant_number" id="release_warrant_number" class="form-control" required placeholder="e.g. REL-BGR-2026-942">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="issuing_court">Issuing Court Authority <span style="color: red;">*</span></label>
+                            <input type="text" name="issuing_court" id="issuing_court" class="form-control" required value="Buganda Road Chief Magistrate's Court">
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="release_warrant_number">Court Release Warrant Number <span style="color: red;">*</span></label>
-                        <input type="text" name="release_warrant_number" id="release_warrant_number" class="form-control" required placeholder="e.g. REL-BGR-2026-942">
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="release_date">Discharge Date <span style="color: red;">*</span></label>
+                            <input type="date" name="release_date" id="release_date" class="form-control" required value="{{ date('Y-m-d') }}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="verified_by_officer">Verifying Officer <span style="color: red;">*</span></label>
+                            <input type="text" name="verified_by_officer" id="verified_by_officer" class="form-control" required value="{{ auth()->user()->name }}">
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="issuing_court">Issuing Court Authority <span style="color: red;">*</span></label>
-                        <input type="text" name="issuing_court" id="issuing_court" class="form-control" required value="Buganda Road Chief Magistrate's Court">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="release_date">Discharge Date <span style="color: red;">*</span></label>
-                        <input type="date" name="release_date" id="release_date" class="form-control" required value="{{ date('Y-m-d') }}">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="verified_by_officer">Verifying Officer <span style="color: red;">*</span></label>
-                        <input type="text" name="verified_by_officer" id="verified_by_officer" class="form-control" required value="{{ auth()->user()->name }}">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="discharge_notes">Discharge Remarks & Handover Notes</label>
-                        <textarea name="discharge_notes" id="discharge_notes" class="form-control" placeholder="Property returned, bail conditions verified with court registry..."></textarea>
+                    <div class="form-row-1" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="discharge_notes">Discharge Remarks & Handover Notes</label>
+                            <textarea name="discharge_notes" id="discharge_notes" class="form-control" placeholder="Property returned, bail conditions verified with court registry..."></textarea>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">

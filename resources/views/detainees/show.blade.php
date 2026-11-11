@@ -333,7 +333,7 @@
 
     <!-- MODAL 1: Schedule Court Appearance -->
     <div class="modal-overlay" id="modalScheduleAppearance">
-        <div class="modal-box">
+        <div class="modal-box modal-lg">
             <div class="modal-header">
                 <h3>Schedule Court Appearance</h3>
                 <button onclick="closeModal('modalScheduleAppearance')" class="modal-close">&times;</button>
@@ -401,7 +401,7 @@
 
     <!-- MODAL 2: Link Existing Court Case -->
     <div class="modal-overlay" id="modalLinkCase">
-        <div class="modal-box">
+        <div class="modal-box modal-lg">
             <div class="modal-header">
                 <h3>Link Court Case to Docket</h3>
                 <button onclick="closeModal('modalLinkCase')" class="modal-close">&times;</button>
@@ -409,35 +409,39 @@
             <form action="{{ route('detainees.attach-case', $detainee) }}" method="POST">
                 @csrf
                 <div class="modal-body">
-                    <div class="form-group">
-                        <label for="link_court_case_id">Select Court Case <span style="color: red;">*</span></label>
-                        <select name="court_case_id" id="link_court_case_id" class="form-control" required>
-                            @forelse($availableCases as $ac)
-                                <option value="{{ $ac->id }}">{{ $ac->case_number }} - {{ $ac->charge_title }} ({{ $ac->court_name }})</option>
-                            @empty
-                                <option value="" disabled>No unlinked court cases available. Create one first.</option>
-                            @endforelse
-                        </select>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="link_court_case_id">Select Court Case <span style="color: red;">*</span></label>
+                            <select name="court_case_id" id="link_court_case_id" class="form-control" required>
+                                @forelse($availableCases as $ac)
+                                    <option value="{{ $ac->id }}">{{ $ac->case_number }} - {{ $ac->charge_title }} ({{ $ac->court_name }})</option>
+                                @empty
+                                    <option value="" disabled>No unlinked court cases available. Create one first.</option>
+                                @endforelse
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="link_plea">Plea Entered <span style="color: red;">*</span></label>
+                            <select name="plea" id="link_plea" class="form-control" required>
+                                <option value="Not Taken">Not Taken</option>
+                                <option value="Not Guilty">Not Guilty</option>
+                                <option value="Guilty">Guilty</option>
+                                <option value="Reserved">Reserved</option>
+                            </select>
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="link_plea">Plea Entered <span style="color: red;">*</span></label>
-                        <select name="plea" id="link_plea" class="form-control" required>
-                            <option value="Not Taken">Not Taken</option>
-                            <option value="Not Guilty">Not Guilty</option>
-                            <option value="Guilty">Guilty</option>
-                            <option value="Reserved">Reserved</option>
-                        </select>
-                    </div>
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="link_remand_date">Remand Date <span style="color: red;">*</span></label>
+                            <input type="date" name="remand_date" id="link_remand_date" class="form-control" required value="{{ date('Y-m-d') }}">
+                        </div>
 
-                    <div class="form-group">
-                        <label for="link_remand_date">Remand Date <span style="color: red;">*</span></label>
-                        <input type="date" name="remand_date" id="link_remand_date" class="form-control" required value="{{ date('Y-m-d') }}">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="link_remand_warrant">Remand Warrant Number</label>
-                        <input type="text" name="remand_warrant_number" id="link_remand_warrant" class="form-control" placeholder="e.g. WAR-BGR-2026-904">
+                        <div class="form-group">
+                            <label for="link_remand_warrant">Remand Warrant Number</label>
+                            <input type="text" name="remand_warrant_number" id="link_remand_warrant" class="form-control" placeholder="e.g. WAR-BGR-2026-904">
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -450,7 +454,7 @@
 
     <!-- MODAL 3: Inter-Station Transfer -->
     <div class="modal-overlay" id="modalTransfer">
-        <div class="modal-box">
+        <div class="modal-box modal-lg">
             <div class="modal-header">
                 <h3>Request Inter-Station Transfer</h3>
                 <button onclick="closeModal('modalTransfer')" class="modal-close">&times;</button>
@@ -460,44 +464,50 @@
                 <input type="hidden" name="detainee_id" value="{{ $detainee->id }}">
                 <input type="hidden" name="from_station_id" value="{{ $detainee->station_id }}">
                 <div class="modal-body">
-                    <div class="form-group">
-                        <label>Current Station</label>
-                        <input type="text" class="form-control" value="{{ $detainee->station->name }}" disabled>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>Current Station</label>
+                            <input type="text" class="form-control" value="{{ $detainee->station->name }}" disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="to_station_id">Destination Facility Station <span style="color: red;">*</span></label>
+                            <select name="to_station_id" id="to_station_id" class="form-control" required>
+                                @foreach($stations as $s)
+                                    <option value="{{ $s->id }}">{{ $s->name }} ({{ $s->code }})</option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="to_station_id">Destination Facility Station <span style="color: red;">*</span></label>
-                        <select name="to_station_id" id="to_station_id" class="form-control" required>
-                            @foreach($stations as $s)
-                                <option value="{{ $s->id }}">{{ $s->name }} ({{ $s->code }})</option>
-                            @endforeach
-                        </select>
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="transfer_date">Transfer Date <span style="color: red;">*</span></label>
+                            <input type="date" name="transfer_date" id="transfer_date" class="form-control" required value="{{ date('Y-m-d') }}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transfer_reason">Transfer Justification <span style="color: red;">*</span></label>
+                            <select name="transfer_reason" id="transfer_reason" class="form-control" required>
+                                <option value="Security Re-classification (Capital Committal)">Security Re-classification (Capital Committal)</option>
+                                <option value="Medical Referral / Hospital Ward Placement">Medical Referral / Hospital Ward Placement</option>
+                                <option value="Court Proximity & Escort Logistics">Court Proximity & Escort Logistics</option>
+                                <option value="De-congestion of Cell Blocks">De-congestion of Cell Blocks</option>
+                                <option value="Disciplinary Transfer">Disciplinary Transfer</option>
+                            </select>
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="transfer_date">Transfer Date <span style="color: red;">*</span></label>
-                        <input type="date" name="transfer_date" id="transfer_date" class="form-control" required value="{{ date('Y-m-d') }}">
-                    </div>
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="authorized_by">Authorizing Official <span style="color: red;">*</span></label>
+                            <input type="text" name="authorized_by" id="authorized_by" class="form-control" required value="Commissioner of Prisons (Custodial)">
+                        </div>
 
-                    <div class="form-group">
-                        <label for="transfer_reason">Transfer Justification <span style="color: red;">*</span></label>
-                        <select name="transfer_reason" id="transfer_reason" class="form-control" required>
-                            <option value="Security Re-classification (Capital Committal)">Security Re-classification (Capital Committal)</option>
-                            <option value="Medical Referral / Hospital Ward Placement">Medical Referral / Hospital Ward Placement</option>
-                            <option value="Court Proximity & Escort Logistics">Court Proximity & Escort Logistics</option>
-                            <option value="De-congestion of Cell Blocks">De-congestion of Cell Blocks</option>
-                            <option value="Disciplinary Transfer">Disciplinary Transfer</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="authorized_by">Authorizing Official <span style="color: red;">*</span></label>
-                        <input type="text" name="authorized_by" id="authorized_by" class="form-control" required value="Commissioner of Prisons (Custodial)">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="escort_officer_name">Escort Officer Assigned</label>
-                        <input type="text" name="escort_officer_name" id="escort_officer_name" class="form-control" placeholder="e.g. Principal Officer II James Mukasa">
+                        <div class="form-group">
+                            <label for="escort_officer_name">Escort Officer Assigned</label>
+                            <input type="text" name="escort_officer_name" id="escort_officer_name" class="form-control" placeholder="e.g. Principal Officer II James Mukasa">
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -510,7 +520,7 @@
 
     <!-- MODAL 4: Execute Release / Discharge -->
     <div class="modal-overlay" id="modalRelease">
-        <div class="modal-box">
+        <div class="modal-box modal-lg">
             <div class="modal-header">
                 <h3>Execute Discharge / Release Warrant</h3>
                 <button onclick="closeModal('modalRelease')" class="modal-close">&times;</button>
@@ -519,40 +529,48 @@
                 @csrf
                 <input type="hidden" name="detainee_id" value="{{ $detainee->id }}">
                 <div class="modal-body">
-                    <div class="form-group">
-                        <label for="release_type">Discharge Order Type <span style="color: red;">*</span></label>
-                        <select name="release_type" id="release_type" class="form-control" required>
-                            <option value="Bail Granted (Article 23(6) Compliance)">Bail Granted (Article 23(6) Compliance)</option>
-                            <option value="Acquitted by Court">Acquitted by Court</option>
-                            <option value="Charges Dismissed / Nolle Prosequi">Charges Dismissed / Nolle Prosequi</option>
-                            <option value="Sentence Served Fully">Sentence Served Fully</option>
-                            <option value="Presidential Pardon / Prerogative of Mercy">Presidential Pardon / Prerogative of Mercy</option>
-                        </select>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="release_type">Discharge Order Type <span style="color: red;">*</span></label>
+                            <select name="release_type" id="release_type" class="form-control" required>
+                                <option value="Bail Granted (Article 23(6) Compliance)">Bail Granted (Article 23(6) Compliance)</option>
+                                <option value="Acquitted by Court">Acquitted by Court</option>
+                                <option value="Charges Dismissed / Nolle Prosequi">Charges Dismissed / Nolle Prosequi</option>
+                                <option value="Sentence Served Fully">Sentence Served Fully</option>
+                                <option value="Presidential Pardon / Prerogative of Mercy">Presidential Pardon / Prerogative of Mercy</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="release_warrant_number">Court Release Warrant Number <span style="color: red;">*</span></label>
+                            <input type="text" name="release_warrant_number" id="release_warrant_number" class="form-control" required placeholder="e.g. REL-BGR-2026-881">
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="release_warrant_number">Court Release Warrant Number <span style="color: red;">*</span></label>
-                        <input type="text" name="release_warrant_number" id="release_warrant_number" class="form-control" required placeholder="e.g. REL-BGR-2026-881">
+                    <div class="form-row-2" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="issuing_court">Issuing Court Authority <span style="color: red;">*</span></label>
+                            <input type="text" name="issuing_court" id="issuing_court" class="form-control" required value="Buganda Road Chief Magistrate's Court">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="release_date">Discharge Date <span style="color: red;">*</span></label>
+                            <input type="date" name="release_date" id="release_date" class="form-control" required value="{{ date('Y-m-d') }}">
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="issuing_court">Issuing Court Authority <span style="color: red;">*</span></label>
-                        <input type="text" name="issuing_court" id="issuing_court" class="form-control" required value="Buganda Road Chief Magistrate's Court">
+                    <div class="form-row-1" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="verified_by_officer">Verifying Prison Superintendent <span style="color: red;">*</span></label>
+                            <input type="text" name="verified_by_officer" id="verified_by_officer" class="form-control" required value="{{ auth()->user()->name }}">
+                        </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="release_date">Discharge Date <span style="color: red;">*</span></label>
-                        <input type="date" name="release_date" id="release_date" class="form-control" required value="{{ date('Y-m-d') }}">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="verified_by_officer">Verifying Prison Superintendent <span style="color: red;">*</span></label>
-                        <input type="text" name="verified_by_officer" id="verified_by_officer" class="form-control" required value="{{ auth()->user()->name }}">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="discharge_notes">Discharge Remarks & Handover Notes</label>
-                        <textarea name="discharge_notes" id="discharge_notes" class="form-control" placeholder="Property returned, bail conditions verified with court registry..."></textarea>
+                    <div class="form-row-1" style="margin-top: 12px;">
+                        <div class="form-group">
+                            <label for="discharge_notes">Discharge Remarks & Handover Notes</label>
+                            <textarea name="discharge_notes" id="discharge_notes" class="form-control" placeholder="Property returned, bail conditions verified with court registry..."></textarea>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">
