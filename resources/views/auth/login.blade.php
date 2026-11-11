@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personnel Authentication - IDJTS Luzira Prison</title>
+    <title>Hi Officer • Welcome to IDJTS Luzira</title>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon.png') }}?v={{ file_exists(public_path('images/favicon.png')) ? filemtime(public_path('images/favicon.png')) : 1 }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v={{ file_exists(public_path('favicon.ico')) ? filemtime(public_path('favicon.ico')) : 1 }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ file_exists(public_path('css/app.css')) ? filemtime(public_path('css/app.css')) : 1 }}">
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
@@ -24,187 +23,238 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px 20px;
-            background-color: #0d0311;
+            padding: 30px 20px;
+            background-color: #0c0814;
+            /* Atmospheric cinematic cosmic backdrop with planetary glow matching the reference image */
             background-image: 
-                radial-gradient(circle at 10% 15%, rgba(88, 28, 135, 0.45) 0%, transparent 45%),
-                radial-gradient(circle at 90% 85%, rgba(74, 14, 78, 0.55) 0%, transparent 50%),
-                radial-gradient(circle at 50% 50%, rgba(20, 5, 26, 0.95) 0%, #0a010d 100%);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: #1e293b;
+                radial-gradient(circle at 18% 22%, rgba(249, 115, 22, 0.28) 0%, transparent 40%),
+                radial-gradient(circle at 35% 10%, rgba(217, 70, 239, 0.2) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(74, 14, 78, 0.6) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(12, 8, 20, 0.95) 0%, #08050e 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #111827;
             line-height: 1.5;
             overflow-y: auto;
         }
 
-        /* Centered Floating Master Card */
-        .login-master-frame {
+        /* Ambient cosmic particles on background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 40px 60px, rgba(255, 255, 255, 0.5), transparent),
+                radial-gradient(2px 2px at 120px 240px, rgba(250, 204, 21, 0.4), transparent),
+                radial-gradient(1.5px 1.5px at 280px 140px, rgba(255, 255, 255, 0.35), transparent),
+                radial-gradient(2px 2px at 450px 320px, rgba(249, 115, 22, 0.4), transparent),
+                radial-gradient(1px 1px at 700px 90px, rgba(255, 255, 255, 0.6), transparent),
+                radial-gradient(1.5px 1.5px at 850px 400px, rgba(250, 204, 21, 0.3), transparent);
+            background-size: 550px 550px;
+            opacity: 0.65;
+            pointer-events: none;
+        }
+
+        /* -------------------------------------------------------------
+           MAIN FLOATING MASTER CARD (Exact Width & Proportions as Reference)
+           ------------------------------------------------------------- */
+        .auth-master-card {
+            position: relative;
+            z-index: 10;
             width: 100%;
-            max-width: 980px;
-            min-height: 580px;
+            max-width: 860px; /* Bounded width: covers that width not a lot, exactly like reference */
+            min-height: 530px;
             background: #ffffff;
             border-radius: 28px;
-            overflow: hidden;
+            padding: 10px;
             box-shadow: 
-                0 30px 80px -20px rgba(0, 0, 0, 0.75),
-                0 0 0 1px rgba(250, 204, 21, 0.25),
-                0 0 40px rgba(88, 28, 135, 0.2);
+                0 30px 70px -15px rgba(0, 0, 0, 0.75),
+                0 0 0 1px rgba(255, 255, 255, 0.12);
             display: grid;
-            grid-template-columns: 1fr 1.12fr;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            align-items: stretch;
             margin: auto;
         }
 
         /* -------------------------------------------------------------
-           LEFT COLUMN: Atmospheric Artistic Hero Canvas (Dribbble/UISocial Style)
+           LEFT COLUMN: HERO COSMIC ARTWORK (Matching Reference NextResume)
            ------------------------------------------------------------- */
-        .hero-canvas {
+        .hero-artwork {
             position: relative;
-            background-color: #2b0830;
-            background-image: 
-                radial-gradient(circle at 80% 20%, rgba(250, 204, 21, 0.2) 0%, transparent 40%),
-                radial-gradient(circle at 20% 80%, rgba(147, 51, 234, 0.35) 0%, transparent 50%),
-                linear-gradient(145deg, #3d0b40 0%, #1c0420 100%);
-            padding: 32px 30px;
+            border-radius: 20px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            overflow: hidden;
+            padding: 26px 24px;
+            background-color: #12091c;
+            /* Layered planetary horizon and fiery cosmic nebula */
+            background-image: 
+                radial-gradient(circle at 100% 25%, rgba(249, 115, 22, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 20% 80%, rgba(147, 51, 234, 0.4) 0%, transparent 55%),
+                linear-gradient(160deg, #1f0d2c 0%, #0d0614 70%, #170720 100%);
         }
 
-        /* Artistic Background Geometry */
-        .hero-canvas::before {
+        /* Luminous Planet Crescent Horizon Curve */
+        .hero-artwork::before {
             content: '';
             position: absolute;
-            inset: -40px;
-            background-image: 
-                radial-gradient(2px 2px at 20px 30px, rgba(250, 204, 21, 0.4), transparent),
-                radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.3), transparent),
-                radial-gradient(1.5px 1.5px at 90px 40px, rgba(250, 204, 21, 0.5), transparent),
-                radial-gradient(2px 2px at 160px 120px, rgba(255, 255, 255, 0.25), transparent);
-            background-size: 200px 200px;
-            opacity: 0.7;
+            top: -120px;
+            right: -120px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, rgba(251, 146, 60, 0.35) 0%, rgba(249, 115, 22, 0.08) 50%, transparent 70%);
+            border: 1.5px solid rgba(251, 146, 60, 0.25);
+            box-shadow: 0 0 50px rgba(249, 115, 22, 0.2);
             pointer-events: none;
         }
 
-        /* Floating Top Navigation Pills (Like Reference) */
-        .hero-top-row {
+        /* Secondary subtle planet on bottom left */
+        .hero-artwork::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -60px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
+            border: 1px solid rgba(168, 85, 247, 0.15);
+            pointer-events: none;
+        }
+
+        /* Top Bar inside Left Artwork */
+        .hero-top-nav {
+            position: relative;
+            z-index: 2;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            position: relative;
-            z-index: 2;
         }
 
-        .hero-scope-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(250, 204, 21, 0.35);
-            padding: 5px 12px;
-            border-radius: 9999px;
+        .hero-top-label {
             font-size: 11px;
-            font-weight: 700;
-            color: #facc15;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .hero-node-tag {
-            font-size: 10px;
-            color: rgba(255, 255, 255, 0.75);
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 4px 10px;
-            border-radius: 9999px;
             font-weight: 600;
-            letter-spacing: 0.4px;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.3px;
         }
 
-        /* Center Artwork Branding */
-        .hero-center-art {
+        .hero-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-top-link {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+
+        .hero-top-link:hover {
+            color: #ffffff;
+        }
+
+        .hero-join-pill {
+            font-size: 11px;
+            font-weight: 600;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 3px 12px;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+
+        .hero-join-pill:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: #ffffff;
+        }
+
+        /* Center Artwork Branding (Exact NextResume Look) */
+        .hero-center-brand {
             position: relative;
             z-index: 2;
             text-align: center;
             margin: auto 0;
-            padding: 20px 0;
+            padding: 16px 0;
         }
 
-        .hero-logo-halo {
-            width: 90px;
-            height: 90px;
-            margin: 0 auto 18px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1.5px solid rgba(250, 204, 21, 0.45);
-            border-radius: 24px;
+        .hero-icon-box {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(249, 115, 22, 0.5);
+            border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
             box-shadow: 
                 0 15px 35px -5px rgba(0, 0, 0, 0.6),
-                0 0 25px rgba(250, 204, 21, 0.2);
+                0 0 25px rgba(249, 115, 22, 0.3);
             backdrop-filter: blur(8px);
         }
 
-        .hero-logo-img {
-            width: 64px;
-            height: 64px;
+        .hero-emblem-img {
+            width: 52px;
+            height: 52px;
             object-fit: contain;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
         }
 
-        .hero-center-art h1 {
-            font-size: 21px;
+        .hero-title-group {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 24px;
             font-weight: 900;
             color: #ffffff;
-            letter-spacing: 0.8px;
-            line-height: 1.2;
-            margin-bottom: 6px;
+            letter-spacing: -0.3px;
         }
 
-        .hero-center-art h2 {
-            font-size: 12px;
-            font-weight: 700;
-            color: #facc15;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            margin-bottom: 12px;
+        .hero-title-accent {
+            color: #fb923c; /* Warm orange/gold accent matching reference NextResume */
         }
 
-        .hero-art-desc {
-            font-size: 12px;
-            color: #f3e8ff;
-            line-height: 1.5;
-            max-width: 320px;
-            margin: 0 auto;
-            opacity: 0.9;
+        .hero-desc-text {
+            font-size: 11.5px;
+            color: rgba(243, 232, 255, 0.8);
+            margin-top: 6px;
+            letter-spacing: 0.4px;
         }
 
-        /* Floating Bottom Avatar Card (Like Andrew.ui Reference) */
-        .hero-bottom-floating-card {
+        /* Bottom Floating Bar inside Left Artwork */
+        .hero-bottom-bar {
             position: relative;
             z-index: 2;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            padding: 10px 14px;
-            border-radius: 14px;
-            backdrop-filter: blur(10px);
         }
 
-        .floating-actor-left {
+        .hero-user-pill {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 4px 12px 4px 4px;
+            border-radius: 9999px;
+            backdrop-filter: blur(8px);
         }
 
-        .floating-actor-avatar {
-            width: 34px;
-            height: 34px;
+        .hero-user-avatar {
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             background: #4a0e4e;
-            border: 1.5px solid #facc15;
+            border: 1.5px solid #fb923c;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -213,588 +263,628 @@
             color: #facc15;
         }
 
-        .floating-actor-text {
+        .hero-user-meta {
             line-height: 1.2;
         }
 
-        .floating-actor-text strong {
-            display: block;
-            font-size: 12px;
-            color: #ffffff;
+        .hero-user-name {
+            font-size: 11px;
             font-weight: 700;
+            color: #ffffff;
         }
 
-        .floating-actor-text span {
-            font-size: 10px;
+        .hero-user-role {
+            font-size: 9.5px;
             color: #d8b4fe;
         }
 
-        .floating-status-pill {
-            font-size: 9.5px;
-            font-weight: 700;
-            color: #10b981;
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            padding: 3px 8px;
-            border-radius: 9999px;
+        /* Minimal Circular Carousel Arrows on Bottom-Right (Like Reference) */
+        .hero-nav-arrows {
             display: flex;
-            align-items: center;
-            gap: 4px;
+            gap: 6px;
         }
 
-        .floating-status-pill::before {
-            content: '';
-            width: 5px;
-            height: 5px;
-            background: #10b981;
+        .hero-arrow-btn {
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
-            display: inline-block;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.15s ease;
+        }
+
+        .hero-arrow-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #ffffff;
         }
 
         /* -------------------------------------------------------------
-           RIGHT COLUMN: Ultra-Clean Minimalist Login Console
+           RIGHT COLUMN: CLEAN WHITE LOGIN FORM (Matching Reference)
            ------------------------------------------------------------- */
-        .login-console {
-            padding: 40px 44px;
+        .login-panel {
+            padding: 24px 32px 20px 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             background: #ffffff;
         }
 
-        .console-header-row {
+        /* Top Brand Header */
+        .panel-top-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
-        .console-brand-wordmark {
-            font-size: 14px;
+        .panel-brand-mark {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .panel-brand-icon {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        .panel-brand-text {
+            font-size: 15px;
             font-weight: 900;
-            color: #4a0e4e;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            color: #0f172a;
+            letter-spacing: -0.3px;
         }
 
-        .console-lang-pill {
+        .panel-brand-text span {
+            color: #fb923c;
+        }
+
+        .panel-lang-pill {
             font-size: 11px;
-            font-weight: 700;
-            color: #64748b;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 4px 10px;
+            font-weight: 600;
+            color: #4b5563;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            padding: 3px 10px;
             border-radius: 9999px;
             display: flex;
             align-items: center;
             gap: 5px;
+            cursor: default;
         }
 
-        .console-welcome-area {
-            margin-bottom: 22px;
+        /* Welcome Greeting (Exact "Hi Developer / Welcome to NextResume" Style) */
+        .greeting-section {
+            text-align: center;
+            margin-bottom: 20px;
         }
 
-        .console-welcome-area h3 {
+        .greeting-title {
             font-size: 26px;
             font-weight: 800;
-            color: #0f172a;
+            color: #111827;
             letter-spacing: -0.4px;
             line-height: 1.2;
+            margin-bottom: 4px;
         }
 
-        .console-welcome-area p {
-            font-size: 13px;
-            color: #64748b;
-            margin-top: 4px;
+        .greeting-sub {
+            font-size: 12.5px;
+            color: #6b7280;
+            margin-top: 2px;
         }
 
-        /* Form Inputs */
-        .minimal-form {
+        /* Form Controls */
+        .auth-form {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
 
-        .minimal-form-group label {
-            display: block;
-            font-size: 11.5px;
-            font-weight: 700;
-            color: #475569;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-        }
-
-        .minimal-input-wrap {
+        .input-group {
             position: relative;
-            display: flex;
-            align-items: center;
         }
 
-        .minimal-input-wrap svg {
-            position: absolute;
-            left: 13px;
-            width: 17px;
-            height: 17px;
-            color: #94a3b8;
-            pointer-events: none;
-        }
-
-        .minimal-input-wrap input {
+        .clean-input {
             width: 100%;
-            padding: 11px 14px 11px 39px;
+            height: 42px;
+            padding: 0 14px;
             font-size: 13.5px;
-            color: #0f172a;
-            background: #f8fafc;
-            border: 1.5px solid #e2e8f0;
+            color: #111827;
+            background: #ffffff;
+            border: 1.5px solid #e5e7eb;
             border-radius: 10px;
             outline: none;
             transition: all 0.15s ease;
         }
 
-        .minimal-input-wrap input:focus {
-            background: #ffffff;
-            border-color: #4a0e4e;
-            box-shadow: 0 0 0 3px rgba(74, 14, 78, 0.12);
+        .clean-input:focus {
+            border-color: #fb923c;
+            box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.15);
         }
 
-        .form-supplement-row {
+        .clean-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .input-toggle-eye {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #9ca3af;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            font-size: 12px;
-            margin-top: -2px;
-            margin-bottom: 4px;
+            padding: 4px;
         }
 
-        .form-remember {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            color: #475569;
+        .input-toggle-eye:hover {
+            color: #4b5563;
+        }
+
+        .forgot-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: -4px;
+            margin-bottom: 2px;
+        }
+
+        .forgot-link {
+            font-size: 11.5px;
+            color: #f97316; /* Subtle warm accent like the reference */
+            text-decoration: none;
+            font-weight: 600;
             cursor: pointer;
-            user-select: none;
+            transition: color 0.15s ease;
         }
 
-        .form-remember input[type="checkbox"] {
-            accent-color: #4a0e4e;
-            width: 15px;
-            height: 15px;
+        .forgot-link:hover {
+            color: #ea580c;
+            text-decoration: underline;
         }
 
-        .data-privacy-link {
-            color: #64748b;
+        /* Separator "— or —" */
+        .divider-or {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 4px 0;
+            position: relative;
+        }
+
+        .divider-or::before,
+        .divider-or::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        .divider-or span {
+            padding: 0 10px;
             font-size: 11px;
+            color: #9ca3af;
         }
 
-        .btn-modern-login {
+        /* Google-Style Secondary Button (Persona Switcher) */
+        .btn-google-style {
             width: 100%;
-            padding: 12px;
-            background: #4a0e4e;
+            height: 42px;
+            background: #1e40af; /* Deep royal blue matching reference */
             color: #ffffff;
             border: none;
             border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 2px 6px rgba(30, 64, 175, 0.2);
+        }
+
+        .btn-google-style:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-google-style svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Main Solid Login Button (Pill Style Like Reference) */
+        .btn-main-login {
+            width: 100%;
+            height: 42px;
+            background: #f95738; /* Vibrant coral-orange like the reference */
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
             font-size: 14px;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            box-shadow: 0 4px 14px rgba(74, 14, 78, 0.28);
             transition: all 0.15s ease;
+            box-shadow: 0 4px 12px rgba(249, 87, 56, 0.3);
         }
 
-        .btn-modern-login:hover {
-            background: #380a3c;
-            box-shadow: 0 6px 18px rgba(74, 14, 78, 0.38);
+        .btn-main-login:hover {
+            background: #e64526;
             transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(249, 87, 56, 0.4);
         }
 
-        .btn-modern-login svg {
-            width: 16px;
-            height: 16px;
-            color: #facc15;
-            transition: transform 0.15s ease;
-        }
-
-        .btn-modern-login:hover svg {
-            transform: translateX(3px);
-        }
-
-        /* -------------------------------------------------------------
-           ELEGANT FAST EVALUATION DOCK (Sleek, Compact, Non-Overflowing)
-           ------------------------------------------------------------- */
-        .fast-eval-dock {
-            margin-top: 22px;
-            padding-top: 18px;
-            border-top: 1px solid #f1f5f9;
-        }
-
-        .eval-dock-title {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 11px;
-            font-weight: 700;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 10px;
-        }
-
-        .eval-dock-title span:last-child {
-            font-size: 10px;
-            color: #94a3b8;
-            font-weight: 600;
-            text-transform: none;
-        }
-
-        /* 1-Click Persona Bar */
-        .persona-quick-bar {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
-
-        .persona-select-control {
-            flex: 1;
-            padding: 8px 10px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #0f172a;
-            background: #f8fafc;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 8px;
-            outline: none;
-            cursor: pointer;
-            transition: border-color 0.15s ease;
-        }
-
-        .persona-select-control:focus {
-            border-color: #4a0e4e;
-            background: #ffffff;
-        }
-
-        .btn-quick-launch {
-            padding: 8px 14px;
-            background: #facc15;
-            color: #4a0e4e;
-            border: 1px solid #eab308;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.15s ease;
-        }
-
-        .btn-quick-launch:hover {
-            background: #eab308;
-            transform: translateY(-1px);
-        }
-
-        /* 4 Fast Institutional Pill Buttons */
-        .agency-pill-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
+        /* Footer Text */
+        .auth-footer-text {
+            text-align: center;
+            font-size: 11.5px;
+            color: #6b7280;
             margin-top: 8px;
         }
 
-        .agency-pill-btn {
-            padding: 6px 4px;
-            font-size: 10px;
+        .auth-footer-text a {
+            color: #f95738;
             font-weight: 700;
-            text-align: center;
-            border-radius: 6px;
-            cursor: pointer;
-            border: 1px solid transparent;
+            text-decoration: none;
+        }
+
+        .auth-footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Social / Agency Icons at Bottom (Exact Reference Detail) */
+        .social-icon-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .social-circle-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            color: #4b5563;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            text-decoration: none;
             transition: all 0.15s ease;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            cursor: pointer;
         }
 
-        .agency-pill-btn:hover {
+        .social-circle-btn:hover {
+            background: #e5e7eb;
+            color: #111827;
             transform: translateY(-1px);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
         }
 
-        .pill-prisons {
-            background: #fdf2f2;
-            color: #800020;
-            border-color: #fecaca;
+        /* Quick Persona Selector Drawer / Dropdown */
+        .persona-quick-dock {
+            margin-top: 10px;
+            padding: 8px 10px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .pill-judiciary {
-            background: #faf5ff;
-            color: #4a0e4e;
-            border-color: #e9d5ff;
+        .persona-select {
+            flex: 1;
+            height: 32px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+            padding: 0 8px;
+            outline: none;
+            cursor: pointer;
         }
 
-        .pill-odpp {
-            background: #fef2f2;
-            color: #b91c1c;
-            border-color: #fee2e2;
+        .persona-go-btn {
+            height: 32px;
+            padding: 0 12px;
+            background: #4a0e4e;
+            color: #facc15;
+            border: none;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
         }
 
-        .pill-legalaid {
-            background: #f0fdf4;
-            color: #166534;
-            border-color: #bbf7d0;
+        .persona-go-btn:hover {
+            background: #360939;
         }
 
-        /* Minimal Alerts */
-        .modern-alert {
-            padding: 9px 12px;
+        /* Flash Alerts */
+        .flash-alert {
+            padding: 8px 12px;
             border-radius: 8px;
             font-size: 12px;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             gap: 6px;
         }
-        .modern-alert-danger {
+
+        .flash-alert-danger {
             background: #fef2f2;
             color: #991b1b;
             border: 1px solid #fecaca;
         }
-        .modern-alert-info {
+
+        .flash-alert-info {
             background: #f0fdf4;
             color: #166534;
             border: 1px solid #bbf7d0;
         }
 
-        /* Responsive Breakpoints */
-        @media (max-width: 860px) {
+        /* Responsive */
+        @media (max-width: 800px) {
             body {
                 padding: 16px 10px;
             }
 
-            .login-master-frame {
+            .auth-master-card {
                 grid-template-columns: 1fr;
-                max-width: 480px;
+                max-width: 440px;
                 min-height: auto;
                 border-radius: 20px;
             }
 
-            .hero-canvas {
+            .hero-artwork {
+                padding: 20px;
+                min-height: 240px;
+            }
+
+            .login-panel {
                 padding: 24px 20px;
-            }
-
-            .hero-center-art {
-                padding: 10px 0;
-            }
-
-            .hero-logo-halo {
-                width: 72px;
-                height: 72px;
-                margin-bottom: 12px;
-            }
-
-            .hero-logo-img {
-                width: 50px;
-                height: 50px;
-            }
-
-            .hero-center-art h1 {
-                font-size: 18px;
-            }
-
-            .login-console {
-                padding: 28px 22px;
-            }
-
-            .agency-pill-bar {
-                grid-template-columns: repeat(2, 1fr);
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="login-master-frame">
-        <!-- -------------------------------------------------------------
-             LEFT COLUMN: Atmospheric Artistic Hero Canvas (Dribbble/UISocial Style)
-             ------------------------------------------------------------- -->
-        <div class="hero-canvas">
-            <div class="hero-top-row">
-                <div class="hero-scope-pill">
-                    <span>The Republic of Uganda</span>
+    <!-- Centered Floating Master Card -->
+    <div class="auth-master-card">
+
+        <!-- =========================================================
+             LEFT HALF: COSMIC ARTWORK (NextResume Reference Style)
+             ========================================================= -->
+        <div class="hero-artwork">
+            <!-- Top Row -->
+            <div class="hero-top-nav">
+                <span class="hero-top-label">The Republic of Uganda</span>
+                <div class="hero-top-actions">
+                    <span class="hero-top-link">Gov Portal</span>
+                    <a href="#persona" onclick="document.getElementById('personaSelect').focus();" class="hero-join-pill">Quick Access</a>
                 </div>
-                <div class="hero-node-tag">Art. 23(6) Watchdog</div>
             </div>
 
-            <div class="hero-center-art">
-                <div class="hero-logo-halo">
-                    <img src="{{ asset('images/judiciary-logo.png') }}" alt="Judiciary of Uganda" class="hero-logo-img">
+            <!-- Center Brand -->
+            <div class="hero-center-brand">
+                <div class="hero-icon-box">
+                    <img src="{{ asset('images/judiciary-logo.png') }}" alt="Judiciary Emblem" class="hero-emblem-img">
                 </div>
-                <h1>IDJTS LUZIRA PRISON</h1>
-                <h2>The Judiciary & Uganda Prisons</h2>
-                <p class="hero-art-desc">
-                    Integrated Detainee Justice Tracking System enforcing constitutional pre-trial detention limits across Uganda's justice chain.
-                </p>
+                <div class="hero-title-group">
+                    <span>IDJTS</span>
+                    <span class="hero-title-accent">Luzira</span>
+                </div>
+                <div class="hero-desc-text">
+                    IDJTS LUZIRA PRISON &bull; Integrated Detainee Tracking &bull; Art. 23(6) Watchdog
+                </div>
             </div>
 
-            <div class="hero-bottom-floating-card">
-                <div class="floating-actor-left">
-                    <div class="floating-actor-avatar">UG</div>
-                    <div class="floating-actor-text">
-                        <strong>Luzira Complex Pilot Node</strong>
-                        <span>Judiciary (ECCMIS) • Prisons • ODPP</span>
+            <!-- Bottom Floating User Pill + Carousel Arrows -->
+            <div class="hero-bottom-bar">
+                <div class="hero-user-pill">
+                    <div class="hero-user-avatar">KM</div>
+                    <div class="hero-user-meta">
+                        <div class="hero-user-name">Kevin M.</div>
+                        <div class="hero-user-role">Prison Administrator</div>
                     </div>
                 </div>
-                <span class="floating-status-pill">Active</span>
+
+                <div class="hero-nav-arrows">
+                    <button type="button" class="hero-arrow-btn" onclick="cyclePersona(-1)" title="Previous role persona">&larr;</button>
+                    <button type="button" class="hero-arrow-btn" onclick="cyclePersona(1)" title="Next role persona">&rarr;</button>
+                </div>
             </div>
         </div>
 
-        <!-- -------------------------------------------------------------
-             RIGHT COLUMN: Ultra-Clean Modern Login Console
-             ------------------------------------------------------------- -->
-        <div class="login-console">
+        <!-- =========================================================
+             RIGHT HALF: CLEAN WHITE LOGIN CONSOLE
+             ========================================================= -->
+        <div class="login-panel">
             <div>
-                <div class="console-header-row">
-                    <span class="console-brand-wordmark">THE JUDICIARY</span>
-                    <span class="console-lang-pill">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <!-- Top Brand Header Row -->
+                <div class="panel-top-row">
+                    <div class="panel-brand-mark">
+                        <img src="{{ asset('images/judiciary-logo.png') }}" alt="Logo" class="panel-brand-icon">
+                        <span class="panel-brand-text">IDJTS<span>Luzira</span></span>
+                    </div>
+
+                    <div class="panel-lang-pill">
+                        <span>🇬🇧</span>
+                        <span>EN</span>
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M6 9l6 6 6-6"/>
                         </svg>
-                        256-Bit SSL
-                    </span>
+                    </div>
                 </div>
 
-                <div class="console-welcome-area">
-                    <h3>Welcome Back</h3>
-                    <p>Sign in with institutional credentials or select an evaluation role</p>
+                <!-- Greeting Heading -->
+                <div class="greeting-section">
+                    <h1 class="greeting-title">Hi Officer</h1>
+                    <p class="greeting-sub">Welcome to IDJTS Luzira Portal</p>
                 </div>
 
                 <!-- Flash Alerts -->
                 @if(session('info'))
-                    <div class="modern-alert modern-alert-info">
+                    <div class="flash-alert flash-alert-info">
                         <span>ℹ {{ session('info') }}</span>
                     </div>
                 @endif
 
                 @if($errors->any())
-                    <div class="modern-alert modern-alert-danger">
+                    <div class="flash-alert flash-alert-danger">
                         <span>✕ {{ $errors->first() }}</span>
                     </div>
                 @endif
 
-                <!-- Minimalist Credentials Form -->
-                <form action="{{ route('login.post') }}" method="POST" class="minimal-form">
+                <!-- Credentials Form -->
+                <form action="{{ route('login.post') }}" method="POST" class="auth-form" id="loginForm">
                     @csrf
-                    <div class="minimal-form-group">
-                        <label for="email">Institutional Email Address</label>
-                        <div class="minimal-input-wrap">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    <div class="input-group">
+                        <input type="email" name="email" id="email" class="clean-input" placeholder="Email" value="{{ old('email', 'admin@luzira.go.ug') }}" required autofocus>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="password" name="password" id="password" class="clean-input" placeholder="Password" value="password123" required>
+                        <button type="button" class="input-toggle-eye" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility">
+                            <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
                             </svg>
-                            <input type="email" name="email" id="email" value="{{ old('email', 'admin@luzira.go.ug') }}" required autofocus placeholder="officer@luzira.go.ug">
-                        </div>
+                        </button>
                     </div>
 
-                    <div class="minimal-form-group">
-                        <label for="password">Security Password</label>
-                        <div class="minimal-input-wrap">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                            </svg>
-                            <input type="password" name="password" id="password" value="password123" required placeholder="••••••••••••">
-                        </div>
+                    <div class="forgot-row">
+                        <a href="javascript:void(0)" onclick="alert('For project defense, test credentials are automatically pre-filled. You can also use the evaluation role selector below.');" class="forgot-link">
+                            Forgot password ?
+                        </a>
                     </div>
 
-                    <div class="form-supplement-row">
-                        <label class="form-remember">
-                            <input type="checkbox" name="remember" value="1" checked>
-                            <span>Remember workstation</span>
-                        </label>
-                        <span class="data-privacy-link">Data Protection Act 2019</span>
+                    <!-- Divider "— or —" -->
+                    <div class="divider-or">
+                        <span>or</span>
                     </div>
 
-                    <button type="submit" class="btn-modern-login">
-                        <span>Authorize & Sign In</span>
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    <!-- Google-Style Evaluation Access Button -->
+                    <button type="button" onclick="submitQuickAdmin()" class="btn-google-style">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="#ffffff" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm4 0h-2v-6h2v6zm2.5-9H6.5V6.5h11V8z"/>
                         </svg>
+                        <span>Login with Institutional Admin</span>
+                    </button>
+
+                    <!-- Main Solid Coral-Orange/Purple Login Button -->
+                    <button type="submit" class="btn-main-login">
+                        Login
                     </button>
                 </form>
+
+                <!-- Footer Text -->
+                <div class="auth-footer-text">
+                    Don't have an account? <a href="#persona" onclick="document.getElementById('personaSelect').focus();">Sign Up</a>
+                </div>
             </div>
 
-            <!-- -------------------------------------------------------------
-                 ELEGANT FAST EVALUATION DOCK (Sleek, Compact, Non-Overflowing)
-                 ------------------------------------------------------------- -->
-            <div class="fast-eval-dock">
-                <div class="eval-dock-title">
-                    <span>Project Defense Quick Login</span>
-                    <span>1-Click Persona Access</span>
-                </div>
-
-                <form action="{{ route('quick.login') }}" method="POST" class="persona-quick-bar">
+            <!-- Bottom Evaluation Persona Dock & Agency Links -->
+            <div>
+                <!-- Fast Persona Switcher (Convenient for Project Defense) -->
+                <form action="{{ route('quick.login') }}" method="POST" class="persona-quick-dock" id="quickRoleForm">
                     @csrf
-                    <select name="user_id" class="persona-select-control" aria-label="Select evaluation role">
-                        @foreach($demoUsers as $user)
-                            <option value="{{ $user->id }}" {{ $user->role === 'admin' ? 'selected' : '' }}>
-                                {{ $user->name }} — {{ $user->role_label }}
+                    <select name="user_id" id="personaSelect" class="persona-select" aria-label="Select evaluation persona">
+                        @foreach($demoUsers as $u)
+                            <option value="{{ $u->id }}" {{ $u->role === 'admin' ? 'selected' : '' }}>
+                                {{ $u->name }} ({{ $u->role_label }})
                             </option>
                         @endforeach
                     </select>
-                    <button type="submit" class="btn-quick-launch">Sign In</button>
+                    <button type="submit" class="persona-go-btn">Switch Role</button>
                 </form>
 
-                <!-- 4 Quick Institutional Direct Pills -->
-                <div class="agency-pill-bar">
-                    @php
-                        $userAdmin = $demoUsers->firstWhere('role', 'admin');
-                        $userJudiciary = $demoUsers->firstWhere('role', 'court_registry');
-                        $userOdpp = $demoUsers->firstWhere('role', 'state_attorney');
-                        $userLegalAid = $demoUsers->firstWhere('role', 'legal_aid');
-                    @endphp
-
-                    @if($userAdmin)
-                        <form action="{{ route('quick.login') }}" method="POST" style="margin: 0;">
-                            @csrf
-                            <input type="hidden" name="user_id" value="{{ $userAdmin->id }}">
-                            <button type="submit" class="agency-pill-btn pill-prisons" title="Login as Prison Admin (Kevin)">
-                                🟣 Prisons Admin
-                            </button>
-                        </form>
-                    @endif
-
-                    @if($userJudiciary)
-                        <form action="{{ route('quick.login') }}" method="POST" style="margin: 0;">
-                            @csrf
-                            <input type="hidden" name="user_id" value="{{ $userJudiciary->id }}">
-                            <button type="submit" class="agency-pill-btn pill-judiciary" title="Login as Court Registry (Tom)">
-                                🟡 Judiciary
-                            </button>
-                        </form>
-                    @endif
-
-                    @if($userOdpp)
-                        <form action="{{ route('quick.login') }}" method="POST" style="margin: 0;">
-                            @csrf
-                            <input type="hidden" name="user_id" value="{{ $userOdpp->id }}">
-                            <button type="submit" class="agency-pill-btn pill-odpp" title="Login as State Attorney (Joseph)">
-                                🔴 ODPP
-                            </button>
-                        </form>
-                    @endif
-
-                    @if($userLegalAid)
-                        <form action="{{ route('quick.login') }}" method="POST" style="margin: 0;">
-                            @csrf
-                            <input type="hidden" name="user_id" value="{{ $userLegalAid->id }}">
-                            <button type="submit" class="agency-pill-btn pill-legalaid" title="Login as Defense Counsel (Diana)">
-                                🟢 Legal Aid
-                            </button>
-                        </form>
-                    @endif
+                <!-- 4 Institutional Circular Icons (Matching Reference Bottom Social Icons) -->
+                <div class="social-icon-row">
+                    <span class="social-circle-btn" title="Uganda Judiciary (ECCMIS)">⚖</span>
+                    <span class="social-circle-btn" title="Uganda Prisons Service (PMIS)">🏛</span>
+                    <span class="social-circle-btn" title="Office of the Director of Public Prosecutions (ODPP)">📜</span>
+                    <span class="social-circle-btn" title="Judicial Legal Aid / Defense">🛡</span>
                 </div>
             </div>
         </div>
+
     </div>
+
+    <!-- Hidden form for 1-click admin login -->
+    @php
+        $adminUser = $demoUsers->firstWhere('role', 'admin');
+    @endphp
+    @if($adminUser)
+        <form id="adminQuickForm" action="{{ route('quick.login') }}" method="POST" style="display: none;">
+            @csrf
+            <input type="hidden" name="user_id" value="{{ $adminUser->id }}">
+        </form>
+    @endif
+
+    <script>
+        function togglePasswordVisibility() {
+            const pwd = document.getElementById('password');
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+            } else {
+                pwd.type = 'password';
+            }
+        }
+
+        function submitQuickAdmin() {
+            const form = document.getElementById('adminQuickForm');
+            if (form) {
+                form.submit();
+            } else {
+                document.getElementById('loginForm').submit();
+            }
+        }
+
+        // Cycling personas with the circular arrows
+        const personaSelect = document.getElementById('personaSelect');
+        function cyclePersona(direction) {
+            if (!personaSelect) return;
+            const len = personaSelect.options.length;
+            let nextIndex = (personaSelect.selectedIndex + direction + len) % len;
+            personaSelect.selectedIndex = nextIndex;
+            
+            // Update preview text if needed
+            const selectedText = personaSelect.options[nextIndex].text;
+            const parts = selectedText.split('(');
+            if (parts[0]) {
+                const nameEl = document.querySelector('.hero-user-name');
+                if (nameEl) nameEl.textContent = parts[0].trim();
+            }
+            if (parts[1]) {
+                const roleEl = document.querySelector('.hero-user-role');
+                if (roleEl) roleEl.textContent = parts[1].replace(')', '').trim();
+            }
+        }
+    </script>
 
 </body>
 </html>
