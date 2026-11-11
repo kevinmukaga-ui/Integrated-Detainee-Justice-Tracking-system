@@ -80,35 +80,45 @@
             <span class="badge badge-neutral">3 Piloted Stations (PMIS Pilot Site)</span>
         </div>
         <div class="card-body">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+            <div class="stations-grid">
                 @foreach($stations as $st)
-                    <div style="background: var(--color-bg-subtle); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 18px;">
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                    @php
+                        $rate = $st->capacity > 0 ? round(($st->active_inmates / $st->capacity) * 100, 1) : 0;
+                        $barClass = $rate > 100 ? '#dc2626' : ($rate > 80 ? '#d97706' : '#059669');
+                    @endphp
+                    <div class="station-card">
+                        <div class="station-card-top">
                             <div>
-                                <h4 style="font-size: 15px; font-weight: 700; color: #0f172a;">{{ $st->name }}</h4>
-                                <span style="font-size: 12px; color: #64748b;">Code: <strong>{{ $st->code }}</strong> • {{ $st->security_level }} Security</span>
+                                <h4>{{ $st->name }}</h4>
+                                <div class="code-line">{{ $st->code }} &bull; {{ $st->security_level }} Security</div>
                             </div>
-                            <span class="badge badge-info">{{ $st->active_inmates }} Detainees</span>
+                            <span class="badge badge-info">{{ $st->active_inmates }} Inmates</span>
                         </div>
 
-                        <!-- Occupancy Bar -->
-                        @php
-                            $rate = $st->capacity > 0 ? round(($st->active_inmates / $st->capacity) * 100, 1) : 0;
-                            $barClass = $rate > 100 ? '#dc2626' : ($rate > 80 ? '#d97706' : '#059669');
-                        @endphp
-                        <div style="margin: 12px 0;">
-                            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
-                                <span style="color: #64748b;">Muster vs Planned Capacity ({{ $st->capacity }} max)</span>
+                        <div class="station-meter-block">
+                            <div class="station-meter-header">
+                                <span style="color: var(--slate-500);">Capacity: {{ $st->active_inmates }} / {{ $st->capacity }}</span>
                                 <strong style="color: {{ $barClass }};">{{ $rate }}% Occupancy</strong>
                             </div>
-                            <div style="background: #e2e8f0; height: 8px; border-radius: 999px; overflow: hidden;">
-                                <div style="background: {{ $barClass }}; width: {{ min($rate, 100) }}%; height: 100%; border-radius: 999px;"></div>
+                            <div class="station-meter-track">
+                                <div class="station-meter-fill" style="width: {{ min($rate, 100) }}%; background: {{ $barClass }};"></div>
                             </div>
                         </div>
 
-                        <div style="font-size: 11.5px; color: #64748b; display: flex; justify-content: space-between; border-top: 1px solid var(--color-border-default); padding-top: 8px;">
-                            <span>Remand: <strong>{{ $st->remand_inmates }}</strong></span>
-                            <span>Officer in Charge: <strong>{{ $st->officer_in_charge }}</strong></span>
+                        <div class="station-stats-grid">
+                            <div class="mini-stat">
+                                <span>Remandees</span>
+                                <strong>{{ $st->remand_inmates }}</strong>
+                            </div>
+                            <div class="mini-stat">
+                                <span>Convicted</span>
+                                <strong>{{ $st->active_inmates - $st->remand_inmates }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="station-officer-line">
+                            <span>Officer in Charge:</span>
+                            <strong>{{ $st->officer_in_charge }}</strong>
                         </div>
                     </div>
                 @endforeach

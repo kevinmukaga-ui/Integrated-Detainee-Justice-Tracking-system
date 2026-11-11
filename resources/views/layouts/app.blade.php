@@ -157,35 +157,44 @@
 
         <!-- 2. Main Viewport Area -->
         <div class="app-viewport">
-            <!-- Pinned Topbar (Stays fixed at the top while content scrolls) -->
+            <!-- Pinned Topbar (Clean, Non-Colliding Layout) -->
             <header class="app-topbar">
                 <div class="topbar-left">
                     <div class="topbar-title">
                         <h2>@yield('header_title', 'Luzira Complex Detainee Justice Dashboard')</h2>
-                        <p>@yield('header_subtitle', 'Integrated Justice Chain Monitoring: UPS • Judiciary (ECCMIS) • ODPP (PROCAMIS)')</p>
+                        <p>Uganda Prisons • Judiciary (ECCMIS) • ODPP (PROCAMIS)</p>
                     </div>
                 </div>
 
                 <div class="topbar-right">
                     <!-- Station Badge -->
-                    <div class="station-tag">
+                    <div class="station-tag" title="{{ auth()->user()->station?->name ?? 'Luzira Complex' }}">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                         </svg>
                         <span>{{ auth()->user()->station?->code ?? 'LUP' }}</span>
                     </div>
 
-                    <!-- Role Switcher Form -->
+                    <!-- Role Switcher Form (Clean & Concise Options) -->
                     <form action="{{ route('quick.login') }}" method="POST" id="roleSwitchForm" class="role-quick-select">
                         @csrf
                         <label for="persona_select">Role:</label>
-                        <select name="user_id" id="persona_select" onchange="document.getElementById('roleSwitchForm').submit();" title="Switch acting role for evaluation">
+                        <select name="user_id" id="persona_select" onchange="document.getElementById('roleSwitchForm').submit();" title="Switch acting role for project defense testing">
                             @php
+                                $roleShortLabels = [
+                                    'admin' => 'Admin (M. Kevin)',
+                                    'records_officer' => 'Records (A. Mary)',
+                                    'court_liaison' => 'Court Liaison (M. Susan)',
+                                    'it_officer' => 'IT / PMIS (I. Patience)',
+                                    'court_registry' => 'Judiciary (B. Tom)',
+                                    'state_attorney' => 'ODPP (J. Kigozi)',
+                                    'legal_aid' => 'Legal Aid (D. Namakula)',
+                                ];
                                 $allDemoUsers = \App\Models\User::orderBy('id')->get();
                             @endphp
                             @foreach($allDemoUsers as $u)
                                 <option value="{{ $u->id }}" {{ auth()->id() === $u->id ? 'selected' : '' }}>
-                                    {{ $u->name }} ({{ $u->role_label }})
+                                    {{ $roleShortLabels[$u->role] ?? $u->name }}
                                 </option>
                             @endforeach
                         </select>
@@ -200,22 +209,22 @@
                         })->where('is_read', false)->count();
                     @endphp
                     <a href="{{ route('notifications.index') }}" class="btn btn-secondary btn-icon" title="View Notifications" style="position: relative;">
-                        <svg style="width: 17px; height: 17px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
                         </svg>
                         @if($unreadCount > 0)
-                            <span style="position: absolute; top: -3px; right: -3px; background: #dc2626; color: #ffffff; font-size: 9px; font-weight: 700; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <span style="position: absolute; top: -3px; right: -3px; background: #dc2626; color: #ffffff; font-size: 9px; font-weight: 700; width: 15px; height: 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                                 {{ $unreadCount }}
                             </span>
                         @endif
                     </a>
 
-                    <!-- User Chip & Logout -->
+                    <!-- Compact User Chip -->
                     <div class="user-chip">
                         <div class="user-avatar">
                             {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
                         </div>
-                        <span class="user-name">{{ auth()->user()->name }}</span>
+                        <span class="user-name" title="{{ auth()->user()->name }}">{{ auth()->user()->name }}</span>
                     </div>
 
                     <form action="{{ route('logout') }}" method="POST" style="display: inline;">
