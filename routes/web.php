@@ -28,7 +28,7 @@ Route::middleware('auth')->group(function () {
     Route::post('detainees/{detainee}/attach-case', [DetaineeController::class, 'attachCase'])->name('detainees.attach-case');
 
     // Court Cases
-    Route::resource('cases', CourtCaseController::class);
+    Route::resource('cases', CourtCaseController::class)->parameters(['cases' => 'courtCase']);
 
     // Court Appearances & Production Schedules
     Route::resource('appearances', CourtAppearanceController::class)->only(['index', 'create', 'store']);

@@ -138,6 +138,21 @@ class DetaineeJusticeTrackingTest extends TestCase
         $response->assertSee('COURT ESCORT', false);
     }
 
+    public function test_can_view_and_edit_court_case(): void
+    {
+        $admin = User::where('email', 'admin@luzira.go.ug')->first();
+        $this->actingAs($admin);
+        $case = CourtCase::first();
+
+        $showResponse = $this->get(route('cases.show', $case));
+        $showResponse->assertStatus(200);
+        $showResponse->assertSee($case->case_number);
+
+        $editResponse = $this->get(route('cases.edit', $case));
+        $editResponse->assertStatus(200);
+        $editResponse->assertSee($case->case_number);
+    }
+
     public function test_interoperability_simulation_executes_successfully(): void
     {
         $admin = User::where('email', 'admin@luzira.go.ug')->first();
