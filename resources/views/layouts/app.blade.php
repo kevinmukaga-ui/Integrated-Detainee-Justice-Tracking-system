@@ -132,7 +132,7 @@
                                     </svg>
                                     <span>Interoperability</span>
                                 </div>
-                                <span class="nav-pill" style="background: rgba(245, 158, 11, 0.25); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.4);">ECCMIS</span>
+                                <span class="nav-pill" style="background: rgba(250, 204, 21, 0.2); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.5);">ECCMIS</span>
                             </a>
                         </li>
 
