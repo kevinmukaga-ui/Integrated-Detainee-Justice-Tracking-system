@@ -23,10 +23,59 @@
                 <button type="button" class="sidebar-close-btn" onclick="toggleSidebar(false)" aria-label="Close Navigation">✕</button>
             </div>
 
+            @php
+                $u = auth()->user();
+                $role = $u->role;
+
+                // Enterprise Role-Based Access Scopes:
+                $canSeeDetainees = in_array($role, ['admin', 'records_officer', 'court_liaison', 'it_officer', 'state_attorney']);
+                $canSeeRemandWatch = true; // Fundamental human rights watchdog across all stakeholders (Prisons, Judiciary, ODPP, Legal Aid)
+                $canSeeCases = in_array($role, ['admin', 'court_registry', 'state_attorney', 'legal_aid', 'court_liaison']);
+                $canSeeCalendar = in_array($role, ['admin', 'court_liaison', 'court_registry', 'state_attorney', 'legal_aid']);
+                $canSeeTransfers = in_array($role, ['admin', 'records_officer', 'court_liaison']);
+                $canSeeReleases = in_array($role, ['admin', 'records_officer', 'legal_aid']);
+                $canSeeInterop = in_array($role, ['admin', 'it_officer', 'court_registry']);
+                $canSeeAuditLogs = in_array($role, ['admin', 'it_officer']);
+
+                $scopeLabels = [
+                    'admin' => 'Full Administrative Oversight',
+                    'records_officer' => 'Custodial Admissions & Muster Roll',
+                    'court_liaison' => 'Court Escort & Production Schedules',
+                    'court_registry' => 'Judicial Filings & Cause Lists',
+                    'state_attorney' => 'Prosecution & Remand Limitation',
+                    'legal_aid' => 'Defense & Article 23(6) Bail Watch',
+                    'it_officer' => 'ICT & Interoperability Bus',
+                ];
+            @endphp
+
+            <!-- Officer Role & Scope Clearance Card -->
+            <div class="sidebar-officer-card">
+                <div class="officer-card-header">
+                    <span class="officer-card-role">{{ $u->role_label }}</span>
+                    <span class="officer-card-dot" title="Authorized System Node"></span>
+                </div>
+                <div class="officer-card-agency">{{ $u->institution ?? 'Uganda Prisons Service' }}</div>
+                <div class="officer-card-scope">{{ $scopeLabels[$role] ?? 'Operational Clearance' }}</div>
+            </div>
+
             <div class="sidebar-scroll">
                 <!-- Group 1: Core Operations -->
                 <div>
-                    <div class="nav-group-title">Core Operations</div>
+                    <div class="nav-group-title">
+                        @if($role === 'court_registry')
+                            Judicial Registry
+                        @elseif($role === 'state_attorney')
+                            Prosecution Desk
+                        @elseif($role === 'legal_aid')
+                            Defense Advocacy
+                        @elseif($role === 'records_officer')
+                            Inmate Custody
+                        @elseif($role === 'court_liaison')
+                            Court Escort Unit
+                        @else
+                            Core Operations
+                        @endif
+                    </div>
                     <ul class="nav-list">
                         <li class="nav-item">
                             <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -39,115 +88,141 @@
                             </a>
                         </li>
 
-                        <li class="nav-item">
-                            <a href="{{ route('detainees.index') }}" class="{{ request()->routeIs('detainees.*') ? 'active' : '' }}">
-                                <div class="nav-link-left">
-                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                                    </svg>
-                                    <span>Detainees</span>
-                                </div>
-                                <span class="nav-pill">{{ \App\Models\Detainee::whereIn('custody_status', ['Remand', 'Convicted'])->count() }}</span>
-                            </a>
-                        </li>
+                        @if($canSeeDetainees)
+                            <li class="nav-item">
+                                <a href="{{ route('detainees.index') }}" class="{{ request()->routeIs('detainees.*') ? 'active' : '' }}">
+                                    <div class="nav-link-left">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                        </svg>
+                                        <span>Detainees</span>
+                                    </div>
+                                    <span class="nav-pill">{{ \App\Models\Detainee::whereIn('custody_status', ['Remand', 'Convicted'])->count() }}</span>
+                                </a>
+                            </li>
+                        @endif
 
-                        <li class="nav-item">
-                            <a href="{{ route('remand-watch.index') }}" class="{{ request()->routeIs('remand-watch.*') ? 'active' : '' }}">
-                                <div class="nav-link-left">
-                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                    </svg>
-                                    <span>Remand Watch (Art. 23)</span>
-                                </div>
-                                @php
-                                    $overdueCount = \App\Models\Detainee::where('custody_status', 'Remand')->get()->filter(fn($d) => $d->remand_alert_level['level'] === 'overdue')->count();
-                                @endphp
-                                @if($overdueCount > 0)
-                                    <span class="nav-pill pill-alert" title="{{ $overdueCount }} remand overstay alerts">{{ $overdueCount }}</span>
-                                @endif
-                            </a>
-                        </li>
+                        @if($canSeeRemandWatch)
+                            <li class="nav-item">
+                                <a href="{{ route('remand-watch.index') }}" class="{{ request()->routeIs('remand-watch.*') ? 'active' : '' }}">
+                                    <div class="nav-link-left">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        <span>Remand Watch (Art. 23)</span>
+                                    </div>
+                                    @php
+                                        $overdueCount = \App\Models\Detainee::where('custody_status', 'Remand')->get()->filter(fn($d) => $d->remand_alert_level['level'] === 'overdue')->count();
+                                    @endphp
+                                    @if($overdueCount > 0)
+                                        <span class="nav-pill pill-alert" title="{{ $overdueCount }} remand overstay alerts">{{ $overdueCount }}</span>
+                                    @endif
+                                </a>
+                            </li>
+                        @endif
 
-                        <li class="nav-item">
-                            <a href="{{ route('cases.index') }}" class="{{ request()->routeIs('cases.*') ? 'active' : '' }}">
-                                <div class="nav-link-left">
-                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                    </svg>
-                                    <span>Court Cases</span>
-                                </div>
-                            </a>
-                        </li>
+                        @if($canSeeCases)
+                            <li class="nav-item">
+                                <a href="{{ route('cases.index') }}" class="{{ request()->routeIs('cases.*') ? 'active' : '' }}">
+                                    <div class="nav-link-left">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                        </svg>
+                                        <span>Court Cases</span>
+                                    </div>
+                                </a>
+                            </li>
+                        @endif
 
-                        <li class="nav-item">
-                            <a href="{{ route('appearances.index') }}" class="{{ request()->routeIs('appearances.*') ? 'active' : '' }}">
-                                <div class="nav-link-left">
-                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                    </svg>
-                                    <span>Court Calendar</span>
-                                </div>
-                            </a>
-                        </li>
+                        @if($canSeeCalendar)
+                            <li class="nav-item">
+                                <a href="{{ route('appearances.index') }}" class="{{ request()->routeIs('appearances.*') ? 'active' : '' }}">
+                                    <div class="nav-link-left">
+                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+                                        <span>Court Calendar</span>
+                                    </div>
+                                </a>
+                            </li>
+                        @endif
                     </ul>
                 </div>
 
-                <!-- Group 2: Custody Movements -->
-                <div>
-                    <div class="nav-group-title">Custody Movements</div>
-                    <ul class="nav-list">
-                        <li class="nav-item">
-                            <a href="{{ route('transfers.index') }}" class="{{ request()->routeIs('transfers.*') ? 'active' : '' }}">
-                                <div class="nav-link-left">
-                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
-                                    </svg>
-                                    <span>Transfers</span>
-                                </div>
-                            </a>
-                        </li>
+                <!-- Group 2: Custody Movements (Only displayed for roles handling movements/releases) -->
+                @if($canSeeTransfers || $canSeeReleases)
+                    <div>
+                        <div class="nav-group-title">
+                            @if($role === 'legal_aid')
+                                Bail Releases
+                            @else
+                                Custody Movements
+                            @endif
+                        </div>
+                        <ul class="nav-list">
+                            @if($canSeeTransfers)
+                                <li class="nav-item">
+                                    <a href="{{ route('transfers.index') }}" class="{{ request()->routeIs('transfers.*') ? 'active' : '' }}">
+                                        <div class="nav-link-left">
+                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                                            </svg>
+                                            <span>Transfers</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            @endif
 
-                        <li class="nav-item">
-                            <a href="{{ route('releases.index') }}" class="{{ request()->routeIs('releases.*') ? 'active' : '' }}">
-                                <div class="nav-link-left">
-                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                    </svg>
-                                    <span>Discharges</span>
-                                </div>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+                            @if($canSeeReleases)
+                                <li class="nav-item">
+                                    <a href="{{ route('releases.index') }}" class="{{ request()->routeIs('releases.*') ? 'active' : '' }}">
+                                        <div class="nav-link-left">
+                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                            </svg>
+                                            <span>Discharges</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                @endif
 
-                <!-- Group 3: Inter-Agency & Audits -->
-                <div>
-                    <div class="nav-group-title">Interoperability & Audits</div>
-                    <ul class="nav-list">
-                        <li class="nav-item">
-                            <a href="{{ route('interop.index') }}" class="{{ request()->routeIs('interop.*') ? 'active' : '' }}">
-                                <div class="nav-link-left">
-                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                    </svg>
-                                    <span>Interoperability</span>
-                                </div>
-                                <span class="nav-pill" style="background: rgba(250, 204, 21, 0.2); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.5);">ECCMIS</span>
-                            </a>
-                        </li>
+                <!-- Group 3: Inter-Agency & Audits (Only displayed for roles handling IT/Judiciary sync/Audits) -->
+                @if($canSeeInterop || $canSeeAuditLogs)
+                    <div>
+                        <div class="nav-group-title">Interoperability & Audits</div>
+                        <ul class="nav-list">
+                            @if($canSeeInterop)
+                                <li class="nav-item">
+                                    <a href="{{ route('interop.index') }}" class="{{ request()->routeIs('interop.*') ? 'active' : '' }}">
+                                        <div class="nav-link-left">
+                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                            </svg>
+                                            <span>Interoperability</span>
+                                        </div>
+                                        <span class="nav-pill" style="background: rgba(250, 204, 21, 0.2); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.5);">ECCMIS</span>
+                                    </a>
+                                </li>
+                            @endif
 
-                        <li class="nav-item">
-                            <a href="{{ route('audit-logs.index') }}" class="{{ request()->routeIs('audit-logs.*') ? 'active' : '' }}">
-                                <div class="nav-link-left">
-                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
-                                    </svg>
-                                    <span>Audit Logs</span>
-                                </div>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
+                            @if($canSeeAuditLogs)
+                                <li class="nav-item">
+                                    <a href="{{ route('audit-logs.index') }}" class="{{ request()->routeIs('audit-logs.*') ? 'active' : '' }}">
+                                        <div class="nav-link-left">
+                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                                            </svg>
+                                            <span>Audit Logs</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            @endif
+                        </ul>
+                    </div>
+                @endif
             </div>
 
             <div class="sidebar-footer">

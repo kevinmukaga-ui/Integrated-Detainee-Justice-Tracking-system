@@ -169,4 +169,42 @@ class DetaineeJusticeTrackingTest extends TestCase
             'direction' => 'INCOMING',
         ]);
     }
+
+    public function test_sidebar_adapts_navigation_links_per_user_role(): void
+    {
+        // 1. State Attorney (ODPP) - Should see Prosecution Cases & Remand Watch, but NOT Prison Transfers or Discharges
+        $stateAttorney = User::where('role', 'state_attorney')->first();
+        $this->actingAs($stateAttorney);
+        $res = $this->get('/');
+        $res->assertStatus(200);
+        $res->assertSee('Prosecution Desk');
+        $res->assertSee('Remand Watch (Art. 23)');
+        $res->assertSee('Court Cases');
+        $res->assertDontSee('Transfers');
+        $res->assertDontSee('Discharges');
+        $res->assertDontSee('Audit Logs');
+
+        // 2. Records Officer (Uganda Prisons Service) - Sees Custody, Transfers, Discharges, but NOT IT Audit Logs or Interop
+        $recordsOfficer = User::where('role', 'records_officer')->first();
+        $this->actingAs($recordsOfficer);
+        $res = $this->get('/');
+        $res->assertStatus(200);
+        $res->assertSee('Inmate Custody');
+        $res->assertSee('Detainees');
+        $res->assertSee('Transfers');
+        $res->assertSee('Discharges');
+        $res->assertDontSee('Interoperability');
+        $res->assertDontSee('Audit Logs');
+
+        // 3. Court Registry (Judiciary) - Sees Judicial Registry & ECCMIS, but NOT Prison Transfers
+        $courtRegistry = User::where('role', 'court_registry')->first();
+        $this->actingAs($courtRegistry);
+        $res = $this->get('/');
+        $res->assertStatus(200);
+        $res->assertSee('Judicial Registry');
+        $res->assertSee('Court Cases');
+        $res->assertSee('Court Calendar');
+        $res->assertSee('Interoperability');
+        $res->assertDontSee('Transfers');
+    }
 }
