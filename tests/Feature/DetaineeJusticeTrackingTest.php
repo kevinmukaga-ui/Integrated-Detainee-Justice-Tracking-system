@@ -133,6 +133,9 @@ class DetaineeJusticeTrackingTest extends TestCase
         $admin = User::where('email', 'admin@luzira.go.ug')->first();
         $this->actingAs($admin);
 
+        $indexResponse = $this->get(route('appearances.index'));
+        $indexResponse->assertStatus(200);
+
         $response = $this->get(route('appearances.sheet'));
         $response->assertStatus(200);
         $response->assertSee('COURT ESCORT', false);

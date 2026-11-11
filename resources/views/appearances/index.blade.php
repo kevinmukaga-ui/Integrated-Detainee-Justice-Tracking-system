@@ -117,11 +117,6 @@
                         </tr>
                     @endforelse
                 </tbody>
-                                No court appearance records match the active criteria.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
             </table>
         </div>
         <div style="padding: 16px 20px; border-top: 1px solid #e2e8f0;">
