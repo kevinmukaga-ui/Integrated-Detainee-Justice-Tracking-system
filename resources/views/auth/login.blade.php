@@ -64,6 +64,7 @@
            LEFT HERO SECTION
            Exact trapezoid shape from user's diagram:
            Top-right width is wider than bottom-right!
+           Smooth rounded radius on all corners including the slanting line!
            Single solid background color - zero gradients!
            ------------------------------------------------------------- */
         .hero-section {
@@ -73,11 +74,10 @@
             min-height: 490px;
             /* Single solid Judiciary Royal Purple color - zero gradients */
             background-color: #4a0e4e;
-            /* Exact trapezoid shape matching user's black border diagram:
-               Left: 0, Top: 0 to 100%
-               Right edge is slanted inward from 100% at top to 91% at bottom! */
-            clip-path: polygon(0 0, 100% 0, 91% 100%, 0 100%);
-            border-radius: 24px 0 0 24px;
+            /* Rounded trapezoid with smooth corners on the slanting line */
+            clip-path: url(#heroRoundedTrapezoid);
+            -webkit-clip-path: url(#heroRoundedTrapezoid);
+            border-radius: 24px;
             padding: 26px 26px;
             display: flex;
             flex-direction: column;
@@ -591,6 +591,15 @@
     </style>
 </head>
 <body>
+
+    <!-- SVG Defs for Rounded Trapezoid (Smooth corner radius on top & bottom of slanting line) -->
+    <svg width="0" height="0" style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
+        <defs>
+            <clipPath id="heroRoundedTrapezoid" clipPathUnits="objectBoundingBox">
+                <path d="M 0,0.05 Q 0,0 0.06,0 L 0.94,0 Q 1.0,0 0.99,0.05 L 0.92,0.95 Q 0.91,1.0 0.85,1.0 L 0.06,1.0 Q 0,1.0 0,0.95 Z" />
+            </clipPath>
+        </defs>
+    </svg>
 
     <!-- Main Centered Floating Card -->
     <div class="auth-master-card">
