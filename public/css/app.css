@@ -126,6 +126,15 @@ html, body {
     gap: 10px;
     text-decoration: none;
     color: #ffffff;
+    min-width: 0;
+}
+
+.brand-judiciary-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
 }
 
 .brand-crest {
@@ -146,22 +155,29 @@ html, body {
 
 .brand-info {
     line-height: 1.2;
+    min-width: 0;
 }
 
 .brand-info h1 {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.5px;
     color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .brand-info span {
-    font-size: 10px;
+    font-size: 9.5px;
     color: #facc15;
     letter-spacing: 0.4px;
     text-transform: uppercase;
     display: block;
-    font-weight: 600;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .sidebar-close-btn {

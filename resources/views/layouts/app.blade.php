@@ -13,11 +13,11 @@
         <!-- 1. Fixed Pinned Sidebar -->
         <aside class="app-sidebar" id="appSidebar">
             <div class="sidebar-header">
-                <a href="{{ route('dashboard') }}" class="brand-link">
-                    <div class="brand-crest">UG</div>
+                <a href="{{ route('dashboard') }}" class="brand-link" title="The Judiciary of Uganda - IDJTS Luzira Complex">
+                    <img src="{{ asset('images/judiciary-logo.png') }}" alt="Judiciary of Uganda" class="brand-judiciary-logo">
                     <div class="brand-info">
                         <h1>IDJTS LUZIRA</h1>
-                        <span>Justice Tracking</span>
+                        <span>The Judiciary</span>
                     </div>
                 </a>
                 <button type="button" class="sidebar-close-btn" onclick="toggleSidebar(false)" aria-label="Close Navigation">✕</button>

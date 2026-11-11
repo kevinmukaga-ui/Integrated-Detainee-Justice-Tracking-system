@@ -24,11 +24,11 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .login-header {
-            background: #0f172a;
+            background: #4a0e4e;
             color: #ffffff;
             padding: 30px;
             text-align: center;
-            border-bottom: 3px solid #d97706;
+            border-bottom: 3px solid #facc15;
         }
         .login-header .gov-crest {
             width: 54px;
@@ -81,11 +81,11 @@
 
     <div class="login-card">
         <div class="login-header">
-            <div class="gov-crest">UG</div>
+            <img src="{{ asset('images/judiciary-logo.png') }}" alt="Judiciary of Uganda" style="width: 72px; height: 72px; object-fit: contain; margin: 0 auto 12px; display: block; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));">
             <h2>IDJTS LUZIRA PRISON</h2>
-            <p>Integrated Detainee Justice Tracking System (Uganda)</p>
-            <span style="font-size: 11px; color: #d97706; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
-                UPS • JUDICIARY • ODPP INTEROPERABLE NODE
+            <p style="color: #f3e8ff;">Integrated Detainee Justice Tracking System (Uganda)</p>
+            <span style="font-size: 11px; color: #facc15; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                THE JUDICIARY OF UGANDA • UPS • ODPP
             </span>
         </div>
 
