@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Hi Officer • IDJTS LUZIRA PRISON</title>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon.png') }}?v={{ file_exists(public_path('images/favicon.png')) ? filemtime(public_path('images/favicon.png')) : 1 }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v={{ file_exists(public_path('favicon.ico')) ? filemtime(public_path('favicon.ico')) : 1 }}">
@@ -13,22 +13,27 @@
             padding: 0;
         }
 
-        html, body {
-            height: 100%;
-            width: 100%;
+        html {
+            min-height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
 
         body {
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            margin: 0;
             padding: 24px 16px;
-            /* Single solid background color - zero gradients */
-            background-color: #110314;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* Solid prestigious judicial background - NOT just dark, zero gradients */
+            background-color: #f3edf5;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             color: #0f172a;
+            overflow-x: hidden;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         /* -------------------------------------------------------------
@@ -39,17 +44,20 @@
             z-index: 10;
             width: 100%;
             max-width: 860px;
-            height: 530px;
+            min-height: 520px;
             background-color: #ffffff; /* Single solid white - zero gradients */
             border-radius: 32px;
             padding: 10px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+            border: 1px solid #e5dbe8;
+            box-shadow: 
+                0 20px 50px rgba(74, 14, 78, 0.09),
+                0 4px 16px rgba(0, 0, 0, 0.05);
             display: grid;
             grid-template-columns: 410px 1fr;
             gap: 12px;
             align-items: stretch;
-            margin: auto;
-            overflow: hidden;
+            margin: auto; /* Ensures seamless vertical scrolling without cutoff */
+            box-sizing: border-box;
         }
 
         /* -------------------------------------------------------------
@@ -62,6 +70,7 @@
             position: relative;
             width: 100%;
             height: 100%;
+            min-height: 490px;
             /* Single solid Judiciary Royal Purple color - zero gradients */
             background-color: #4a0e4e;
             /* Exact trapezoid shape matching user's black border diagram:
@@ -74,6 +83,7 @@
             flex-direction: column;
             justify-content: space-between;
             color: #ffffff;
+            box-sizing: border-box;
         }
 
         /* Top Row in Hero */
@@ -130,7 +140,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
         }
 
         .hero-crest-img {
@@ -254,6 +264,7 @@
             background-color: #ffffff;
             border-radius: 0 32px 32px 0;
             min-width: 0;
+            box-sizing: border-box;
         }
 
         /* Top Bar */
@@ -337,13 +348,14 @@
             width: 100%;
             height: 42px;
             padding: 0 14px;
-            font-size: 13px;
+            font-size: 13.5px;
             color: #0f172a;
             background-color: #ffffff;
-            border: 1.5px solid #e2e8f0;
+            border: 1.5px solid #cbd5e1;
             border-radius: 8px;
             outline: none;
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            box-sizing: border-box;
         }
 
         .input-control:focus {
@@ -465,37 +477,115 @@
             background-color: #fdf4ff;
         }
 
-        /* Responsive Breakpoint */
+        /* -------------------------------------------------------------
+           RESPONSIVE MOBILE BREAKPOINT (< 820px)
+           Fixed: Smooth scrollable layout, compact mobile header banner,
+           and instant visibility of login form & submit button!
+           ------------------------------------------------------------- */
         @media (max-width: 820px) {
             body {
-                padding: 12px 8px;
+                padding: 16px 12px;
+                justify-content: flex-start; /* Prevents overflow clip at top */
             }
 
             .auth-master-card {
                 grid-template-columns: 1fr;
-                max-width: 420px;
+                max-width: 440px;
+                min-height: auto;
                 height: auto;
                 border-radius: 24px;
+                padding: 8px;
+                margin: 10px auto;
+                overflow: visible; /* Allows natural scrolling */
             }
 
+            /* Compact Mobile Header (Takes ~90px, not 320px!) */
             .hero-section {
                 clip-path: none;
-                border-radius: 20px 20px 0 0;
-                min-height: 280px;
-                padding-right: 24px;
+                border-radius: 18px 18px 0 0;
+                min-height: auto;
+                height: auto;
+                padding: 16px 18px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero-top-bar {
+                margin-bottom: 2px;
             }
 
             .hero-centerpiece {
                 padding-right: 0;
+                margin: 0;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                text-align: left;
+            }
+
+            .hero-crest-circle {
+                width: 44px;
+                height: 44px;
+                margin: 0;
+                flex-shrink: 0;
+            }
+
+            .hero-crest-img {
+                width: 32px;
+                height: 32px;
+            }
+
+            .hero-system-title {
+                font-size: 18px;
+            }
+
+            .hero-system-sub {
+                font-size: 10px;
+                margin-top: 1px;
+            }
+
+            .hero-system-desc {
+                display: none; /* Hide verbose paragraph on small screens */
             }
 
             .hero-bottom-row {
                 padding-right: 0;
+                margin-top: 4px;
+            }
+
+            .hero-officer-pill {
+                padding: 3px 8px 3px 3px;
+            }
+
+            .hero-officer-avatar {
+                width: 22px;
+                height: 22px;
+                font-size: 9px;
+            }
+
+            .hero-officer-name {
+                font-size: 10px;
+            }
+
+            .hero-officer-role {
+                font-size: 8.5px;
             }
 
             .form-console {
-                padding: 24px 20px;
-                border-radius: 0 0 20px 20px;
+                padding: 20px 18px 16px 18px;
+                border-radius: 0 0 18px 18px;
+            }
+
+            .console-top-bar {
+                display: none; /* Logo is already shown in the compact hero header above */
+            }
+
+            .console-greeting {
+                margin: 0 0 16px;
+            }
+
+            .console-greeting h1 {
+                font-size: 22px;
             }
         }
     </style>
@@ -526,11 +616,13 @@
                 <div class="hero-crest-circle">
                     <img src="{{ asset('images/judiciary-logo.png') }}" alt="Judiciary Emblem" class="hero-crest-img">
                 </div>
-                <h2 class="hero-system-title">IDJTS <span>LUZIRA</span></h2>
-                <div class="hero-system-sub">IDJTS LUZIRA PRISON</div>
-                <p class="hero-system-desc">
-                    Integrated Custodial Tracking & Constitutional Bail Limit Monitoring for Luzira Prison Complex.
-                </p>
+                <div>
+                    <h2 class="hero-system-title">IDJTS <span>LUZIRA</span></h2>
+                    <div class="hero-system-sub">IDJTS LUZIRA PRISON</div>
+                    <p class="hero-system-desc">
+                        Integrated Custodial Tracking & Constitutional Bail Limit Monitoring for Luzira Prison Complex.
+                    </p>
+                </div>
             </div>
 
             <!-- Bottom Row: Officer Persona Pill + Carousel Arrows -->
@@ -552,7 +644,7 @@
 
         <!-- =========================================================
              RIGHT: CLEAN WHITE LOGIN CONSOLE
-             No Google login! Solid flat colors, zero gradients!
+             Direct, scrollable, zero gradients!
              ========================================================= -->
         <div class="form-console">
             <div>
@@ -590,7 +682,7 @@
                     </div>
                 @endif
 
-                <!-- Credentials Form (Direct & Clean - No Google Button) -->
+                <!-- Credentials Form (Direct & Clean - Zero Gradients) -->
                 <form action="{{ route('login.post') }}" method="POST" id="mainLoginForm">
                     @csrf
                     <div class="form-inputs-group">
