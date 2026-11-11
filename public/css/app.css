@@ -96,27 +96,28 @@ html, body {
 }
 
 /* ==========================================================================
-   1. Pinned Sidebar Navigation (Judiciary Royal Purple & Gold)
+   1. Pinned Sidebar Navigation (Judiciary Solid Scheme - No Gradients)
    ========================================================================== */
 .app-sidebar {
     width: var(--sidebar-width);
     height: 100vh;
-    background-color: #240a2c;
+    background-color: #1a0926;
     color: #f3e8ff;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    border-right: 1px solid rgba(245, 158, 11, 0.2);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
     z-index: 50;
 }
 
 .sidebar-header {
     height: var(--topbar-height);
-    padding: 0 18px;
+    padding: 0 16px;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid rgba(245, 158, 11, 0.2);
-    background: #17041d;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #1a0926;
 }
 
 .brand-link {
@@ -131,7 +132,7 @@ html, body {
     width: 32px;
     height: 32px;
     background: #f59e0b;
-    color: #17041d;
+    color: #1a0926;
     font-size: 13px;
     font-weight: 900;
     border-radius: var(--radius-sm);
@@ -163,6 +164,24 @@ html, body {
     font-weight: 600;
 }
 
+.sidebar-close-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #e9d5ff;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 8px;
+    line-height: 1;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-close-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
 .sidebar-scroll {
     flex: 1;
     overflow-y: auto;
@@ -170,13 +189,14 @@ html, body {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    background-color: #1a0926;
 }
 
 .sidebar-scroll::-webkit-scrollbar {
     width: 4px;
 }
 .sidebar-scroll::-webkit-scrollbar-thumb {
-    background: #4a154b;
+    background: #39174f;
     border-radius: 4px;
 }
 
@@ -184,7 +204,7 @@ html, body {
     font-size: 10px;
     font-weight: 700;
     text-transform: uppercase;
-    color: #c084fc;
+    color: #a855f7;
     letter-spacing: 0.8px;
     padding: 0 10px 6px;
 }
@@ -200,26 +220,27 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 7px 10px;
-    color: #e9d5ff;
+    padding: 8px 12px;
+    color: #d8b4fe;
     text-decoration: none;
     border-radius: var(--radius-sm);
     font-size: 12.5px;
     font-weight: 500;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
     border-left: 3px solid transparent;
+    background: transparent;
 }
 
 .nav-item a:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--white);
+    background: #281138;
+    color: #ffffff;
 }
 
 .nav-item a.active {
-    background: #3b1142;
+    background: #35164a;
     color: #fbbf24;
     font-weight: 700;
-    border-left-color: #f59e0b;
+    border-left: 3px solid #f59e0b;
 }
 
 .nav-item a.active svg {
@@ -249,11 +270,16 @@ html, body {
 .nav-pill {
     font-size: 10px;
     font-weight: 700;
-    padding: 1px 6px;
+    padding: 1px 7px;
     border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.12);
     color: #f3e8ff;
     flex-shrink: 0;
+}
+
+.nav-item a.active .nav-pill {
+    background: #4c1d63;
+    color: #fde68a;
 }
 
 .nav-pill.pill-alert {
@@ -272,11 +298,11 @@ html, body {
 }
 
 .sidebar-footer {
-    padding: 10px 14px;
-    background: #140316;
+    padding: 12px 16px;
+    background-color: #1a0926;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 11px;
-    color: #d8b4fe;
+    color: #c084fc;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -314,6 +340,36 @@ html, body {
     align-items: center;
     gap: 12px;
     min-width: 0;
+}
+
+.sidebar-toggle-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--slate-200);
+    background: var(--slate-50);
+    color: var(--slate-700);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-toggle-btn:hover {
+    background: var(--slate-100);
+    color: var(--slate-900);
+    border-color: var(--slate-300);
+}
+
+.sidebar-toggle-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.sidebar-backdrop {
+    display: none;
 }
 
 .topbar-title h2 {
@@ -1177,4 +1233,145 @@ textarea.form-control {
     justify-content: flex-end;
     gap: 10px;
     flex-shrink: 0;
+}
+
+/* ==========================================================================
+   11. Responsive Design & Off-Canvas Drawer Navigation
+   ========================================================================== */
+@media (max-width: 992px) {
+    .sidebar-toggle-btn {
+        display: inline-flex;
+    }
+
+    .sidebar-close-btn {
+        display: inline-flex;
+    }
+
+    .app-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 270px;
+        max-width: 82vw;
+        height: 100vh;
+        z-index: 1050;
+        transform: translateX(-100%);
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .app-shell.sidebar-open .app-sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(2px);
+        z-index: 1040;
+        display: none;
+    }
+
+    .app-shell.sidebar-open .sidebar-backdrop {
+        display: block;
+    }
+
+    .app-viewport {
+        width: 100vw;
+        max-width: 100vw;
+        margin-left: 0;
+    }
+
+    .app-topbar {
+        padding: 0 16px;
+        gap: 10px;
+    }
+
+    .topbar-title h2 {
+        font-size: 14px;
+        max-width: 260px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .topbar-title p {
+        display: none; /* Hide verbose subtitle to prevent collision with role selector */
+    }
+
+    .topbar-right {
+        gap: 8px;
+    }
+
+    .user-chip .user-name {
+        display: none; /* Show avatar circle only to save space */
+    }
+
+    .role-quick-select label {
+        display: none; /* Dropdown itself shows the selected role */
+    }
+
+    .role-quick-select select {
+        max-width: 145px;
+        font-size: 11.5px;
+    }
+
+    .content-inner {
+        padding: 16px 14px;
+        gap: 14px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row-2,
+    .form-row-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-topbar {
+        padding: 0 10px;
+        gap: 6px;
+    }
+
+    .topbar-title h2 {
+        max-width: 130px;
+        font-size: 13px;
+    }
+
+    .station-tag {
+        display: none; /* Prioritize role switcher and logout on mobile */
+    }
+
+    .role-quick-select select {
+        max-width: 110px;
+        font-size: 11px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-secondary.btn-sm,
+    .btn-primary.btn-sm {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+
+    .modal-overlay {
+        padding: 10px;
+    }
+
+    .modal-box {
+        max-height: calc(100vh - 20px);
+    }
 }

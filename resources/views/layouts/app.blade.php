@@ -11,7 +11,7 @@
 
     <div class="app-shell">
         <!-- 1. Fixed Pinned Sidebar -->
-        <aside class="app-sidebar">
+        <aside class="app-sidebar" id="appSidebar">
             <div class="sidebar-header">
                 <a href="{{ route('dashboard') }}" class="brand-link">
                     <div class="brand-crest">UG</div>
@@ -20,6 +20,7 @@
                         <span>Justice Tracking</span>
                     </div>
                 </a>
+                <button type="button" class="sidebar-close-btn" onclick="toggleSidebar(false)" aria-label="Close Navigation">✕</button>
             </div>
 
             <div class="sidebar-scroll">
@@ -155,11 +156,19 @@
             </div>
         </aside>
 
+        <!-- Mobile / Tablet Sidebar Backdrop -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
         <!-- 2. Main Viewport Area -->
         <div class="app-viewport">
             <!-- Pinned Topbar (Clean, Non-Colliding Layout) -->
             <header class="app-topbar">
                 <div class="topbar-left">
+                    <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" aria-label="Toggle Navigation">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
                     <div class="topbar-title">
                         <h2>@yield('header_title', 'Luzira Complex Detainee Justice Dashboard')</h2>
                         <p>Uganda Prisons • Judiciary (ECCMIS) • ODPP (PROCAMIS)</p>

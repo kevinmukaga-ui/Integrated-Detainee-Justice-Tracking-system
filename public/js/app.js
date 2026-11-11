@@ -75,4 +75,33 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
+
+    // 5. Responsive Sidebar Drawer for Small/Tablet Screens
+    window.toggleSidebar = function (force) {
+        const shell = document.querySelector('.app-shell');
+        if (!shell) return;
+        if (typeof force === 'boolean') {
+            if (force) {
+                shell.classList.add('sidebar-open');
+            } else {
+                shell.classList.remove('sidebar-open');
+            }
+        } else {
+            shell.classList.toggle('sidebar-open');
+        }
+    };
+
+    // Close mobile drawer on Escape key
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            window.toggleSidebar(false);
+        }
+    });
+
+    // Auto-close mobile drawer when resizing back to desktop
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 992) {
+            window.toggleSidebar(false);
+        }
+    });
 });
