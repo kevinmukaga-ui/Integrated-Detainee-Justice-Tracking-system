@@ -91,7 +91,7 @@
                         <div class="form-row-3">
                             <div class="form-group">
                                 <label for="prison_number">Assigned Prison Number <span style="color: red;">*</span></label>
-                                <input type="text" name="prison_number" id="prison_number" class="form-control" value="{{ old('prison_number', 'LUP/' . rand(1000, 9999) . '/' . date('y')) }}" required style="font-family: monospace; font-weight: 700; color: #0284c7;">
+                                <input type="text" name="prison_number" id="prison_number" class="form-control" value="{{ old('prison_number', 'LUP/' . rand(1000, 9999) . '/' . date('y')) }}" required style="font-family: monospace; font-weight: 700; color: #4a0e4e;">
                             </div>
                             <div class="form-group">
                                 <label for="station_id">Luzira Facility Station <span style="color: red;">*</span></label>

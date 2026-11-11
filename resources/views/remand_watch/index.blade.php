@@ -115,7 +115,7 @@
                             <td>
                                 <strong style="color: #0f172a; font-size: 14px;">{{ $d->full_name }}</strong>
                                 <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">
-                                    No: <strong style="color: #0284c7; font-family: monospace;">{{ $d->prison_number }}</strong>
+                                    No: <strong style="color: #4a0e4e; font-family: monospace;">{{ $d->prison_number }}</strong>
                                     • <span class="badge badge-neutral" style="font-size: 9.5px; padding: 1px 4px;">{{ $d->station->code }}</span>
                                 </div>
                                 <div style="font-size: 11px; color: #94a3b8; margin-top: 1px;">

@@ -12,7 +12,7 @@
                 <div>
                     <h3>Edit Court Case Particulars</h3>
                     <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">
-                        Case No: <strong style="font-family: monospace; color: #0284c7;">{{ $courtCase->case_number }}</strong>
+                        Case No: <strong style="font-family: monospace; color: #4a0e4e;">{{ $courtCase->case_number }}</strong>
                         • Offense: <strong>{{ $courtCase->charge_title }}</strong>
                     </div>
                 </div>
@@ -32,7 +32,7 @@
                         <div class="form-row-2">
                             <div class="form-group">
                                 <label>Official Case Number</label>
-                                <input type="text" class="form-control" value="{{ $courtCase->case_number }}" disabled style="background: #f8fafc; font-weight: 700; color: #0284c7; font-family: monospace;">
+                                <input type="text" class="form-control" value="{{ $courtCase->case_number }}" disabled style="background: #f8fafc; font-weight: 700; color: #4a0e4e; font-family: monospace;">
                             </div>
                             <div class="form-group">
                                 <label for="police_file_number">Police File Number (CRB)</label>

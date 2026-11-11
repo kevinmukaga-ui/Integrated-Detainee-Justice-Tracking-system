@@ -7,25 +7,45 @@
 @section('content')
 
     <!-- Top Action Toolbar -->
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
-        <a href="{{ route('detainees.index') }}" class="btn btn-secondary btn-sm">&larr; Back to Register</a>
+    <div class="docket-toolbar">
+        <a href="{{ route('detainees.index') }}" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 6px;">
+            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+            Back to Registry
+        </a>
 
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button onclick="openModal('modalScheduleAppearance')" class="btn btn-primary btn-sm">
+        <div class="docket-toolbar-actions">
+            <button onclick="openModal('modalScheduleAppearance')" class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center; gap: 6px;">
+                <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
                 + Schedule Court Hearing
             </button>
-            <button onclick="openModal('modalLinkCase')" class="btn btn-secondary btn-sm">
+            <button onclick="openModal('modalLinkCase')" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 6px;">
+                <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                </svg>
                 + Link Court Case
             </button>
-            <button onclick="openModal('modalTransfer')" class="btn btn-secondary btn-sm">
+            <button onclick="openModal('modalTransfer')" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 6px;">
+                <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                </svg>
                 Initiate Transfer
             </button>
             @if($detainee->custody_status !== 'Discharged')
-                <button onclick="openModal('modalRelease')" class="btn btn-warning btn-sm">
+                <button onclick="openModal('modalRelease')" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 6px; border-color: #cbd5e1; color: #991b1b;">
+                    <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
                     Execute Discharge
                 </button>
             @endif
-            <a href="{{ route('detainees.edit', $detainee) }}" class="btn btn-secondary btn-sm" style="color: #64748b;">
+            <a href="{{ route('detainees.edit', $detainee) }}" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 6px;">
+                <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                </svg>
                 Edit Bio
             </a>
         </div>
@@ -36,45 +56,47 @@
         $alert = $detainee->remand_alert_level;
     @endphp
     @if($detainee->custody_status === 'Remand')
-        <div style="background: {{ $alert['level'] === 'overdue' ? '#fef2f2' : ($alert['level'] === 'critical' ? '#fffbeb' : '#f0fdf4') }}; border: 1px solid {{ $alert['level'] === 'overdue' ? '#fecaca' : ($alert['level'] === 'critical' ? '#fde68a' : '#bbf7d0') }}; border-radius: 12px; padding: 20px; margin-bottom: 24px; box-shadow: var(--shadow-sm);">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
-                <div>
-                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
-                        <span class="badge {{ $alert['class'] }}" style="font-size: 13px; padding: 5px 12px;">
+        <div class="remand-compliance-card {{ $alert['level'] }}">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px;">
+                <div style="flex: 1 1 500px; min-width: 0;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap;">
+                        <span class="badge {{ $alert['class'] }}" style="font-size: 11.5px; padding: 4px 10px; font-weight: 700; letter-spacing: 0.3px;">
                             {{ $alert['status'] }}
                         </span>
-                        <strong style="color: #0f172a; font-size: 15px;">Uganda Constitution Article 23(6) Remand Status</strong>
+                        <span style="color: #0f172a; font-size: 14.5px; font-weight: 800;">
+                            Uganda Constitution &bull; Article 23(6) Remand Status
+                        </span>
                     </div>
-                    <p style="color: #475569; font-size: 13.5px; max-width: 750px;">
+                    <p style="color: #475569; font-size: 13px; line-height: 1.5; margin: 0;">
                         {{ $alert['message'] }} 
                         @if($detainee->isCapitalOffense())
-                            (Capital offense maximum pre-trial remand limit is <strong>180 days</strong> before mandatory entitlement to apply for bail).
+                            (Capital offense statutory pre-trial remand limit is <strong>180 days</strong> before mandatory constitutional entitlement to apply for bail).
                         @else
-                            (Non-capital offense maximum pre-trial remand limit is <strong>60 days</strong> before mandatory entitlement to apply for bail).
+                            (Non-capital offense statutory pre-trial remand limit is <strong>60 days</strong> before mandatory constitutional entitlement to apply for bail).
                         @endif
                     </p>
                 </div>
 
-                <div style="text-align: right;">
-                    <div style="font-size: 28px; font-weight: 800; color: {{ $alert['level'] === 'overdue' ? '#dc2626' : '#0284c7' }};">
-                        {{ $detainee->days_on_remand }} <span style="font-size: 14px; color: #64748b; font-weight: 500;">days elapsed</span>
+                <div style="text-align: right; flex-shrink: 0;">
+                    <div style="font-size: 26px; font-weight: 800; line-height: 1; color: {{ $alert['level'] === 'overdue' ? '#dc2626' : ($alert['level'] === 'critical' ? '#d97706' : '#4a0e4e') }};">
+                        {{ $detainee->days_on_remand }} <span style="font-size: 13px; color: #64748b; font-weight: 600;">/ {{ $alert['limit'] }} days</span>
                     </div>
-                    <div style="font-size: 12px; color: #64748b;">
-                        Remanded since: <strong>{{ $detainee->remand_start_date ? $detainee->remand_start_date->format('d M Y') : 'N/A' }}</strong>
+                    <div style="font-size: 11.5px; color: #64748b; margin-top: 4px;">
+                        Remanded since: <strong style="color: #1e293b;">{{ $detainee->remand_start_date ? $detainee->remand_start_date->format('d M Y') : 'N/A' }}</strong>
                     </div>
                 </div>
             </div>
 
-            <!-- Visual Progress Meter -->
+            <!-- Sleek Progress Meter with Milestones -->
             @php
                 $pct = $alert['limit'] > 0 ? min(100, round(($detainee->days_on_remand / $alert['limit']) * 100)) : 0;
             @endphp
-            <div style="margin-top: 16px;">
-                <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: #64748b; margin-bottom: 4px;">
-                    <span>Remand Start (0 days)</span>
-                    <span>Constitutional Limit ({{ $alert['limit'] }} days)</span>
+            <div style="margin-top: 14px;">
+                <div style="display: flex; justify-content: space-between; font-size: 11px; color: #64748b; margin-bottom: 2px;">
+                    <span>Remand Inception (0 days)</span>
+                    <span>Statutory Limit ({{ $alert['limit'] }} days)</span>
                 </div>
-                <div class="remand-meter" style="height: 12px;">
+                <div class="remand-meter">
                     <div class="remand-fill {{ $alert['level'] }}" style="width: {{ $pct }}%;"></div>
                 </div>
             </div>
@@ -89,16 +111,17 @@
             <div class="detainee-avatar-placeholder">
                 {{ strtoupper(substr($detainee->first_name, 0, 1) . substr($detainee->last_name, 0, 1)) }}
             </div>
-            <h3 style="font-size: 17px; font-weight: 800; color: #0f172a;">{{ $detainee->full_name }}</h3>
-            <div style="font-size: 13px; color: #0284c7; font-weight: 700; font-family: monospace; margin: 4px 0 8px;">
+            <h3 style="font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 2px;">{{ $detainee->full_name }}</h3>
+            <div style="font-size: 13px; color: #4a0e4e; font-weight: 700; font-family: monospace; margin: 4px 0 10px;">
                 {{ $detainee->prison_number }}
             </div>
 
-            <span class="badge {{ $detainee->custody_status === 'Remand' ? 'badge-warning' : ($detainee->custody_status === 'Discharged' ? 'badge-success' : 'badge-neutral') }}">
+            <span class="badge {{ $detainee->custody_status === 'Remand' ? 'badge-warning' : ($detainee->custody_status === 'Discharged' ? 'badge-success' : 'badge-neutral') }}" style="font-size: 11px; padding: 4px 10px;">
                 {{ $detainee->custody_status }}
             </span>
 
             <div class="bio-details-list">
+                <div class="bio-group-title">Custodial Placement</div>
                 <div class="bio-item">
                     <span>Facility Station:</span>
                     <span>{{ $detainee->station->name }}</span>
@@ -108,25 +131,29 @@
                     <span>{{ $detainee->cell_block ?? 'Unassigned' }}</span>
                 </div>
                 <div class="bio-item">
+                    <span>Admission Date:</span>
+                    <span>{{ $detainee->admission_date->format('d M Y') }}</span>
+                </div>
+
+                <div class="bio-group-title">Civil & Biometric Identity</div>
+                <div class="bio-item">
                     <span>National ID / NIN:</span>
                     <span style="font-family: monospace;">{{ $detainee->national_id_nin ?? 'Not Provided' }}</span>
                 </div>
                 <div class="bio-item">
                     <span>Gender / Age:</span>
-                    <span>{{ $detainee->gender }}, {{ $detainee->date_of_birth ? $detainee->date_of_birth->age . ' years' : 'N/A' }}</span>
+                    <span>{{ $detainee->gender }}, {{ $detainee->date_of_birth ? $detainee->date_of_birth->age . ' yrs' : 'N/A' }}</span>
                 </div>
                 <div class="bio-item">
                     <span>District of Origin:</span>
                     <span>{{ $detainee->district_of_origin ?? 'Uganda' }}</span>
                 </div>
                 <div class="bio-item">
-                    <span>Admission Date:</span>
-                    <span>{{ $detainee->admission_date->format('d M Y') }}</span>
-                </div>
-                <div class="bio-item">
                     <span>PMIS Biometric Ref:</span>
-                    <span style="font-size: 11px; font-family: monospace;">{{ $detainee->biometric_reference }}</span>
+                    <span style="font-size: 11px; font-family: monospace; color: #4a0e4e;">{{ $detainee->biometric_reference }}</span>
                 </div>
+
+                <div class="bio-group-title">Next of Kin & Contact</div>
                 <div class="bio-item">
                     <span>Next of Kin:</span>
                     <span>{{ $detainee->next_of_kin_name ?? 'None' }}</span>
@@ -160,7 +187,7 @@
                             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
                                 <div>
                                     <div style="display: flex; align-items: center; gap: 8px;">
-                                        <a href="{{ route('cases.show', $case) }}" style="font-size: 15px; font-weight: 700; color: #0284c7; text-decoration: none;">
+                                        <a href="{{ route('cases.show', $case) }}" style="font-size: 15px; font-weight: 700; color: #4a0e4e; text-decoration: none;">
                                             {{ $case->case_number }}
                                         </a>
                                         <span class="badge {{ $case->offense_category === 'Capital' ? 'badge-danger' : 'badge-neutral' }}">
@@ -244,7 +271,7 @@
                                             <div style="color: #b45309; font-weight: 600;">Adjourned:</div>
                                             <div>{{ $app->adjournment_reason }}</div>
                                             @if($app->next_appearance_date)
-                                                <div style="font-size: 11px; color: #0284c7; margin-top: 2px;">
+                                                <div style="font-size: 11px; color: #4a0e4e; font-weight: 600; margin-top: 2px;">
                                                     Next: {{ $app->next_appearance_date->format('d M Y') }}
                                                 </div>
                                             @endif
@@ -288,7 +315,7 @@
                                     <tr>
                                         <td>{{ $tr->transfer_date->format('d M Y') }}</td>
                                         <td><strong>{{ $tr->fromStation->code }}</strong></td>
-                                        <td><strong style="color: #0284c7;">{{ $tr->toStation->code }}</strong></td>
+                                        <td><strong style="color: #4a0e4e;">{{ $tr->toStation->code }}</strong></td>
                                         <td style="font-size: 12.5px;">{{ $tr->transfer_reason }}</td>
                                         <td style="font-size: 12px;">{{ $tr->authorized_by }}</td>
                                         <td>

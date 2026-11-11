@@ -10,7 +10,7 @@
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 28px;">
         
         <!-- Judiciary ECCMIS Node -->
-        <div class="card" style="margin-bottom: 0; border-top: 4px solid #0284c7;">
+        <div class="card" style="margin-bottom: 0; border-top: 4px solid #4a0e4e;">
             <div class="card-body">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
                     <div>
@@ -26,7 +26,7 @@
                     <span style="font-size: 12px; color: #64748b;">Total Syncs: <strong>{{ $eccmisSyncCount }}</strong></span>
                     <form action="{{ route('interop.sync-eccmis') }}" method="POST">
                         @csrf
-                        <button type="submit" class="btn btn-secondary btn-sm" style="color: #0284c7;">
+                        <button type="submit" class="btn btn-secondary btn-sm" style="color: #4a0e4e; font-weight: 600;">
                             ↻ Sync Cause List
                         </button>
                     </form>
@@ -87,8 +87,8 @@
     </div>
 
     <!-- Data Exchange Principles Architecture Banner -->
-    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
-        <h4 style="font-size: 14px; font-weight: 700; color: #0284c7; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
+    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #4a0e4e; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+        <h4 style="font-size: 14px; font-weight: 700; color: #4a0e4e; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
             "One Data, One Entry" Inter-Agency Architecture (Section 1.1 & 2.2.2)
         </h4>
         <p style="font-size: 13px; color: #475569; line-height: 1.5;">
@@ -134,7 +134,7 @@
                             <td>
                                 <span class="badge badge-neutral" style="font-family: monospace;">{{ $log->event_type }}</span>
                             </td>
-                            <td style="font-family: monospace; font-size: 11.5px; color: #0284c7;">
+                            <td style="font-family: monospace; font-size: 11.5px; color: #4a0e4e; font-weight: 600;">
                                 {{ $log->reference_number ?? 'AUTO-GEN' }}
                             </td>
                             <td style="font-size: 12.5px;">

@@ -6,15 +6,18 @@
 
 @section('content')
 
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
         <div style="display: flex; gap: 10px; align-items: center;">
-            <span class="badge badge-success" style="font-size: 13px; padding: 6px 12px;">
-                Total Executed Discharges: {{ $releases->total() }}
+            <span class="badge badge-neutral" style="font-size: 12.5px; padding: 5px 12px; font-weight: 600;">
+                Total Executed Discharges: <strong style="color: #4a0e4e; margin-left: 4px;">{{ $releases->total() }}</strong>
             </span>
         </div>
 
-        <button onclick="openModal('modalNewRelease')" class="btn btn-warning">
-            + Issue Discharge Warrant
+        <button onclick="openModal('modalNewRelease')" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 6px;">
+            <svg style="width: 15px; height: 15px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Issue Discharge Warrant
         </button>
     </div>
 
@@ -40,7 +43,7 @@
                         <tr>
                             <td>
                                 <strong style="font-size: 13.5px; color: #0f172a;">{{ $rel->detainee->full_name }}</strong>
-                                <div style="font-size: 11px; color: #0284c7; font-family: monospace; font-weight: 600;">{{ $rel->detainee->prison_number }}</div>
+                                <div style="font-size: 11px; color: #4a0e4e; font-family: monospace; font-weight: 700;">{{ $rel->detainee->prison_number }}</div>
                                 <div style="font-size: 10.5px; color: #64748b; margin-top: 2px;">Released: {{ $rel->release_date->format('d M Y') }}</div>
                             </td>
                             <td>
@@ -51,7 +54,7 @@
                                 <div>
                                     <span class="badge badge-success">{{ $rel->release_type }}</span>
                                 </div>
-                                <div style="font-family: monospace; font-size: 11.5px; font-weight: 700; color: #0284c7; margin-top: 3px;">
+                                <div style="font-family: monospace; font-size: 11.5px; font-weight: 700; color: #4a0e4e; margin-top: 3px;">
                                     Warrant: {{ $rel->release_warrant_number }}
                                 </div>
                             </td>

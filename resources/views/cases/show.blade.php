@@ -32,7 +32,7 @@
             <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">
                 {{ $courtCase->case_number }}
             </h2>
-            <h4 style="font-size: 16px; font-weight: 700; color: #0284c7; margin-bottom: 12px;">
+            <h4 style="font-size: 16px; font-weight: 700; color: #4a0e4e; margin-bottom: 12px;">
                 {{ $courtCase->charge_title }}
             </h4>
             <p style="font-size: 14px; color: #334155; line-height: 1.5; margin-bottom: 20px;">
@@ -75,7 +75,7 @@
                             $alert = $d->remand_alert_level;
                         @endphp
                         <tr>
-                            <td style="font-family: monospace; font-weight: 700; color: #0284c7;">{{ $d->prison_number }}</td>
+                            <td style="font-family: monospace; font-weight: 700; color: #4a0e4e;">{{ $d->prison_number }}</td>
                             <td>
                                 <strong>{{ $d->full_name }}</strong>
                                 <div style="font-size: 11px; color: #64748b;">NIN: {{ $d->national_id_nin ?? 'N/A' }}</div>
@@ -126,7 +126,7 @@
                     @forelse($courtCase->courtAppearances as $app)
                         <tr>
                             <td>
-                                <strong style="color: #0284c7;">{{ $app->appearance_date->format('d M Y') }}</strong>
+                                <strong style="color: #4a0e4e;">{{ $app->appearance_date->format('d M Y') }}</strong>
                                 <div style="font-size: 11px; color: #64748b;">{{ $app->appearance_time ? date('h:i A', strtotime($app->appearance_time)) : '09:00 AM' }}</div>
                             </td>
                             <td><strong>{{ $app->detainee->full_name }}</strong></td>

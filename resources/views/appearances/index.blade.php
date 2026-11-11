@@ -60,7 +60,7 @@
                         <tr>
                             <td>
                                 <div style="display: flex; align-items: center; gap: 6px;">
-                                    <strong style="color: #0284c7; font-size: 13.5px;">{{ $app->appearance_date->format('d M Y') }}</strong>
+                                    <strong style="color: #4a0e4e; font-size: 13.5px;">{{ $app->appearance_date->format('d M Y') }}</strong>
                                     <span style="font-size: 11px; color: #64748b;">• {{ $app->appearance_time ? date('h:i A', strtotime($app->appearance_time)) : '09:00 AM' }}</span>
                                 </div>
                                 <div style="font-weight: 600; color: #1e293b; font-size: 12.5px; margin-top: 2px;">{{ $app->courtCase->court_name }}</div>
@@ -69,7 +69,7 @@
                             <td>
                                 <strong style="color: #0f172a; font-size: 13.5px;">{{ $app->detainee->full_name }}</strong>
                                 <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">
-                                    No: <strong style="font-family: monospace; color: #0284c7;">{{ $app->detainee->prison_number }}</strong>
+                                    No: <strong style="font-family: monospace; color: #4a0e4e;">{{ $app->detainee->prison_number }}</strong>
                                     • <span class="badge badge-neutral" style="font-size: 9.5px; padding: 1px 4px;">{{ $app->detainee->station->code }}</span>
                                 </div>
                             </td>

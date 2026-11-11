@@ -70,7 +70,7 @@
                             </td>
                             <td>
                                 <span class="badge badge-neutral" style="font-family: monospace; font-size: 11px;">{{ $log->action }}</span>
-                                <div style="font-size: 11px; color: #0284c7; margin-top: 2px; font-weight: 500;">{{ $log->module }}</div>
+                                <div style="font-size: 11px; color: #4a0e4e; margin-top: 2px; font-weight: 600;">{{ $log->module }}</div>
                             </td>
                             <td style="font-size: 12.5px; color: #334155; line-height: 1.35;">
                                 {{ $log->description }}

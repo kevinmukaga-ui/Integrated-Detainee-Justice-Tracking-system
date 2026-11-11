@@ -63,7 +63,7 @@
                         <tr>
                             <td>
                                 <div style="display: flex; align-items: center; gap: 8px;">
-                                    <strong style="color: #0284c7; font-size: 13.5px; font-family: monospace;">{{ $case->case_number }}</strong>
+                                    <strong style="color: #4a0e4e; font-size: 13.5px; font-family: monospace;">{{ $case->case_number }}</strong>
                                     <span style="font-size: 11px; color: #64748b;">CRB: {{ $case->police_file_number ?? 'Pending' }}</span>
                                 </div>
                                 <div style="font-weight: 700; color: #0f172a; font-size: 13.5px; margin-top: 3px; line-height: 1.2;">
@@ -97,7 +97,7 @@
                                 <div style="margin-top: 2px;">
                                     @foreach($case->detainees as $d)
                                         <div style="font-size: 12px;">
-                                            <a href="{{ route('detainees.show', $d) }}" style="font-weight: 600; color: #0284c7; text-decoration: none;">
+                                            <a href="{{ route('detainees.show', $d) }}" style="font-weight: 600; color: #4a0e4e; text-decoration: none;">
                                                 {{ $d->full_name }}
                                             </a>
                                             <span style="font-size: 10px; color: #64748b;">({{ $d->station->code }})</span>

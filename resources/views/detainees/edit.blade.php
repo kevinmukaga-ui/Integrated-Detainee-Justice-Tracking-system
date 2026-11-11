@@ -12,7 +12,7 @@
                 <div>
                     <h3>Edit Custodial Information</h3>
                     <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">
-                        Detainee: <strong>{{ $detainee->full_name }}</strong> • Prison No: <strong style="font-family: monospace; color: #0284c7;">{{ $detainee->prison_number }}</strong>
+                        Detainee: <strong>{{ $detainee->full_name }}</strong> • Prison No: <strong style="font-family: monospace; color: #4a0e4e;">{{ $detainee->prison_number }}</strong>
                     </div>
                 </div>
                 <a href="{{ route('detainees.show', $detainee) }}" class="btn btn-secondary btn-sm">&larr; Back to Docket</a>

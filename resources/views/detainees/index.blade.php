@@ -81,7 +81,7 @@
                                     {{ $d->full_name }}
                                 </div>
                                 <div style="font-size: 11.5px; color: #64748b; margin-top: 3px;">
-                                    No: <strong style="font-family: monospace; color: #0284c7;">{{ $d->prison_number }}</strong>
+                                    No: <strong style="font-family: monospace; color: #4a0e4e;">{{ $d->prison_number }}</strong>
                                     • NIN: {{ $d->national_id_nin ?? 'Not Recorded' }}
                                 </div>
                                 <div style="font-size: 11px; color: #94a3b8; margin-top: 1px;">
@@ -131,7 +131,7 @@
                                         {{ $firstCase->charge_title }}
                                     </div>
                                     <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
-                                        <span style="font-family: monospace; color: #0284c7; font-weight: 600;">{{ $firstCase->case_number }}</span>
+                                        <span style="font-family: monospace; color: #4a0e4e; font-weight: 700;">{{ $firstCase->case_number }}</span>
                                         • <span class="badge badge-neutral" style="font-size: 9.5px; padding: 1px 4px;">{{ $firstCase->offense_category }}</span>
                                     </div>
                                     <div style="font-size: 10.5px; color: #94a3b8; margin-top: 1px;">

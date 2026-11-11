@@ -40,7 +40,7 @@
                         <tr>
                             <td>
                                 <strong style="font-size: 13.5px; color: #0f172a;">{{ $tr->detainee->full_name }}</strong>
-                                <div style="font-size: 11px; color: #0284c7; font-family: monospace; font-weight: 600;">{{ $tr->detainee->prison_number }}</div>
+                                <div style="font-size: 11px; color: #4a0e4e; font-family: monospace; font-weight: 700;">{{ $tr->detainee->prison_number }}</div>
                                 <div style="font-size: 10.5px; color: #64748b; margin-top: 2px;">Date: {{ $tr->transfer_date->format('d M Y') }}</div>
                             </td>
                             <td>
