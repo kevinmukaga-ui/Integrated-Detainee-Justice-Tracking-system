@@ -254,10 +254,10 @@
         }
 
         /* -------------------------------------------------------------
-           RIGHT FORM CONSOLE
+           RIGHT FORM CONSOLE (Well-fitted, balanced, elegant spacing)
            ------------------------------------------------------------- */
         .form-console {
-            padding: 24px 32px 20px 16px;
+            padding: 30px 38px 26px 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -265,6 +265,7 @@
             border-radius: 0 32px 32px 0;
             min-width: 0;
             box-sizing: border-box;
+            height: 100%;
         }
 
         /* Top Bar */
@@ -272,27 +273,27 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
         }
 
         .console-logo-link {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             text-decoration: none;
         }
 
         .console-logo-img {
-            width: 26px;
-            height: 26px;
+            width: 28px;
+            height: 28px;
             object-fit: contain;
         }
 
         .console-brand-text {
-            font-size: 15px;
+            font-size: 15.5px;
             font-weight: 900;
             color: #4a0e4e;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
         }
 
         .console-brand-text span {
@@ -300,35 +301,42 @@
         }
 
         .console-ssl-pill {
-            font-size: 10.5px;
+            font-size: 11px;
             font-weight: 600;
             color: #475569;
             background-color: #f8fafc;
             border: 1px solid #e2e8f0;
-            padding: 3px 9px;
+            padding: 4px 10px;
             border-radius: 9999px;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
+        }
+
+        /* Center Content Wrap - Perfectly Fills Assigned Space */
+        .console-center-wrap {
+            margin: auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
         /* Greeting: "Hi Officer / Welcome to IDJTS Luzira Portal" */
         .console-greeting {
             text-align: center;
-            margin: 6px 0 20px;
         }
 
         .console-greeting h1 {
-            font-size: 27px;
+            font-size: 28px;
             font-weight: 800;
             color: #0f172a;
-            letter-spacing: -0.4px;
+            letter-spacing: -0.5px;
             line-height: 1.15;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
 
         .console-greeting p {
-            font-size: 12.5px;
+            font-size: 13px;
             color: #64748b;
             margin: 0;
         }
@@ -337,7 +345,7 @@
         .form-inputs-group {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
         }
 
         .input-wrap {
@@ -346,13 +354,13 @@
 
         .input-control {
             width: 100%;
-            height: 42px;
-            padding: 0 14px;
-            font-size: 13.5px;
+            height: 46px;
+            padding: 0 16px;
+            font-size: 14px;
             color: #0f172a;
             background-color: #ffffff;
             border: 1.5px solid #cbd5e1;
-            border-radius: 8px;
+            border-radius: 10px;
             outline: none;
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
             box-sizing: border-box;
@@ -369,7 +377,7 @@
 
         .toggle-eye-btn {
             position: absolute;
-            right: 12px;
+            right: 14px;
             top: 50%;
             transform: translateY(-50%);
             background: none;
@@ -387,12 +395,12 @@
 
         .forgot-pass-row {
             text-align: right;
-            margin-top: -4px;
-            margin-bottom: 4px;
+            margin-top: -2px;
+            margin-bottom: 2px;
         }
 
         .forgot-pass-link {
-            font-size: 11px;
+            font-size: 12px;
             color: #d97706; /* Judicial Gold / warm accent */
             text-decoration: none;
             font-weight: 600;
@@ -406,18 +414,18 @@
         /* Main Solid Login Button (Zero Gradients - Solid Color) */
         .btn-main-login {
             width: 100%;
-            height: 42px;
+            height: 46px;
             background-color: #4a0e4e; /* Solid Judiciary Royal Purple */
             color: #ffffff;
             border: none;
-            border-radius: 20px;
-            font-size: 14px;
+            border-radius: 23px;
+            font-size: 14.5px;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: 14px;
+            margin-top: 8px;
             transition: background-color 0.15s ease, transform 0.15s ease;
             box-shadow: 0 4px 12px rgba(74, 14, 78, 0.25);
         }
@@ -431,9 +439,9 @@
         /* Footer Link */
         .console-footer-text {
             text-align: center;
-            font-size: 11px;
+            font-size: 11.5px;
             color: #64748b;
-            margin-top: 12px;
+            margin-top: 14px;
         }
 
         .console-footer-text a {
@@ -444,37 +452,6 @@
 
         .console-footer-text a:hover {
             text-decoration: underline;
-        }
-
-        /* Social / Agency Round Circles at Bottom */
-        .agency-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 12px;
-        }
-
-        .agency-circle {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background-color: #ffffff;
-            border: 1px solid #d1d5db;
-            color: #475569;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11.5px;
-            text-decoration: none;
-            transition: border-color 0.15s ease, color 0.15s ease;
-            cursor: pointer;
-        }
-
-        .agency-circle:hover {
-            border-color: #4a0e4e;
-            color: #4a0e4e;
-            background-color: #fdf4ff;
         }
 
         /* -------------------------------------------------------------
@@ -654,22 +631,23 @@
              Direct, scrollable, zero gradients!
              ========================================================= -->
         <div class="form-console">
-            <div>
-                <!-- Top Bar: Logo on Left, Security Pill on Right -->
-                <div class="console-top-bar">
-                    <a href="{{ route('login') }}" class="console-logo-link">
-                        <img src="{{ asset('images/judiciary-logo.png') }}" alt="Logo" class="console-logo-img">
-                        <div class="console-brand-text">IDJTS<span>LUZIRA</span></div>
-                    </a>
+            <!-- Top Bar: Logo on Left, Security Pill on Right -->
+            <div class="console-top-bar">
+                <a href="{{ route('login') }}" class="console-logo-link">
+                    <img src="{{ asset('images/judiciary-logo.png') }}" alt="Logo" class="console-logo-img">
+                    <div class="console-brand-text">IDJTS<span>LUZIRA</span></div>
+                </a>
 
-                    <div class="console-ssl-pill">
-                        <span>🇺🇬</span>
-                        <span>UG</span>
-                        <span>•</span>
-                        <span>256-Bit SSL</span>
-                    </div>
+                <div class="console-ssl-pill">
+                    <span>🇺🇬</span>
+                    <span>UG</span>
+                    <span>•</span>
+                    <span>256-Bit SSL</span>
                 </div>
+            </div>
 
+            <!-- Center Content: Greeting, Inputs & Action Button (Evenly Fitted) -->
+            <div class="console-center-wrap">
                 <!-- Greeting: "Hi Officer / Welcome to IDJTS Luzira Portal" -->
                 <div class="console-greeting">
                     <h1>Hi Officer</h1>
@@ -678,13 +656,13 @@
 
                 <!-- Flash Alerts (if any) -->
                 @if(session('info'))
-                    <div style="background-color: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 6px 10px; border-radius: 6px; font-size: 11px; margin-bottom: 10px; text-align: center;">
+                    <div style="background-color: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 7px 12px; border-radius: 8px; font-size: 11.5px; text-align: center;">
                         {{ session('info') }}
                     </div>
                 @endif
 
                 @if($errors->any())
-                    <div style="background-color: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 6px 10px; border-radius: 6px; font-size: 11px; margin-bottom: 10px; text-align: center;">
+                    <div style="background-color: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 7px 12px; border-radius: 8px; font-size: 11.5px; text-align: center;">
                         {{ $errors->first() }}
                     </div>
                 @endif
@@ -717,19 +695,11 @@
                         Login
                     </button>
                 </form>
-
-                <!-- Footer Link -->
-                <div class="console-footer-text">
-                    Authorized Personnel Only • <a href="javascript:void(0)" onclick="document.getElementById('email').focus();">Support Desk</a>
-                </div>
             </div>
 
-            <!-- Institutional Agency Round Icons at Bottom -->
-            <div class="agency-row">
-                <span class="agency-circle" title="Judiciary of Uganda">⚖</span>
-                <span class="agency-circle" title="Uganda Prisons Service">🏛</span>
-                <span class="agency-circle" title="ODPP Directorate of Public Prosecutions">📜</span>
-                <span class="agency-circle" title="Legal Aid Services">🛡</span>
+            <!-- Bottom Support / Security Notice -->
+            <div class="console-footer-text">
+                Authorized Personnel Only • <a href="javascript:void(0)" onclick="document.getElementById('email').focus();">Support Desk</a>
             </div>
         </div>
 
