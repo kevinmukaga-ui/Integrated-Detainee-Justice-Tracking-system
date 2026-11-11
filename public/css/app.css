@@ -388,15 +388,6 @@ html, body {
     text-overflow: ellipsis;
 }
 
-.sidebar-footer-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 10px;
-    color: rgba(255, 255, 255, 0.65);
-    padding: 0 2px;
-}
-
 /* ==========================================================================
    2. Pinned Topbar (Clean, Non-Colliding Layout)
    ========================================================================== */

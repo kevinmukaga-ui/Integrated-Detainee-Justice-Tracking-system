@@ -226,10 +226,6 @@
                     <div class="officer-badge-agency">{{ $u->institution ?? 'Uganda Prisons Service' }}</div>
                     <div class="officer-badge-scope">{{ $scopeLabels[$role] ?? 'Operational Clearance' }}</div>
                 </div>
-                <div class="sidebar-footer-bottom">
-                    <span>MUBS BBC 2026</span>
-                    <span style="color: #10b981;">● Online</span>
-                </div>
             </div>
         </aside>
 
