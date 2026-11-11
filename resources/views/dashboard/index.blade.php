@@ -18,7 +18,7 @@
                 </div>
             </div>
             <div class="stat-icon blue">
-                <svg style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
                 </svg>
             </div>
@@ -34,7 +34,7 @@
                 </div>
             </div>
             <div class="stat-icon amber">
-                <svg style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                 </svg>
             </div>
@@ -50,7 +50,7 @@
                 </div>
             </div>
             <div class="stat-icon red">
-                <svg style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
             </div>
@@ -66,7 +66,7 @@
                 </div>
             </div>
             <div class="stat-icon blue">
-                <svg style="width: 24px; height: 24px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                 </svg>
             </div>
@@ -80,9 +80,9 @@
             <span class="badge badge-neutral">3 Piloted Stations (PMIS Pilot Site)</span>
         </div>
         <div class="card-body">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
                 @foreach($stations as $st)
-                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px;">
+                    <div style="background: var(--color-bg-subtle); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 18px;">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
                             <div>
                                 <h4 style="font-size: 15px; font-weight: 700; color: #0f172a;">{{ $st->name }}</h4>
@@ -98,7 +98,7 @@
                         @endphp
                         <div style="margin: 12px 0;">
                             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
-                                <span style="color: #64748b;">Muster vs Capacity ({{ $st->capacity }} max)</span>
+                                <span style="color: #64748b;">Muster vs Planned Capacity ({{ $st->capacity }} max)</span>
                                 <strong style="color: {{ $barClass }};">{{ $rate }}% Occupancy</strong>
                             </div>
                             <div style="background: #e2e8f0; height: 8px; border-radius: 999px; overflow: hidden;">
@@ -106,7 +106,7 @@
                             </div>
                         </div>
 
-                        <div style="font-size: 11.5px; color: #64748b; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 8px;">
+                        <div style="font-size: 11.5px; color: #64748b; display: flex; justify-content: space-between; border-top: 1px solid var(--color-border-default); padding-top: 8px;">
                             <span>Remand: <strong>{{ $st->remand_inmates }}</strong></span>
                             <span>Officer in Charge: <strong>{{ $st->officer_in_charge }}</strong></span>
                         </div>
@@ -117,10 +117,10 @@
     </div>
 
     <!-- Two-Column Layout: Constitutional Remand Watch vs Upcoming Court Hearings -->
-    <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; margin-bottom: 28px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px;">
         
         <!-- Overdue Constitutional Remand Watch -->
-        <div class="card" style="margin-bottom: 0;">
+        <div class="card">
             <div class="card-header" style="background: #fff8f8;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <span style="display: inline-block; width: 10px; height: 10px; background: #dc2626; border-radius: 50%;"></span>
@@ -191,7 +191,7 @@
         </div>
 
         <!-- Upcoming Court Appearances & Production List -->
-        <div class="card" style="margin-bottom: 0;">
+        <div class="card">
             <div class="card-header">
                 <h3>Upcoming Court Escort Productions</h3>
                 <a href="{{ route('appearances.index') }}" class="btn btn-secondary btn-sm">Court Calendar &rarr;</a>
