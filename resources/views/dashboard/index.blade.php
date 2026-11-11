@@ -12,12 +12,12 @@
         <div class="stat-card">
             <div class="stat-info">
                 <h3>Total In Custody</h3>
-                <div class="stat-value">{{ number_format($totalDetainees) }}</div>
+                <div class="stat-value" style="color: #4a0e4e;">{{ number_format($totalDetainees) }}</div>
                 <div class="stat-desc">
-                    <span style="color: #059669; font-weight: 600;">{{ $convictedCount }} Convicted</span> • {{ $dischargedCount }} Released
+                    <span style="color: #4a0e4e; font-weight: 700;">{{ $convictedCount }} Convicted</span> • {{ $dischargedCount }} Released
                 </div>
             </div>
-            <div class="stat-icon blue">
+            <div class="stat-icon purple">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
                 </svg>
@@ -28,7 +28,7 @@
         <div class="stat-card">
             <div class="stat-info">
                 <h3>Pre-Trial Remand Ratio</h3>
-                <div class="stat-value" style="color: #d97706;">{{ $remandPercentage }}%</div>
+                <div class="stat-value" style="color: #b45309;">{{ $remandPercentage }}%</div>
                 <div class="stat-desc">
                     <strong>{{ $remandCount }}</strong> pre-trial detainees (Nat'l avg: 44.9%)
                 </div>
@@ -60,12 +60,12 @@
         <div class="stat-card">
             <div class="stat-info">
                 <h3>Hearings (Next 7 Days)</h3>
-                <div class="stat-value" style="color: #0284c7;">{{ $upcomingAppearances->count() }}</div>
+                <div class="stat-value" style="color: #4a0e4e;">{{ $upcomingAppearances->count() }}</div>
                 <div class="stat-desc">
                     Scheduled court productions
                 </div>
             </div>
-            <div class="stat-icon blue">
+            <div class="stat-icon purple">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                 </svg>
@@ -158,7 +158,7 @@
                                 <td>
                                     <div style="font-weight: 700; color: #0f172a; line-height: 1.2;">{{ $remandee->full_name }}</div>
                                     <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
-                                        <span style="font-family: monospace; font-weight: 600; color: #0284c7;">{{ $remandee->prison_number }}</span>
+                                        <span style="font-family: monospace; font-weight: 600; color: #4a0e4e;">{{ $remandee->prison_number }}</span>
                                         • <span class="badge badge-neutral" style="padding: 1px 5px; font-size: 10px;">{{ $remandee->station->code }}</span>
                                     </div>
                                 </td>
@@ -219,7 +219,7 @@
                         @forelse($upcomingAppearances as $app)
                             <tr>
                                 <td>
-                                    <div style="font-weight: 700; color: #0284c7; line-height: 1.2;">
+                                    <div style="font-weight: 700; color: #4a0e4e; line-height: 1.2;">
                                         {{ $app->appearance_date->format('D, d M') }}
                                         <span style="font-size: 11px; color: #64748b; font-weight: normal;">• {{ $app->appearance_time ? date('h:i A', strtotime($app->appearance_time)) : '09:00 AM' }}</span>
                                     </div>
@@ -282,7 +282,7 @@
                             </td>
                             <td>
                                 <span class="badge badge-neutral" style="font-family: monospace; font-size: 11px;">{{ $log->action }}</span>
-                                <div style="font-size: 11px; color: #0284c7; margin-top: 2px; font-weight: 500;">{{ $log->module }}</div>
+                                <div style="font-size: 11px; color: #4a0e4e; margin-top: 2px; font-weight: 600;">{{ $log->module }}</div>
                             </td>
                             <td style="font-size: 12.5px; color: #334155; line-height: 1.35;">
                                 {{ $log->description }}
