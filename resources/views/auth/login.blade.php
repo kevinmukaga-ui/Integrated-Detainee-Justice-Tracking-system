@@ -112,17 +112,6 @@
             display: inline-block;
         }
 
-        .hero-badge-pill {
-            font-size: 10.5px;
-            font-weight: 700;
-            color: #facc15;
-            background-color: #3b093f; /* Solid dark purple pill */
-            border: 1px solid #7c1c82;
-            padding: 3px 10px;
-            border-radius: 9999px;
-            letter-spacing: 0.3px;
-        }
-
         /* Centerpiece Branding (Our System Idea) */
         .hero-centerpiece {
             text-align: center;
@@ -547,7 +536,6 @@
                     <span class="hero-state-dot"></span>
                     <span>The Republic of Uganda</span>
                 </div>
-                <span class="hero-badge-pill">Art. 23(6) Watchdog</span>
             </div>
 
             <!-- Centerpiece Branding: IDJTS Luzira -->
