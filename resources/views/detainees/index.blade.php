@@ -62,87 +62,99 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Prison No.</th>
-                        <th>Detainee Particulars</th>
-                        <th>Station / Cell</th>
-                        <th>Custody Status</th>
-                        <th>Remand / Limit Watch</th>
-                        <th>Active Cases</th>
-                        <th>Admission Date</th>
-                        <th>Action</th>
+                        <th style="width: 28%;">Detainee Identity & NIN</th>
+                        <th style="width: 20%;">Facility & Cell Location</th>
+                        <th style="width: 24%;">Custody & Remand Clock</th>
+                        <th style="width: 20%;">Linked Case & Charge</th>
+                        <th style="width: 8%; text-align: right;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($detainees as $d)
                         @php
                             $alert = $d->remand_alert_level;
+                            $firstCase = $d->courtCases->first();
                         @endphp
                         <tr>
                             <td>
-                                <strong style="font-size: 14px; color: #0284c7; font-family: monospace;">{{ $d->prison_number }}</strong>
-                                <div style="font-size: 11px; color: #64748b;">NIN: {{ $d->national_id_nin ?? 'Not Recorded' }}</div>
-                            </td>
-                            <td>
-                                <div style="font-weight: 700; color: #0f172a; font-size: 14px;">{{ $d->full_name }}</div>
-                                <div style="font-size: 11.5px; color: #64748b;">
+                                <div style="font-weight: 700; color: #0f172a; font-size: 14px; line-height: 1.2;">
+                                    {{ $d->full_name }}
+                                </div>
+                                <div style="font-size: 11.5px; color: #64748b; margin-top: 3px;">
+                                    No: <strong style="font-family: monospace; color: #0284c7;">{{ $d->prison_number }}</strong>
+                                    • NIN: {{ $d->national_id_nin ?? 'Not Recorded' }}
+                                </div>
+                                <div style="font-size: 11px; color: #94a3b8; margin-top: 1px;">
                                     {{ $d->gender }}, {{ $d->date_of_birth ? $d->date_of_birth->age . ' yrs' : 'Age N/A' }} • Origin: {{ $d->district_of_origin ?? 'Uganda' }}
                                 </div>
                             </td>
                             <td>
-                                <strong style="color: #1e293b;">{{ $d->station->code }}</strong>
-                                <div style="font-size: 11px; color: #64748b;">{{ $d->cell_block ?? 'Unassigned' }}</div>
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <span class="badge badge-neutral" style="font-weight: 700;">{{ $d->station->code }}</span>
+                                    <span style="font-weight: 600; color: #1e293b; font-size: 12.5px;">{{ $d->station->name }}</span>
+                                </div>
+                                <div style="font-size: 11px; color: #64748b; margin-top: 3px;">
+                                    Cell: <strong>{{ $d->cell_block ?? 'Unassigned' }}</strong>
+                                </div>
+                                <div style="font-size: 10.5px; color: #94a3b8; margin-top: 1px;">
+                                    Admitted: {{ $d->admission_date->format('d M Y') }}
+                                </div>
                             </td>
                             <td>
+                                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                                    @if($d->custody_status === 'Remand')
+                                        <span class="badge badge-warning">Remand</span>
+                                        <span class="badge {{ $alert['class'] }}">{{ $alert['status'] }}</span>
+                                    @elseif($d->custody_status === 'Convicted')
+                                        <span class="badge badge-neutral">Convicted</span>
+                                    @elseif($d->custody_status === 'Discharged')
+                                        <span class="badge badge-success">Discharged</span>
+                                    @else
+                                        <span class="badge badge-info">{{ $d->custody_status }}</span>
+                                    @endif
+                                </div>
                                 @if($d->custody_status === 'Remand')
-                                    <span class="badge badge-warning">Remand</span>
-                                @elseif($d->custody_status === 'Convicted')
-                                    <span class="badge badge-neutral">Convicted</span>
-                                @elseif($d->custody_status === 'Discharged')
-                                    <span class="badge badge-success">Discharged</span>
-                                @else
-                                    <span class="badge badge-info">{{ $d->custody_status }}</span>
-                                @endif
-                            </td>
-                            <td>
-                                @if($d->custody_status === 'Remand')
-                                    <span class="badge {{ $alert['class'] }}">{{ $alert['status'] }}</span>
-                                    <div class="remand-meter" style="width: 110px;">
+                                    <div class="remand-meter" style="width: 100%; max-width: 140px; margin-top: 6px;">
                                         @php
                                             $pct = min(100, round(($d->days_on_remand / $alert['limit']) * 100));
                                         @endphp
                                         <div class="remand-fill {{ $alert['level'] }}" style="width: {{ $pct }}%;"></div>
                                     </div>
-                                @else
-                                    <span style="color: #94a3b8; font-size: 12px;">N/A</span>
+                                    <div style="font-size: 10.5px; color: #64748b; margin-top: 2px;">
+                                        {{ $d->days_on_remand }} days elapsed of {{ $alert['limit'] }}d limit
+                                    </div>
                                 @endif
                             </td>
                             <td>
-                                @if($d->courtCases->count() > 0)
-                                    <div style="font-size: 12px; font-weight: 600; color: #0f172a;">
-                                        {{ $d->courtCases->first()->case_number }}
+                                @if($firstCase)
+                                    <div style="font-size: 12.5px; font-weight: 600; color: #0f172a; line-height: 1.2;">
+                                        {{ $firstCase->charge_title }}
                                     </div>
-                                    <div style="font-size: 11px; color: #64748b;">
-                                        {{ $d->courtCases->first()->offense_category }} Offense
+                                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
+                                        <span style="font-family: monospace; color: #0284c7; font-weight: 600;">{{ $firstCase->case_number }}</span>
+                                        • <span class="badge badge-neutral" style="font-size: 9.5px; padding: 1px 4px;">{{ $firstCase->offense_category }}</span>
+                                    </div>
+                                    <div style="font-size: 10.5px; color: #94a3b8; margin-top: 1px;">
+                                        {{ $firstCase->court_name }}
                                     </div>
                                 @else
                                     <span style="color: #94a3b8; font-size: 12px;">No cases linked</span>
                                 @endif
                             </td>
-                            <td style="font-size: 12.5px; color: #475569; white-space: nowrap;">
-                                {{ $d->admission_date->format('d M Y') }}
-                            </td>
-                            <td style="white-space: nowrap;">
-                                <a href="{{ route('detainees.show', $d) }}" class="btn btn-secondary btn-sm">
-                                    Docket
-                                </a>
-                                <a href="{{ route('detainees.edit', $d) }}" class="btn btn-secondary btn-sm" style="color: #64748b;">
-                                    Edit
-                                </a>
+                            <td style="text-align: right; white-space: nowrap;">
+                                <div style="display: inline-flex; gap: 4px;">
+                                    <a href="{{ route('detainees.show', $d) }}" class="btn btn-secondary btn-sm" title="View Inmate Docket">
+                                        Docket
+                                    </a>
+                                    <a href="{{ route('detainees.edit', $d) }}" class="btn btn-secondary btn-sm" style="color: #64748b;" title="Edit Inmate Record">
+                                        Edit
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" style="text-align: center; color: #64748b; padding: 32px;">
+                            <td colspan="5" style="text-align: center; color: #64748b; padding: 32px;">
                                 No detainee records found matching the specified search criteria.
                             </td>
                         </tr>

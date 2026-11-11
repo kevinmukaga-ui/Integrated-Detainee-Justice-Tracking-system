@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Dashboard') - IDJTS Luzira Prison</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ file_exists(public_path('css/app.css')) ? filemtime(public_path('css/app.css')) : 1 }}">
     @stack('styles')
 </head>
 <body>
@@ -62,7 +62,7 @@
                                     $overdueCount = \App\Models\Detainee::where('custody_status', 'Remand')->get()->filter(fn($d) => $d->remand_alert_level['level'] === 'overdue')->count();
                                 @endphp
                                 @if($overdueCount > 0)
-                                    <span class="nav-pill pill-alert">{{ $overdueCount }} Alert</span>
+                                    <span class="nav-pill pill-alert" title="{{ $overdueCount }} remand overstay alerts">{{ $overdueCount }}</span>
                                 @endif
                             </a>
                         </li>
@@ -208,14 +208,12 @@
                               ->orWhereNull('target_role');
                         })->where('is_read', false)->count();
                     @endphp
-                    <a href="{{ route('notifications.index') }}" class="btn btn-secondary btn-icon" title="View Notifications" style="position: relative;">
-                        <svg style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <a href="{{ route('notifications.index') }}" class="notification-bell-btn" title="View Notifications ({{ $unreadCount }} unread)">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
                         </svg>
                         @if($unreadCount > 0)
-                            <span style="position: absolute; top: -3px; right: -3px; background: #dc2626; color: #ffffff; font-size: 9px; font-weight: 700; width: 15px; height: 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                                {{ $unreadCount }}
-                            </span>
+                            <span class="notification-badge-dot">{{ $unreadCount > 9 ? '9+' : $unreadCount }}</span>
                         @endif
                     </a>
 
@@ -272,7 +270,7 @@
     </div>
 
     <!-- Standalone Vanilla JS -->
-    <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}?v={{ file_exists(public_path('js/app.js')) ? filemtime(public_path('js/app.js')) : 1 }}"></script>
     @stack('scripts')
 </body>
 </html>

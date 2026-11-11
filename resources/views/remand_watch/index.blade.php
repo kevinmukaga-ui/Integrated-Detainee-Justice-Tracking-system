@@ -97,14 +97,11 @@
             <table class="data-table" id="tableRemandWatch">
                 <thead>
                     <tr>
-                        <th>Detainee Particulars</th>
-                        <th>Station</th>
-                        <th>Remand Start</th>
-                        <th>Days Elapsed</th>
-                        <th>Offense Class</th>
-                        <th>Statutory Limit</th>
-                        <th>Constitutional Status</th>
-                        <th>Actions</th>
+                        <th style="width: 26%;">Detainee & Station</th>
+                        <th style="width: 24%;">Offense & Legal Basis</th>
+                        <th style="width: 26%;">Remand Duration & Limit Clock</th>
+                        <th style="width: 14%;">Constitutional Status</th>
+                        <th style="width: 10%; text-align: right;">Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -117,55 +114,62 @@
                         <tr>
                             <td>
                                 <strong style="color: #0f172a; font-size: 14px;">{{ $d->full_name }}</strong>
-                                <div style="font-size: 11.5px; color: #0284c7; font-family: monospace;">{{ $d->prison_number }}</div>
-                            </td>
-                            <td>
-                                <span class="badge badge-neutral">{{ $d->station->code }}</span>
-                                <div style="font-size: 11px; color: #64748b;">{{ $d->cell_block ?? 'Cell Block' }}</div>
-                            </td>
-                            <td style="font-size: 13px; color: #475569; white-space: nowrap;">
-                                {{ $d->remand_start_date ? $d->remand_start_date->format('d M Y') : 'N/A' }}
-                            </td>
-                            <td>
-                                <div style="font-size: 16px; font-weight: 800; color: {{ $alert['level'] === 'overdue' ? '#dc2626' : ($alert['level'] === 'critical' ? '#ea580c' : '#0f172a') }}; font-variant-numeric: tabular-nums;">
-                                    {{ $d->days_on_remand }} days
+                                <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">
+                                    No: <strong style="color: #0284c7; font-family: monospace;">{{ $d->prison_number }}</strong>
+                                    • <span class="badge badge-neutral" style="font-size: 9.5px; padding: 1px 4px;">{{ $d->station->code }}</span>
                                 </div>
-                                <div class="remand-meter" style="width: 110px;">
+                                <div style="font-size: 11px; color: #94a3b8; margin-top: 1px;">
+                                    Cell: {{ $d->cell_block ?? 'Unassigned' }}
+                                </div>
+                            </td>
+                            <td>
+                                @if($firstCase)
+                                    <div style="font-weight: 700; color: #0f172a; font-size: 12.5px; line-height: 1.2;">
+                                        {{ $firstCase->charge_title }}
+                                    </div>
+                                    <div style="margin-top: 3px;">
+                                        <span class="badge {{ $isCap ? 'badge-danger' : 'badge-neutral' }}">
+                                            {{ $firstCase->offense_category }} (Art. 23)
+                                        </span>
+                                    </div>
+                                    <div style="font-size: 10.5px; color: #64748b; margin-top: 2px;">
+                                        {{ $firstCase->court_name }}
+                                    </div>
+                                @else
+                                    <span style="color: #94a3b8; font-size: 12px;">Unlinked to formal case</span>
+                                @endif
+                            </td>
+                            <td>
+                                <div style="display: flex; align-items: baseline; gap: 6px;">
+                                    <span style="font-size: 15px; font-weight: 800; color: {{ $alert['level'] === 'overdue' ? '#dc2626' : ($alert['level'] === 'critical' ? '#ea580c' : '#0f172a') }}; font-variant-numeric: tabular-nums;">
+                                        {{ $d->days_on_remand }} Days
+                                    </span>
+                                    <span style="font-size: 11px; color: #64748b;">of {{ $alert['limit'] }}d max</span>
+                                </div>
+                                <div class="remand-meter" style="width: 100%; max-width: 150px; margin-top: 4px;">
                                     @php
                                         $pct = min(100, round(($d->days_on_remand / $alert['limit']) * 100));
                                     @endphp
                                     <div class="remand-fill {{ $alert['level'] }}" style="width: {{ $pct }}%;"></div>
                                 </div>
-                            </td>
-                            <td>
-                                @if($firstCase)
-                                    <span class="badge {{ $isCap ? 'badge-danger' : 'badge-neutral' }}">
-                                        {{ $firstCase->offense_category }}
-                                    </span>
-                                    <div style="font-size: 11.5px; color: #475569; max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ $firstCase->charge_title }}">
-                                        {{ $firstCase->charge_title }}
-                                    </div>
-                                @else
-                                    <span style="color: #94a3b8; font-size: 12px;">Unlinked</span>
-                                @endif
-                            </td>
-                            <td style="font-size: 13px; font-weight: 600; color: #64748b;">
-                                {{ $alert['limit'] }} days max
+                                <div style="font-size: 10.5px; color: #64748b; margin-top: 2px;">
+                                    Started: {{ $d->remand_start_date ? $d->remand_start_date->format('d M Y') : 'Admission' }}
+                                </div>
                             </td>
                             <td>
                                 <span class="badge {{ $alert['class'] }}">
                                     {{ $alert['status'] }}
                                 </span>
                             </td>
-                            <td style="white-space: nowrap;">
-                                <a href="{{ route('detainees.show', $d) }}" class="btn btn-secondary btn-sm">
-                                    Docket Profile
+                            <td style="text-align: right; white-space: nowrap;">
+                                <a href="{{ route('detainees.show', $d) }}" class="btn btn-secondary btn-sm" title="View Full Remand Docket">
+                                    Docket
                                 </a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" style="text-align: center; color: #64748b; padding: 30px;">
+                            <td colspan="5" style="text-align: center; color: #64748b; padding: 30px;">
                                 No pre-trial remand detainees found.
                             </td>
                         </tr>

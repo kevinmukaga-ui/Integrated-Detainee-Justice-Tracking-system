@@ -48,14 +48,11 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Case Number</th>
-                        <th>Charge Particulars</th>
-                        <th>Category</th>
-                        <th>Court Authority & Judge</th>
-                        <th>Accused Detainees</th>
-                        <th>Status</th>
-                        <th>Next Hearing</th>
-                        <th>Action</th>
+                        <th style="width: 30%;">Case Particulars & Charge</th>
+                        <th style="width: 16%;">Category & Remand Limit</th>
+                        <th style="width: 20%;">Court & Presiding Officer</th>
+                        <th style="width: 24%;">Accused & Next Production</th>
+                        <th style="width: 10%; text-align: right;">Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -65,59 +62,71 @@
                         @endphp
                         <tr>
                             <td>
-                                <strong style="color: #0284c7; font-size: 13.5px; font-family: monospace;">{{ $case->case_number }}</strong>
-                                <div style="font-size: 11px; color: #64748b;">Police: {{ $case->police_file_number ?? 'CRB Pending' }}</div>
-                            </td>
-                            <td>
-                                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">{{ $case->charge_title }}</div>
-                                <div style="font-size: 11.5px; color: #64748b; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                                    {{ $case->charge_particulars }}
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <strong style="color: #0284c7; font-size: 13.5px; font-family: monospace;">{{ $case->case_number }}</strong>
+                                    <span style="font-size: 11px; color: #64748b;">CRB: {{ $case->police_file_number ?? 'Pending' }}</span>
+                                </div>
+                                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px; margin-top: 3px; line-height: 1.2;">
+                                    {{ $case->charge_title }}
+                                </div>
+                                <div style="font-size: 11px; color: #64748b; margin-top: 2px; line-height: 1.3;">
+                                    {{ \Illuminate\Support\Str::limit($case->charge_particulars, 85) }}
                                 </div>
                             </td>
                             <td>
-                                @if($case->offense_category === 'Capital')
-                                    <span class="badge badge-danger">Capital (180d)</span>
-                                @else
-                                    <span class="badge badge-neutral">Non-Capital (60d)</span>
-                                @endif
+                                <div>
+                                    @if($case->offense_category === 'Capital')
+                                        <span class="badge badge-danger">Capital Offense</span>
+                                        <div style="font-size: 11px; color: #991b1b; margin-top: 3px; font-weight: 600;">Max 180 Days Remand</div>
+                                    @else
+                                        <span class="badge badge-neutral">Non-Capital Offense</span>
+                                        <div style="font-size: 11px; color: #475569; margin-top: 3px; font-weight: 600;">Max 60 Days Remand</div>
+                                    @endif
+                                </div>
+                                <div style="font-size: 10px; color: #94a3b8; margin-top: 2px;">Art. 23(6) Threshold</div>
                             </td>
                             <td>
-                                <div style="font-size: 13px; font-weight: 600;">{{ $case->court_name }}</div>
-                                <div style="font-size: 11px; color: #64748b;">{{ $case->presiding_officer ?? 'Registrar' }}</div>
+                                <div style="font-size: 12.5px; font-weight: 600; color: #0f172a; line-height: 1.2;">{{ $case->court_name }}</div>
+                                <div style="font-size: 11px; color: #64748b; margin-top: 2px;">{{ $case->presiding_officer ?? 'Registrar' }}</div>
+                                <div style="margin-top: 4px;">
+                                    <span class="badge badge-info">{{ $case->case_status }}</span>
+                                </div>
                             </td>
                             <td>
-                                @foreach($case->detainees as $d)
-                                    <div>
-                                        <a href="{{ route('detainees.show', $d) }}" style="font-size: 12px; font-weight: 600; color: #0284c7; text-decoration: none;">
-                                            {{ $d->full_name }}
-                                        </a>
-                                        <span style="font-size: 10.5px; color: #64748b;">({{ $d->station->code }})</span>
-                                    </div>
-                                @endforeach
+                                <div style="font-size: 11px; color: #64748b; font-weight: 600; text-transform: uppercase;">Inmates ({{ $case->detainees->count() }}):</div>
+                                <div style="margin-top: 2px;">
+                                    @foreach($case->detainees as $d)
+                                        <div style="font-size: 12px;">
+                                            <a href="{{ route('detainees.show', $d) }}" style="font-weight: 600; color: #0284c7; text-decoration: none;">
+                                                {{ $d->full_name }}
+                                            </a>
+                                            <span style="font-size: 10px; color: #64748b;">({{ $d->station->code }})</span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                                <div style="margin-top: 4px; padding-top: 4px; border-top: 1px dashed #e2e8f0; font-size: 11px;">
+                                    @if($nextApp)
+                                        <span style="color: #059669; font-weight: 600;">Hearing: {{ $nextApp->appearance_date->format('d M Y') }}</span>
+                                        <span style="color: #64748b;">({{ $nextApp->hearing_type }})</span>
+                                    @else
+                                        <span style="color: #94a3b8;">No scheduled hearing</span>
+                                    @endif
+                                </div>
                             </td>
-                            <td>
-                                <span class="badge badge-info">{{ $case->case_status }}</span>
-                            </td>
-                            <td>
-                                @if($nextApp)
-                                    <strong style="font-size: 12px; color: #059669;">{{ $nextApp->appearance_date->format('d M Y') }}</strong>
-                                    <div style="font-size: 10.5px; color: #64748b;">{{ $nextApp->hearing_type }}</div>
-                                @else
-                                    <span style="color: #94a3b8; font-size: 11.5px;">Not Scheduled</span>
-                                @endif
-                            </td>
-                            <td style="white-space: nowrap;">
-                                <a href="{{ route('cases.show', $case) }}" class="btn btn-secondary btn-sm">
-                                    Docket
-                                </a>
-                                <a href="{{ route('cases.edit', $case) }}" class="btn btn-secondary btn-sm" style="color: #64748b;">
-                                    Edit
-                                </a>
+                            <td style="text-align: right; white-space: nowrap;">
+                                <div style="display: inline-flex; gap: 4px;">
+                                    <a href="{{ route('cases.show', $case) }}" class="btn btn-secondary btn-sm" title="View Case Record">
+                                        Docket
+                                    </a>
+                                    <a href="{{ route('cases.edit', $case) }}" class="btn btn-secondary btn-sm" style="color: #64748b;" title="Edit Case Particulars">
+                                        Edit
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" style="text-align: center; color: #64748b; padding: 32px;">
+                            <td colspan="5" style="text-align: center; color: #64748b; padding: 32px;">
                                 No court cases found matching your search.
                             </td>
                         </tr>

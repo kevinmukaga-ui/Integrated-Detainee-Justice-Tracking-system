@@ -127,26 +127,25 @@
     </div>
 
     <!-- Two-Column Layout: Constitutional Remand Watch vs Upcoming Court Hearings -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px;">
         
         <!-- Overdue Constitutional Remand Watch -->
         <div class="card">
             <div class="card-header" style="background: #fff8f8;">
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <span style="display: inline-block; width: 10px; height: 10px; background: #dc2626; border-radius: 50%;"></span>
-                    <h3 style="color: #991b1b;">Urgent Remand Watch (Art. 23(6) Overstay)</h3>
+                    <span style="display: inline-block; width: 9px; height: 9px; background: #dc2626; border-radius: 50%;"></span>
+                    <h3 style="color: #991b1b;">Urgent Remand Watch (Art. 23(6))</h3>
                 </div>
-                <a href="{{ route('remand-watch.index') }}" class="btn btn-secondary btn-sm">Full Remand Registry &rarr;</a>
+                <a href="{{ route('remand-watch.index') }}" class="btn btn-secondary btn-sm">Full Registry &rarr;</a>
             </div>
             <div class="table-responsive">
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Prisoner / NIN</th>
-                            <th>Station</th>
-                            <th>Days on Remand</th>
-                            <th>Offense / Case</th>
-                            <th>Action</th>
+                            <th style="width: 32%;">Detainee</th>
+                            <th style="width: 28%;">Remand Tracker</th>
+                            <th style="width: 26%;">Charge & Court</th>
+                            <th style="width: 14%; text-align: right;">Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -157,17 +156,17 @@
                             @endphp
                             <tr>
                                 <td>
-                                    <div style="font-weight: 700; color: #0f172a;">{{ $remandee->full_name }}</div>
-                                    <div style="font-size: 11.5px; color: #64748b;">No: <strong>{{ $remandee->prison_number }}</strong></div>
-                                </td>
-                                <td>
-                                    <span class="badge badge-neutral">{{ $remandee->station->code }}</span>
+                                    <div style="font-weight: 700; color: #0f172a; line-height: 1.2;">{{ $remandee->full_name }}</div>
+                                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
+                                        <span style="font-family: monospace; font-weight: 600; color: #0284c7;">{{ $remandee->prison_number }}</span>
+                                        • <span class="badge badge-neutral" style="padding: 1px 5px; font-size: 10px;">{{ $remandee->station->code }}</span>
+                                    </div>
                                 </td>
                                 <td>
                                     <span class="badge {{ $alert['class'] }}">
-                                        {{ $alert['status'] }}
+                                        {{ $remandee->days_on_remand }}d (Limit: {{ $alert['limit'] }}d)
                                     </span>
-                                    <div class="remand-meter" style="width: 100px;">
+                                    <div class="remand-meter" style="width: 100%; max-width: 130px; margin-top: 4px;">
                                         @php
                                             $pct = min(100, round(($remandee->days_on_remand / $alert['limit']) * 100));
                                         @endphp
@@ -176,21 +175,21 @@
                                 </td>
                                 <td>
                                     @if($firstCase)
-                                        <div style="font-size: 12px; font-weight: 600;">{{ $firstCase->charge_title }}</div>
-                                        <div style="font-size: 11px; color: #64748b;">{{ $firstCase->court_name }}</div>
+                                        <div style="font-size: 12px; font-weight: 600; color: #1e293b; line-height: 1.2;">{{ $firstCase->charge_title }}</div>
+                                        <div style="font-size: 11px; color: #64748b; margin-top: 2px;">{{ $firstCase->court_name }}</div>
                                     @else
-                                        <span style="color: #94a3b8; font-size: 12px;">No case attached</span>
+                                        <span style="color: #94a3b8; font-size: 11.5px;">No case attached</span>
                                     @endif
                                 </td>
-                                <td>
-                                    <a href="{{ route('detainees.show', $remandee) }}" class="btn btn-secondary btn-sm">
-                                        View Docket
+                                <td style="text-align: right; white-space: nowrap;">
+                                    <a href="{{ route('detainees.show', $remandee) }}" class="btn btn-secondary btn-sm" title="View Inmate Docket">
+                                        Docket
                                     </a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" style="text-align: center; color: #64748b; padding: 24px;">
+                                <td colspan="4" style="text-align: center; color: #64748b; padding: 24px;">
                                     No detainees currently exceeding constitutional remand thresholds.
                                 </td>
                             </tr>
@@ -210,31 +209,34 @@
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Date / Court</th>
-                            <th>Detainee</th>
-                            <th>Hearing Type</th>
-                            <th>Status</th>
+                            <th style="width: 32%;">Hearing & Court</th>
+                            <th style="width: 28%;">Inmate Particulars</th>
+                            <th style="width: 24%;">Type & Escort</th>
+                            <th style="width: 16%; text-align: right;">Status</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse($upcomingAppearances as $app)
                             <tr>
                                 <td>
-                                    <div style="font-weight: 700; color: #0284c7;">
+                                    <div style="font-weight: 700; color: #0284c7; line-height: 1.2;">
                                         {{ $app->appearance_date->format('D, d M') }}
-                                        <span style="font-size: 11px; color: #64748b;">({{ $app->appearance_time ? date('h:i A', strtotime($app->appearance_time)) : '09:00 AM' }})</span>
+                                        <span style="font-size: 11px; color: #64748b; font-weight: normal;">• {{ $app->appearance_time ? date('h:i A', strtotime($app->appearance_time)) : '09:00 AM' }}</span>
                                     </div>
-                                    <div style="font-size: 11.5px; color: #475569;">{{ $app->courtCase->court_name }}</div>
+                                    <div style="font-size: 11px; color: #475569; margin-top: 2px;">{{ $app->courtCase->court_name }}</div>
                                 </td>
                                 <td>
-                                    <div style="font-weight: 600;">{{ $app->detainee->full_name }}</div>
-                                    <div style="font-size: 11px; color: #64748b;">{{ $app->detainee->prison_number }} ({{ $app->detainee->station->code }})</div>
+                                    <div style="font-weight: 600; color: #0f172a; line-height: 1.2;">{{ $app->detainee->full_name }}</div>
+                                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
+                                        <span style="font-family: monospace;">{{ $app->detainee->prison_number }}</span>
+                                        ({{ $app->detainee->station->code }})
+                                    </div>
                                 </td>
                                 <td>
-                                    <div style="font-size: 12px;">{{ $app->hearing_type }}</div>
-                                    <div style="font-size: 10.5px; color: #94a3b8;">Escort: {{ $app->escort_officer_name ?? 'Pending' }}</div>
+                                    <div style="font-size: 12px; font-weight: 600; color: #1e293b;">{{ $app->hearing_type }}</div>
+                                    <div style="font-size: 10.5px; color: #64748b; margin-top: 2px;">Escort: {{ $app->escort_officer_name ?? 'Assigned Guard' }}</div>
                                 </td>
-                                <td>
+                                <td style="text-align: right; white-space: nowrap;">
                                     <span class="badge badge-info">{{ $app->appearance_status }}</span>
                                 </td>
                             </tr>
@@ -261,32 +263,30 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Timestamp</th>
-                        <th>User & Role</th>
-                        <th>Action</th>
-                        <th>Module</th>
-                        <th>Audit Description</th>
-                        <th>IP Address</th>
+                        <th style="width: 18%;">Timestamp & IP</th>
+                        <th style="width: 22%;">Actor & Role</th>
+                        <th style="width: 18%;">Action & Module</th>
+                        <th style="width: 42%;">Audit Description</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach($recentAuditLogs as $log)
                         <tr>
-                            <td style="font-size: 12px; color: #64748b; white-space: nowrap;">
-                                {{ $log->created_at->format('d M Y H:i:s') }}
+                            <td>
+                                <div style="font-size: 12px; font-weight: 600; color: #334155;">{{ $log->created_at->format('d M Y, H:i') }}</div>
+                                <div style="font-size: 10.5px; color: #94a3b8; font-family: monospace;">{{ $log->ip_address }}</div>
                             </td>
                             <td>
-                                <strong style="color: #0f172a;">{{ $log->user_name }}</strong>
-                                <div style="font-size: 11px; color: #64748b;">{{ $log->user_role }}</div>
+                                <div style="font-weight: 600; color: #0f172a; line-height: 1.2;">{{ $log->user_name }}</div>
+                                <span class="badge badge-neutral" style="font-size: 10px; margin-top: 2px;">{{ $log->user_role }}</span>
                             </td>
                             <td>
-                                <span class="badge badge-neutral" style="font-family: monospace;">{{ $log->action }}</span>
+                                <span class="badge badge-neutral" style="font-family: monospace; font-size: 11px;">{{ $log->action }}</span>
+                                <div style="font-size: 11px; color: #0284c7; margin-top: 2px; font-weight: 500;">{{ $log->module }}</div>
                             </td>
-                            <td>
-                                <span class="badge badge-info">{{ $log->module }}</span>
+                            <td style="font-size: 12.5px; color: #334155; line-height: 1.35;">
+                                {{ $log->description }}
                             </td>
-                            <td style="font-size: 13px;">{{ $log->description }}</td>
-                            <td style="font-size: 12px; color: #64748b; font-family: monospace;">{{ $log->ip_address }}</td>
                         </tr>
                     @endforeach
                 </tbody>

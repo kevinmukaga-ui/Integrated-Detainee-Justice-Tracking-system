@@ -51,40 +51,34 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Timestamp</th>
-                        <th>User & Role</th>
-                        <th>Action</th>
-                        <th>Module</th>
-                        <th>Description</th>
-                        <th>IP Address & Client</th>
+                        <th style="width: 18%;">Timestamp & IP</th>
+                        <th style="width: 22%;">Actor & Role</th>
+                        <th style="width: 18%;">Action & Module</th>
+                        <th style="width: 42%;">Audit Event Details</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($logs as $log)
                         <tr>
-                            <td style="font-size: 12px; color: #64748b; white-space: nowrap;">
-                                {{ $log->created_at->format('d M Y H:i:s') }}
+                            <td>
+                                <div style="font-size: 12px; font-weight: 600; color: #334155;">{{ $log->created_at->format('d M Y, H:i:s') }}</div>
+                                <div style="font-size: 10.5px; color: #94a3b8; font-family: monospace;">{{ $log->ip_address }}</div>
                             </td>
                             <td>
-                                <strong style="color: #0f172a;">{{ $log->user_name }}</strong>
-                                <div style="font-size: 11px; color: #64748b;">{{ $log->user_role }}</div>
+                                <div style="font-weight: 600; color: #0f172a; line-height: 1.2;">{{ $log->user_name }}</div>
+                                <span class="badge badge-neutral" style="font-size: 10px; margin-top: 2px;">{{ $log->user_role }}</span>
                             </td>
                             <td>
-                                <span class="badge badge-neutral" style="font-family: monospace;">{{ $log->action }}</span>
+                                <span class="badge badge-neutral" style="font-family: monospace; font-size: 11px;">{{ $log->action }}</span>
+                                <div style="font-size: 11px; color: #0284c7; margin-top: 2px; font-weight: 500;">{{ $log->module }}</div>
                             </td>
-                            <td>
-                                <span class="badge badge-info">{{ $log->module }}</span>
-                            </td>
-                            <td style="font-size: 13px;">
+                            <td style="font-size: 12.5px; color: #334155; line-height: 1.35;">
                                 {{ $log->description }}
-                            </td>
-                            <td style="font-size: 11.5px; color: #64748b; font-family: monospace;">
-                                {{ $log->ip_address }}
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" style="text-align: center; color: #64748b; padding: 32px;">
+                            <td colspan="4" style="text-align: center; color: #64748b; padding: 32px;">
                                 No audit events recorded.
                             </td>
                         </tr>

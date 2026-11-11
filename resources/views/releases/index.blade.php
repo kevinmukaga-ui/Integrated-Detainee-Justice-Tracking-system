@@ -28,44 +28,46 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Release Date</th>
-                        <th>Detainee Particulars</th>
-                        <th>Facility Station</th>
-                        <th>Release Type</th>
-                        <th>Warrant Number</th>
-                        <th>Issuing Court</th>
-                        <th>Verified Officer</th>
-                        <th>Action</th>
+                        <th style="width: 28%;">Discharge Date & Detainee</th>
+                        <th style="width: 24%;">Facility & Court Authority</th>
+                        <th style="width: 22%;">Release Type & Warrant</th>
+                        <th style="width: 16%;">Verification Officer</th>
+                        <th style="width: 10%; text-align: right;">Action</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($releases as $rel)
                         <tr>
-                            <td style="white-space: nowrap; font-size: 13px; color: #475569;">
-                                {{ $rel->release_date->format('d M Y') }}
+                            <td>
+                                <strong style="font-size: 13.5px; color: #0f172a;">{{ $rel->detainee->full_name }}</strong>
+                                <div style="font-size: 11px; color: #0284c7; font-family: monospace; font-weight: 600;">{{ $rel->detainee->prison_number }}</div>
+                                <div style="font-size: 10.5px; color: #64748b; margin-top: 2px;">Released: {{ $rel->release_date->format('d M Y') }}</div>
                             </td>
                             <td>
-                                <strong>{{ $rel->detainee->full_name }}</strong>
-                                <div style="font-size: 11px; color: #0284c7; font-family: monospace;">{{ $rel->detainee->prison_number }}</div>
+                                <div style="font-weight: 600; color: #1e293b; font-size: 12.5px;">{{ $rel->detainee->station->name }}</div>
+                                <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Court: {{ $rel->issuing_court }}</div>
                             </td>
-                            <td><span class="badge badge-neutral">{{ $rel->detainee->station->name }}</span></td>
                             <td>
-                                <span class="badge badge-success">{{ $rel->release_type }}</span>
+                                <div>
+                                    <span class="badge badge-success">{{ $rel->release_type }}</span>
+                                </div>
+                                <div style="font-family: monospace; font-size: 11.5px; font-weight: 700; color: #0284c7; margin-top: 3px;">
+                                    Warrant: {{ $rel->release_warrant_number }}
+                                </div>
                             </td>
-                            <td style="font-family: monospace; font-size: 12.5px; font-weight: 700;">
-                                {{ $rel->release_warrant_number }}
-                            </td>
-                            <td style="font-size: 12.5px;">{{ $rel->issuing_court }}</td>
-                            <td style="font-size: 12px;">{{ $rel->verified_by_officer }}</td>
                             <td>
-                                <a href="{{ route('detainees.show', $rel->detainee) }}" class="btn btn-secondary btn-sm">
-                                    View Docket
+                                <div style="font-size: 12px; font-weight: 600; color: #334155;">{{ $rel->verified_by_officer }}</div>
+                                <div style="font-size: 10.5px; color: #94a3b8; margin-top: 1px;">Senior Verification</div>
+                            </td>
+                            <td style="text-align: right; white-space: nowrap;">
+                                <a href="{{ route('detainees.show', $rel->detainee) }}" class="btn btn-secondary btn-sm" title="View Inmate Docket">
+                                    Docket
                                 </a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" style="text-align: center; color: #64748b; padding: 32px;">
+                            <td colspan="5" style="text-align: center; color: #64748b; padding: 32px;">
                                 No release records recorded.
                             </td>
                         </tr>

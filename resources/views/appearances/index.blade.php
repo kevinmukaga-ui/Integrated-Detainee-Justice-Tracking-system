@@ -48,66 +48,75 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Date & Time</th>
-                        <th>Detainee & Station</th>
-                        <th>Court Authority & Room</th>
-                        <th>Case & Charge</th>
-                        <th>Hearing Type</th>
-                        <th>Production Status</th>
-                        <th>Escort Officer</th>
-                        <th>Action</th>
+                        <th style="width: 26%;">Date, Time & Court</th>
+                        <th style="width: 24%;">Detainee & Station</th>
+                        <th style="width: 24%;">Case & Charge</th>
+                        <th style="width: 14%;">Hearing & Status</th>
+                        <th style="width: 12%; text-align: right;">Action</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($appearances as $app)
                         <tr>
-                            <td style="white-space: nowrap;">
-                                <strong style="color: #0284c7; font-size: 14px;">{{ $app->appearance_date->format('d M Y') }}</strong>
-                                <div style="font-size: 11px; color: #64748b;">{{ $app->appearance_time ? date('h:i A', strtotime($app->appearance_time)) : '09:00 AM' }}</div>
-                            </td>
                             <td>
-                                <strong style="color: #0f172a;">{{ $app->detainee->full_name }}</strong>
-                                <div style="font-size: 11.5px; color: #64748b;">
-                                    No: <strong style="font-family: monospace;">{{ $app->detainee->prison_number }}</strong> ({{ $app->detainee->station->code }})
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <strong style="color: #0284c7; font-size: 13.5px;">{{ $app->appearance_date->format('d M Y') }}</strong>
+                                    <span style="font-size: 11px; color: #64748b;">• {{ $app->appearance_time ? date('h:i A', strtotime($app->appearance_time)) : '09:00 AM' }}</span>
                                 </div>
-                            </td>
-                            <td>
-                                <div style="font-weight: 600; color: #1e293b; font-size: 13px;">{{ $app->courtCase->court_name }}</div>
+                                <div style="font-weight: 600; color: #1e293b; font-size: 12.5px; margin-top: 2px;">{{ $app->courtCase->court_name }}</div>
                                 <div style="font-size: 11px; color: #64748b;">{{ $app->courtroom ?? 'Chamber / Main Room' }}</div>
                             </td>
                             <td>
-                                <div style="font-size: 12px; font-weight: 600; color: #0f172a;">{{ $app->courtCase->case_number }}</div>
-                                <div style="font-size: 11px; color: #64748b; max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                <strong style="color: #0f172a; font-size: 13.5px;">{{ $app->detainee->full_name }}</strong>
+                                <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">
+                                    No: <strong style="font-family: monospace; color: #0284c7;">{{ $app->detainee->prison_number }}</strong>
+                                    • <span class="badge badge-neutral" style="font-size: 9.5px; padding: 1px 4px;">{{ $app->detainee->station->code }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div style="font-size: 12px; font-weight: 700; color: #0f172a; font-family: monospace;">
+                                    {{ $app->courtCase->case_number }}
+                                </div>
+                                <div style="font-size: 12px; color: #334155; margin-top: 2px; font-weight: 600;">
                                     {{ $app->courtCase->charge_title }}
                                 </div>
                             </td>
                             <td>
-                                <span class="badge badge-neutral">{{ $app->hearing_type }}</span>
+                                <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                                    <span class="badge badge-neutral">{{ $app->hearing_type }}</span>
+                                    @if($app->appearance_status === 'Produced in Court')
+                                        <span class="badge badge-success">Produced</span>
+                                    @elseif($app->appearance_status === 'Scheduled')
+                                        <span class="badge badge-info">Scheduled</span>
+                                    @elseif($app->appearance_status === 'Adjourned')
+                                        <span class="badge badge-warning">Adjourned</span>
+                                    @else
+                                        <span class="badge badge-danger">{{ $app->appearance_status }}</span>
+                                    @endif
+                                </div>
+                                <div style="font-size: 10.5px; color: #64748b; margin-top: 3px;">
+                                    Escort: {{ $app->escort_officer_name ?? 'Senior Escort Guard' }}
+                                </div>
                             </td>
-                            <td>
-                                @if($app->appearance_status === 'Produced in Court')
-                                    <span class="badge badge-success">Produced</span>
-                                @elseif($app->appearance_status === 'Scheduled')
-                                    <span class="badge badge-info">Scheduled</span>
-                                @elseif($app->appearance_status === 'Adjourned')
-                                    <span class="badge badge-warning">Adjourned</span>
-                                @else
-                                    <span class="badge badge-danger">{{ $app->appearance_status }}</span>
-                                @endif
-                            </td>
-                            <td style="font-size: 12px;">{{ $app->escort_officer_name ?? 'To be assigned' }}</td>
-                            <td style="white-space: nowrap;">
-                                <button onclick="openOutcomeModal({{ $app->id }}, '{{ addslashes($app->detainee->full_name) }}', '{{ $app->courtCase->case_number }}')" class="btn btn-secondary btn-sm">
-                                    Log Outcome
-                                </button>
-                                <a href="{{ route('detainees.show', $app->detainee) }}" class="btn btn-secondary btn-sm" style="color: #64748b;">
-                                    Docket
-                                </a>
+                            <td style="text-align: right; white-space: nowrap;">
+                                <div style="display: inline-flex; gap: 4px;">
+                                    <button onclick="openOutcomeModal({{ $app->id }}, '{{ addslashes($app->detainee->full_name) }}', '{{ $app->courtCase->case_number }}')" class="btn btn-secondary btn-sm" title="Record court proceedings">
+                                        Outcome
+                                    </button>
+                                    <a href="{{ route('detainees.show', $app->detainee) }}" class="btn btn-secondary btn-sm" style="color: #64748b;" title="View Inmate Docket">
+                                        Docket
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" style="text-align: center; color: #64748b; padding: 32px;">
+                            <td colspan="5" style="text-align: center; color: #64748b; padding: 32px;">
+                                No court appearance records match the active criteria.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
                                 No court appearance records match the active criteria.
                             </td>
                         </tr>

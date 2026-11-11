@@ -28,62 +28,75 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Transfer Date</th>
-                        <th>Detainee Particulars</th>
-                        <th>Origin Station</th>
-                        <th>Destination Station</th>
-                        <th>Transfer Reason</th>
-                        <th>Authorized By</th>
-                        <th>Escort Officer</th>
-                        <th>Status</th>
-                        <th>Action</th>
+                        <th style="width: 24%;">Date & Inmate</th>
+                        <th style="width: 24%;">Movement Route</th>
+                        <th style="width: 24%;">Reason & Authority</th>
+                        <th style="width: 16%;">Escort & Status</th>
+                        <th style="width: 12%; text-align: right;">Action</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($transfers as $tr)
                         <tr>
-                            <td style="white-space: nowrap; font-size: 13px; color: #475569;">
-                                {{ $tr->transfer_date->format('d M Y') }}
+                            <td>
+                                <strong style="font-size: 13.5px; color: #0f172a;">{{ $tr->detainee->full_name }}</strong>
+                                <div style="font-size: 11px; color: #0284c7; font-family: monospace; font-weight: 600;">{{ $tr->detainee->prison_number }}</div>
+                                <div style="font-size: 10.5px; color: #64748b; margin-top: 2px;">Date: {{ $tr->transfer_date->format('d M Y') }}</div>
                             </td>
                             <td>
-                                <strong>{{ $tr->detainee->full_name }}</strong>
-                                <div style="font-size: 11px; color: #0284c7; font-family: monospace;">{{ $tr->detainee->prison_number }}</div>
+                                <div style="display: flex; align-items: center; gap: 6px; font-size: 12px;">
+                                    <span class="badge badge-neutral">{{ $tr->fromStation->code }}</span>
+                                    <span style="color: #64748b;">&rarr;</span>
+                                    <span class="badge badge-info">{{ $tr->toStation->code }}</span>
+                                </div>
+                                <div style="font-size: 11px; color: #64748b; margin-top: 3px;">
+                                    To: <strong>{{ $tr->toStation->name }}</strong>
+                                </div>
                             </td>
-                            <td><span class="badge badge-neutral">{{ $tr->fromStation->name }}</span></td>
-                            <td><strong style="color: #0284c7;">{{ $tr->toStation->name }}</strong></td>
-                            <td style="font-size: 13px; max-width: 200px;">{{ $tr->transfer_reason }}</td>
-                            <td style="font-size: 12px;">{{ $tr->authorized_by }}</td>
-                            <td style="font-size: 12px;">{{ $tr->escort_officer_name ?? 'Senior Escort Guard' }}</td>
                             <td>
-                                @if($tr->status === 'Completed')
-                                    <span class="badge badge-success">Completed</span>
-                                @elseif($tr->status === 'In Transit')
-                                    <span class="badge badge-info">In Transit</span>
-                                @else
-                                    <span class="badge badge-warning">{{ $tr->status }}</span>
-                                @endif
+                                <div style="font-size: 12px; color: #1e293b; line-height: 1.3;">{{ $tr->transfer_reason }}</div>
+                                <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Auth: {{ $tr->authorized_by }}</div>
                             </td>
-                            <td style="white-space: nowrap;">
-                                @if($tr->status !== 'Completed' && $tr->status !== 'Cancelled')
-                                    <form action="{{ route('transfers.status', $tr) }}" method="POST" style="display: inline;">
-                                        @csrf
-                                        @method('PATCH')
-                                        @if($tr->status === 'Pending Approval')
-                                            <input type="hidden" name="status" value="In Transit">
-                                            <button type="submit" class="btn btn-secondary btn-sm" title="Mark In Transit">Dispatch</button>
-                                        @elseif($tr->status === 'In Transit')
-                                            <input type="hidden" name="status" value="Completed">
-                                            <button type="submit" class="btn btn-primary btn-sm" title="Confirm Receipt at Destination">Confirm Receipt</button>
-                                        @endif
-                                    </form>
-                                @else
-                                    <span style="font-size: 12px; color: #059669; font-weight: 600;">✓ Finalized</span>
-                                @endif
+                            <td>
+                                <div>
+                                    @if($tr->status === 'Completed')
+                                        <span class="badge badge-success">Completed</span>
+                                    @elseif($tr->status === 'In Transit')
+                                        <span class="badge badge-info">In Transit</span>
+                                    @else
+                                        <span class="badge badge-warning">{{ $tr->status }}</span>
+                                    @endif
+                                </div>
+                                <div style="font-size: 10.5px; color: #64748b; margin-top: 2px;">
+                                    Escort: {{ $tr->escort_officer_name ?? 'Assigned Guard' }}
+                                </div>
+                            </td>
+                            <td style="text-align: right; white-space: nowrap;">
+                                <div style="display: inline-flex; gap: 4px;">
+                                    @if($tr->status !== 'Completed' && $tr->status !== 'Cancelled')
+                                        <form action="{{ route('transfers.status', $tr) }}" method="POST" style="display: inline;">
+                                            @csrf
+                                            @method('PATCH')
+                                            @if($tr->status === 'Pending Approval')
+                                                <input type="hidden" name="status" value="In Transit">
+                                                <button type="submit" class="btn btn-secondary btn-sm" title="Mark In Transit">Dispatch</button>
+                                            @elseif($tr->status === 'In Transit')
+                                                <input type="hidden" name="status" value="Completed">
+                                                <button type="submit" class="btn btn-primary btn-sm" title="Confirm Receipt at Destination">Confirm Receipt</button>
+                                            @endif
+                                        </form>
+                                    @else
+                                        <span style="font-size: 11px; color: #059669; font-weight: 600;">✓ Finalized</span>
+                                    @endif
+                                    <a href="{{ route('detainees.show', $tr->detainee) }}" class="btn btn-secondary btn-sm" style="color: #64748b;" title="View Docket">
+                                        Docket
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="9" style="text-align: center; color: #64748b; padding: 32px;">
+                            <td colspan="5" style="text-align: center; color: #64748b; padding: 32px;">
                                 No transfer records found.
                             </td>
                         </tr>
