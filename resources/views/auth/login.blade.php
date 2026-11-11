@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hi Officer • IDJTS LUZIRA PRISON Portal</title>
+    <title>Hi Officer • IDJTS LUZIRA PRISON</title>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon.png') }}?v={{ file_exists(public_path('images/favicon.png')) ? filemtime(public_path('images/favicon.png')) : 1 }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v={{ file_exists(public_path('favicon.ico')) ? filemtime(public_path('favicon.ico')) : 1 }}">
     <style>
@@ -24,152 +24,66 @@
             align-items: center;
             justify-content: center;
             padding: 24px 16px;
-            /* Atmospheric cinematic cosmic dark backdrop with subtle planetary glow */
-            background-color: #0b0612;
-            background-image: 
-                radial-gradient(circle at 18% 20%, rgba(249, 115, 22, 0.22) 0%, transparent 45%),
-                radial-gradient(circle at 85% 80%, rgba(147, 51, 234, 0.25) 0%, transparent 50%),
-                radial-gradient(circle at 50% 50%, #0e0717 0%, #06030a 100%);
+            /* Single solid background color - zero gradients */
+            background-color: #110314;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             color: #0f172a;
             overflow-y: auto;
         }
 
-        /* Ambient cosmic particles */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: 
-                radial-gradient(1px 1px at 60px 80px, rgba(255, 255, 255, 0.5), transparent),
-                radial-gradient(1.5px 1.5px at 180px 280px, rgba(250, 204, 21, 0.4), transparent),
-                radial-gradient(1px 1px at 320px 140px, rgba(255, 255, 255, 0.35), transparent),
-                radial-gradient(1.5px 1.5px at 580px 360px, rgba(249, 115, 22, 0.35), transparent),
-                radial-gradient(1px 1px at 780px 110px, rgba(255, 255, 255, 0.45), transparent);
-            background-size: 520px 520px;
-            opacity: 0.65;
-            pointer-events: none;
-        }
-
         /* -------------------------------------------------------------
-           MAIN FLOATING MASTER CARD (Bounded width, covers that width not a lot)
+           MAIN FLOATING MASTER CARD (Covers that width not a lot)
            ------------------------------------------------------------- */
         .auth-master-card {
             position: relative;
             z-index: 10;
             width: 100%;
             max-width: 860px;
-            height: 540px;
-            background: #ffffff;
-            border-radius: 36px;
+            height: 530px;
+            background-color: #ffffff; /* Single solid white - zero gradients */
+            border-radius: 32px;
             padding: 10px;
-            box-shadow: 
-                0 30px 80px -15px rgba(0, 0, 0, 0.75),
-                0 0 0 1px rgba(255, 255, 255, 0.14);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+            display: grid;
+            grid-template-columns: 410px 1fr;
+            gap: 12px;
+            align-items: stretch;
             margin: auto;
             overflow: hidden;
-            display: flex;
         }
 
         /* -------------------------------------------------------------
-           LEFT HERO PANEL CONTAINER (Asymmetrical Stepped Cut on Right Edge)
-           Top right is wider than bottom right!
+           LEFT HERO SECTION
+           Exact trapezoid shape from user's diagram:
+           Top-right width is wider than bottom-right!
+           Single solid background color - zero gradients!
            ------------------------------------------------------------- */
-        .hero-design-container {
+        .hero-section {
             position: relative;
-            flex-shrink: 0;
-            width: 440px; /* Width of the wider top section */
+            width: 100%;
             height: 100%;
-        }
-
-        /* Continuous rich judicial design background shared across top and body */
-        .hero-bg-surface {
-            background-color: #1e0527;
-            background-image: 
-                radial-gradient(circle at 95% 15%, rgba(249, 115, 22, 0.35) 0%, transparent 45%),
-                radial-gradient(circle at 15% 85%, rgba(147, 51, 234, 0.4) 0%, transparent 50%),
-                linear-gradient(150deg, #2c0738 0%, #120317 65%, #1e0527 100%);
-        }
-
-        /* 1. Wider Top Strip (x: 0 to 440px, height: 62px) */
-        .hero-top-strip {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 440px;
-            height: 62px;
-            border-top-left-radius: 26px;
-            border-top-right-radius: 22px;
-            border-bottom-right-radius: 16px;
-            padding: 18px 22px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 3;
-            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.15);
-        }
-
-        /* Luminous crescent light overlay */
-        .hero-top-strip::before {
-            content: '';
-            position: absolute;
-            top: -40px;
-            right: -20px;
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(251, 146, 60, 0.3) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        /* 2. Narrower Main Body (x: 0 to 365px, height: calc(100% - 62px)) */
-        .hero-main-body {
-            position: absolute;
-            top: 62px;
-            left: 0;
-            width: 365px; /* Cut on the right: bottom is narrower than top! */
-            height: calc(100% - 62px);
-            border-bottom-left-radius: 26px;
-            border-bottom-right-radius: 26px;
-            padding: 20px 24px 22px 24px;
+            /* Single solid Judiciary Royal Purple color - zero gradients */
+            background-color: #4a0e4e;
+            /* Exact trapezoid shape matching user's black border diagram:
+               Left: 0, Top: 0 to 100%
+               Right edge is slanted inward from 100% at top to 91% at bottom! */
+            clip-path: polygon(0 0, 100% 0, 91% 100%, 0 100%);
+            border-radius: 24px 0 0 24px;
+            padding: 26px 26px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            z-index: 2;
-            box-shadow: 3px 0 15px rgba(0, 0, 0, 0.15);
-            overflow: hidden;
+            color: #ffffff;
         }
 
-        /* Atmospheric subtle stars & orbital curve */
-        .hero-main-body::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: 
-                radial-gradient(1.5px 1.5px at 40px 50px, rgba(250, 204, 21, 0.4), transparent),
-                radial-gradient(1px 1px at 120px 180px, rgba(255, 255, 255, 0.5), transparent),
-                radial-gradient(2px 2px at 280px 120px, rgba(249, 115, 22, 0.3), transparent),
-                radial-gradient(1.5px 1.5px at 200px 320px, rgba(255, 255, 255, 0.4), transparent);
-            opacity: 0.8;
-            pointer-events: none;
+        /* Top Row in Hero */
+        .hero-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        /* 3. Inverted Rounded Concave Fillet (Transitions the wider top into the narrower body) */
-        .hero-cut-fillet {
-            position: absolute;
-            top: 62px;
-            left: 365px;
-            width: 20px;
-            height: 20px;
-            background: transparent;
-            border-top-left-radius: 16px;
-            box-shadow: -6px -6px 0 0 #1b0423; /* Seamlessly joins the two dark sections */
-            z-index: 4;
-            pointer-events: none;
-        }
-
-        /* Top Bar Text inside Hero */
-        .hero-republic-text {
+        .hero-state-title {
             font-size: 11px;
             font-weight: 700;
             color: #ffffff;
@@ -180,113 +94,105 @@
             gap: 7px;
         }
 
-        .hero-republic-text::before {
-            content: '';
+        .hero-state-dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #facc15;
-            box-shadow: 0 0 8px #facc15;
+            background-color: #facc15; /* Judicial Gold */
             display: inline-block;
         }
 
-        .hero-watchdog-pill {
+        .hero-badge-pill {
             font-size: 10.5px;
             font-weight: 700;
             color: #facc15;
-            background: rgba(250, 204, 21, 0.12);
-            border: 1px solid rgba(250, 204, 21, 0.38);
+            background-color: #3b093f; /* Solid dark purple pill */
+            border: 1px solid #7c1c82;
             padding: 3px 10px;
             border-radius: 9999px;
             letter-spacing: 0.3px;
         }
 
-        /* Center Artwork Branding (Our System Idea: IDJTS Luzira) */
-        .hero-center-branding {
-            position: relative;
-            z-index: 2;
+        /* Centerpiece Branding (Our System Idea) */
+        .hero-centerpiece {
             text-align: center;
             margin: auto 0;
+            padding-right: 18px; /* account for right slant */
         }
 
-        .hero-emblem-halo {
-            width: 74px;
-            height: 74px;
+        .hero-crest-circle {
+            width: 76px;
+            height: 76px;
             margin: 0 auto 12px;
-            background: #2b0833;
-            border: 2px solid #facc15;
+            background-color: #38083c; /* Solid flat color */
+            border: 2px solid #facc15; /* Judicial Gold border */
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 
-                0 10px 25px -4px rgba(0, 0, 0, 0.6),
-                0 0 25px rgba(250, 204, 21, 0.35);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
         }
 
-        .hero-emblem-img {
-            width: 52px;
-            height: 52px;
+        .hero-crest-img {
+            width: 54px;
+            height: 54px;
             object-fit: contain;
-            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
         }
 
-        .hero-brand-title {
-            font-size: 23px;
+        .hero-system-title {
+            font-size: 24px;
             font-weight: 900;
             color: #ffffff;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.8px;
             line-height: 1.2;
         }
 
-        .hero-brand-title span {
-            color: #facc15;
+        .hero-system-title span {
+            color: #facc15; /* Active gold accent */
         }
 
-        .hero-brand-subtitle {
-            font-size: 11.5px;
+        .hero-system-sub {
+            font-size: 12px;
             font-weight: 700;
-            color: #f3e8ff;
+            color: #facc15; /* Judicial Gold */
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-top: 3px;
+            margin-top: 4px;
         }
 
-        .hero-brand-desc {
+        .hero-system-desc {
             font-size: 11.5px;
-            color: rgba(243, 232, 255, 0.82);
+            color: #f3e8ff;
             line-height: 1.45;
             margin-top: 8px;
-            max-width: 290px;
+            max-width: 280px;
             margin-left: auto;
             margin-right: auto;
         }
 
-        /* Bottom Floating Officer Pill + Navigation Arrows */
-        .hero-bottom-bar {
-            position: relative;
-            z-index: 2;
+        /* Bottom Row in Hero */
+        .hero-bottom-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            padding-right: 28px; /* account for right slant */
         }
 
         .hero-officer-pill {
             display: flex;
             align-items: center;
             gap: 8px;
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background-color: #38083c;
+            border: 1px solid #7c1c82;
             padding: 4px 10px 4px 4px;
             border-radius: 9999px;
-            backdrop-filter: blur(6px);
         }
 
         .hero-officer-avatar {
             width: 28px;
             height: 28px;
             border-radius: 50%;
-            background: #4a0e4e;
+            background-color: #260529;
             border: 1.5px solid #facc15;
             display: flex;
             align-items: center;
@@ -301,92 +207,92 @@
         }
 
         .hero-officer-name {
-            font-size: 10.5px;
+            font-size: 11px;
             font-weight: 700;
             color: #ffffff;
         }
 
         .hero-officer-role {
             font-size: 9px;
-            color: #d8b4fe;
+            color: #facc15;
         }
 
         .hero-nav-arrows {
             display: flex;
-            gap: 5px;
+            gap: 6px;
         }
 
         .hero-arrow-btn {
             width: 26px;
             height: 26px;
             border-radius: 50%;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: #38083c;
+            border: 1px solid #7c1c82;
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             font-size: 11px;
-            transition: all 0.15s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
         }
 
         .hero-arrow-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            border-color: #ffffff;
+            background-color: #4a0e4e;
+            border-color: #facc15;
+            color: #facc15;
         }
 
         /* -------------------------------------------------------------
-           RIGHT FORM CONSOLE (Expands to fill remainder of card)
+           RIGHT FORM CONSOLE
            ------------------------------------------------------------- */
         .form-console {
-            flex: 1;
-            padding: 16px 28px 18px 22px;
+            padding: 24px 32px 20px 16px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            background: #ffffff;
-            border-radius: 0 36px 36px 0;
+            background-color: #ffffff;
+            border-radius: 0 32px 32px 0;
             min-width: 0;
         }
 
-        /* Top Row (Aligned right of the wider top tab) */
-        .console-top-row {
+        /* Top Bar */
+        .console-top-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
-        .console-brand-logo {
+        .console-logo-link {
             display: flex;
             align-items: center;
             gap: 8px;
             text-decoration: none;
         }
 
-        .console-logo-icon {
-            width: 24px;
-            height: 24px;
+        .console-logo-img {
+            width: 26px;
+            height: 26px;
             object-fit: contain;
         }
 
-        .console-brand-title {
-            font-size: 14.5px;
+        .console-brand-text {
+            font-size: 15px;
             font-weight: 900;
             color: #4a0e4e;
             letter-spacing: 0.4px;
         }
 
-        .console-brand-title span {
+        .console-brand-text span {
             color: #d97706;
         }
 
-        .console-security-pill {
+        .console-ssl-pill {
             font-size: 10.5px;
             font-weight: 600;
             color: #475569;
-            background: #f8fafc;
+            background-color: #f8fafc;
             border: 1px solid #e2e8f0;
             padding: 3px 9px;
             border-radius: 9999px;
@@ -398,11 +304,11 @@
         /* Greeting: "Hi Officer / Welcome to IDJTS Luzira Portal" */
         .console-greeting {
             text-align: center;
-            margin: 4px 0 16px;
+            margin: 6px 0 20px;
         }
 
         .console-greeting h1 {
-            font-size: 26px;
+            font-size: 27px;
             font-weight: 800;
             color: #0f172a;
             letter-spacing: -0.4px;
@@ -416,40 +322,40 @@
             margin: 0;
         }
 
-        /* Input Controls */
-        .form-fields {
+        /* Form Inputs */
+        .form-inputs-group {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .input-box {
+        .input-wrap {
             position: relative;
         }
 
-        .clean-input {
+        .input-control {
             width: 100%;
-            height: 40px;
+            height: 42px;
             padding: 0 14px;
             font-size: 13px;
             color: #0f172a;
-            background: #ffffff;
+            background-color: #ffffff;
             border: 1.5px solid #e2e8f0;
             border-radius: 8px;
             outline: none;
-            transition: all 0.15s ease;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .clean-input:focus {
+        .input-control:focus {
             border-color: #4a0e4e;
             box-shadow: 0 0 0 3px rgba(74, 14, 78, 0.12);
         }
 
-        .clean-input::placeholder {
+        .input-control::placeholder {
             color: #94a3b8;
         }
 
-        .eye-toggle {
+        .toggle-eye-btn {
             position: absolute;
             right: 12px;
             top: 50%;
@@ -463,153 +369,100 @@
             padding: 4px;
         }
 
-        .eye-toggle:hover {
+        .toggle-eye-btn:hover {
             color: #475569;
         }
 
-        .forgot-pass {
+        .forgot-pass-row {
             text-align: right;
-            margin-top: -2px;
-            margin-bottom: 2px;
+            margin-top: -4px;
+            margin-bottom: 4px;
         }
 
-        .forgot-pass a {
+        .forgot-pass-link {
             font-size: 11px;
-            color: #ea580c; /* Warm orange accent matching reference */
+            color: #d97706; /* Judicial Gold / warm accent */
             text-decoration: none;
             font-weight: 600;
             cursor: pointer;
         }
 
-        .forgot-pass a:hover {
+        .forgot-pass-link:hover {
             text-decoration: underline;
         }
 
-        /* Divider: "— or —" */
-        .divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 6px 0;
-            position: relative;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: #e2e8f0;
-        }
-
-        .divider span {
-            padding: 0 10px;
-            font-size: 11px;
-            color: #94a3b8;
-        }
-
-        /* Blue "Login with Institutional ID (Google / ECCMIS)" Button */
-        .btn-google {
+        /* Main Solid Login Button (Zero Gradients - Solid Color) */
+        .btn-main-login {
             width: 100%;
-            height: 40px;
-            background: #2563eb;
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
-        }
-
-        .btn-google:hover {
-            background: #1d4ed8;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
-        }
-
-        .btn-google svg {
-            width: 15px;
-            height: 15px;
-        }
-
-        /* Red / Coral Solid "Login" Button */
-        .btn-login {
-            width: 100%;
-            height: 40px;
-            background: #f95738; /* Vibrant coral-orange like the reference */
+            height: 42px;
+            background-color: #4a0e4e; /* Solid Judiciary Royal Purple */
             color: #ffffff;
             border: none;
             border-radius: 20px;
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: 10px;
-            transition: all 0.15s ease;
-            box-shadow: 0 4px 12px rgba(249, 87, 56, 0.3);
+            margin-top: 14px;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+            box-shadow: 0 4px 12px rgba(74, 14, 78, 0.25);
         }
 
-        .btn-login:hover {
-            background: #e54627;
+        .btn-main-login:hover {
+            background-color: #38083c;
+            color: #facc15; /* Active font color in yellow */
             transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(249, 87, 56, 0.4);
         }
 
-        /* Footer Link: "Don't have an account? Sign Up" */
-        .signup-text {
+        /* Footer Link */
+        .console-footer-text {
             text-align: center;
             font-size: 11px;
             color: #64748b;
-            margin-top: 8px;
+            margin-top: 12px;
         }
 
-        .signup-text a {
-            color: #f95738;
+        .console-footer-text a {
+            color: #4a0e4e;
             font-weight: 700;
             text-decoration: none;
         }
 
-        .signup-text a:hover {
+        .console-footer-text a:hover {
             text-decoration: underline;
         }
 
-        /* Social / Agency Circles at Bottom */
-        .social-row {
+        /* Social / Agency Round Circles at Bottom */
+        .agency-row {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
-            margin-top: 10px;
+            margin-top: 12px;
         }
 
-        .social-btn {
-            width: 26px;
-            height: 26px;
+        .agency-circle {
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
-            background: #ffffff;
+            background-color: #ffffff;
             border: 1px solid #d1d5db;
             color: #475569;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 11px;
+            font-size: 11.5px;
             text-decoration: none;
-            transition: all 0.15s ease;
+            transition: border-color 0.15s ease, color 0.15s ease;
             cursor: pointer;
         }
 
-        .social-btn:hover {
-            border-color: #0f172a;
-            color: #0f172a;
-            transform: translateY(-1px);
+        .agency-circle:hover {
+            border-color: #4a0e4e;
+            color: #4a0e4e;
+            background-color: #fdf4ff;
         }
 
         /* Responsive Breakpoint */
@@ -619,32 +472,30 @@
             }
 
             .auth-master-card {
-                flex-direction: column;
+                grid-template-columns: 1fr;
                 max-width: 420px;
                 height: auto;
                 border-radius: 24px;
             }
 
-            .hero-design-container {
-                width: 100%;
-                height: 280px;
+            .hero-section {
+                clip-path: none;
+                border-radius: 20px 20px 0 0;
+                min-height: 280px;
+                padding-right: 24px;
             }
 
-            .hero-top-strip {
-                width: 100%;
+            .hero-centerpiece {
+                padding-right: 0;
             }
 
-            .hero-main-body {
-                width: 100%;
-            }
-
-            .hero-cut-fillet {
-                display: none;
+            .hero-bottom-row {
+                padding-right: 0;
             }
 
             .form-console {
                 padding: 24px 20px;
-                border-radius: 0 0 24px 24px;
+                border-radius: 0 0 20px 20px;
             }
         }
     </style>
@@ -655,64 +506,64 @@
     <div class="auth-master-card">
 
         <!-- =========================================================
-             LEFT: HERO DESIGN CONTAINER (With Asymmetrical Cut on Right Edge)
-             Top right is wider than bottom right!
+             LEFT HERO SECTION: EXACT TRAPEZOID SHAPE FROM USER DIAGRAM
+             Top-right width is wider than bottom-right!
+             Solid Judiciary Royal Purple (#4a0e4e) - zero gradients!
+             Words in white, active accents in yellow!
              ========================================================= -->
-        <div class="hero-design-container">
-            <!-- 1. Wider Top Strip (x: 0 to 440px) -->
-            <div class="hero-top-strip hero-bg-surface">
-                <span class="hero-republic-text">Republic of Uganda</span>
-                <span class="hero-watchdog-pill">Art. 23(6) Watchdog</span>
+        <div class="hero-section">
+            <!-- Top Bar -->
+            <div class="hero-top-bar">
+                <div class="hero-state-title">
+                    <span class="hero-state-dot"></span>
+                    <span>The Republic of Uganda</span>
+                </div>
+                <span class="hero-badge-pill">Art. 23(6) Watchdog</span>
             </div>
 
-            <!-- Inverted Concave Fillet joining wider top with narrower body -->
-            <div class="hero-cut-fillet"></div>
+            <!-- Centerpiece Branding: IDJTS Luzira -->
+            <div class="hero-centerpiece">
+                <div class="hero-crest-circle">
+                    <img src="{{ asset('images/judiciary-logo.png') }}" alt="Judiciary Emblem" class="hero-crest-img">
+                </div>
+                <h2 class="hero-system-title">IDJTS <span>LUZIRA</span></h2>
+                <div class="hero-system-sub">IDJTS LUZIRA PRISON</div>
+                <p class="hero-system-desc">
+                    Integrated Custodial Tracking & Constitutional Bail Limit Monitoring for Luzira Prison Complex.
+                </p>
+            </div>
 
-            <!-- 2. Narrower Main Body (x: 0 to 365px) -->
-            <div class="hero-main-body hero-bg-surface">
-                <!-- Centerpiece Artwork: IDJTS Luzira Prison -->
-                <div class="hero-center-branding">
-                    <div class="hero-emblem-halo">
-                        <img src="{{ asset('images/judiciary-logo.png') }}" alt="Judiciary Emblem" class="hero-emblem-img">
+            <!-- Bottom Row: Officer Persona Pill + Carousel Arrows -->
+            <div class="hero-bottom-row">
+                <div class="hero-officer-pill">
+                    <div class="hero-officer-avatar">KM</div>
+                    <div class="hero-officer-meta">
+                        <div class="hero-officer-name">Mukaga Kevin</div>
+                        <div class="hero-officer-role">Prison Administrator</div>
                     </div>
-                    <h2 class="hero-brand-title">IDJTS <span>LUZIRA</span></h2>
-                    <div class="hero-brand-subtitle">IDJTS LUZIRA PRISON</div>
-                    <p class="hero-brand-desc">
-                        Integrated Detainee Justice Tracking • Constitutional Remand Limits & Inter-Agency Coordination.
-                    </p>
                 </div>
 
-                <!-- Bottom Floating Officer Bar -->
-                <div class="hero-bottom-bar">
-                    <div class="hero-officer-pill">
-                        <div class="hero-officer-avatar">KM</div>
-                        <div class="hero-officer-meta">
-                            <div class="hero-officer-name">Mukaga Kevin</div>
-                            <div class="hero-officer-role">Prison Administrator</div>
-                        </div>
-                    </div>
-
-                    <div class="hero-nav-arrows">
-                        <button type="button" class="hero-arrow-btn" onclick="cycleOfficer(-1)" title="Previous role persona">&larr;</button>
-                        <button type="button" class="hero-arrow-btn" onclick="cycleOfficer(1)" title="Next role persona">&rarr;</button>
-                    </div>
+                <div class="hero-nav-arrows">
+                    <button type="button" class="hero-arrow-btn" onclick="cycleOfficer(-1)" title="Previous role persona">&larr;</button>
+                    <button type="button" class="hero-arrow-btn" onclick="cycleOfficer(1)" title="Next role persona">&rarr;</button>
                 </div>
             </div>
         </div>
 
         <!-- =========================================================
              RIGHT: CLEAN WHITE LOGIN CONSOLE
+             No Google login! Solid flat colors, zero gradients!
              ========================================================= -->
         <div class="form-console">
             <div>
-                <!-- Top Brand Header: Logo on Left, Security Tag on Right -->
-                <div class="console-top-row">
-                    <a href="{{ route('login') }}" class="console-brand-logo">
-                        <img src="{{ asset('images/judiciary-logo.png') }}" alt="Logo" class="console-logo-icon">
-                        <div class="console-brand-title">IDJTS<span>LUZIRA</span></div>
+                <!-- Top Bar: Logo on Left, Security Pill on Right -->
+                <div class="console-top-bar">
+                    <a href="{{ route('login') }}" class="console-logo-link">
+                        <img src="{{ asset('images/judiciary-logo.png') }}" alt="Logo" class="console-logo-img">
+                        <div class="console-brand-text">IDJTS<span>LUZIRA</span></div>
                     </a>
 
-                    <div class="console-security-pill">
+                    <div class="console-ssl-pill">
                         <span>🇺🇬</span>
                         <span>UG</span>
                         <span>•</span>
@@ -728,28 +579,28 @@
 
                 <!-- Flash Alerts (if any) -->
                 @if(session('info'))
-                    <div style="background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 6px 10px; border-radius: 6px; font-size: 11px; margin-bottom: 8px; text-align: center;">
+                    <div style="background-color: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 6px 10px; border-radius: 6px; font-size: 11px; margin-bottom: 10px; text-align: center;">
                         {{ session('info') }}
                     </div>
                 @endif
 
                 @if($errors->any())
-                    <div style="background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 6px 10px; border-radius: 6px; font-size: 11px; margin-bottom: 8px; text-align: center;">
+                    <div style="background-color: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 6px 10px; border-radius: 6px; font-size: 11px; margin-bottom: 10px; text-align: center;">
                         {{ $errors->first() }}
                     </div>
                 @endif
 
-                <!-- Credentials Form -->
+                <!-- Credentials Form (Direct & Clean - No Google Button) -->
                 <form action="{{ route('login.post') }}" method="POST" id="mainLoginForm">
                     @csrf
-                    <div class="form-fields">
-                        <div class="input-box">
-                            <input type="email" name="email" id="email" class="clean-input" placeholder="Email" value="{{ old('email', 'admin@luzira.go.ug') }}" required autofocus>
+                    <div class="form-inputs-group">
+                        <div class="input-wrap">
+                            <input type="email" name="email" id="email" class="input-control" placeholder="Email address" value="{{ old('email', 'admin@luzira.go.ug') }}" required autofocus>
                         </div>
 
-                        <div class="input-box">
-                            <input type="password" name="password" id="password" class="clean-input" placeholder="Password" value="password123" required>
-                            <button type="button" class="eye-toggle" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility">
+                        <div class="input-wrap">
+                            <input type="password" name="password" id="password" class="input-control" placeholder="Security password" value="password123" required>
+                            <button type="button" class="toggle-eye-btn" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
                                     <circle cx="12" cy="12" r="3"/>
@@ -757,45 +608,29 @@
                             </button>
                         </div>
 
-                        <div class="forgot-pass">
-                            <a href="javascript:void(0)" onclick="alert('Demo evaluation credentials pre-filled: admin@luzira.go.ug / password123');">Forgot password ?</a>
+                        <div class="forgot-pass-row">
+                            <a href="javascript:void(0)" onclick="alert('Demo credentials pre-filled: admin@luzira.go.ug / password123');" class="forgot-pass-link">Forgot password ?</a>
                         </div>
                     </div>
 
-                    <!-- Divider: "— or —" -->
-                    <div class="divider">
-                        <span>or</span>
-                    </div>
-
-                    <!-- Blue "Login with Google / Institutional ID" Button -->
-                    <button type="submit" class="btn-google">
-                        <svg viewBox="0 0 24 24">
-                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-                        </svg>
-                        <span>Login with Google</span>
-                    </button>
-
-                    <!-- Red / Coral Solid "Login" Button -->
-                    <button type="submit" class="btn-login">
+                    <!-- Solid Main Login Button (Zero Gradients) -->
+                    <button type="submit" class="btn-main-login">
                         Login
                     </button>
                 </form>
 
-                <!-- Footer Link: "Don't have an account? Sign Up" -->
-                <div class="signup-text">
-                    Don't have an account? <a href="javascript:void(0)" onclick="document.getElementById('email').focus();">Sign Up</a>
+                <!-- Footer Link -->
+                <div class="console-footer-text">
+                    Authorized Personnel Only • <a href="javascript:void(0)" onclick="document.getElementById('email').focus();">Support Desk</a>
                 </div>
             </div>
 
-            <!-- Institutional Agency Round Icons at Bottom (Matching Reference Layout) -->
-            <div class="social-row">
-                <span class="social-btn" title="Judiciary of Uganda">⚖</span>
-                <span class="social-btn" title="Uganda Prisons Service">🏛</span>
-                <span class="social-btn" title="ODPP Directorate of Public Prosecutions">📜</span>
-                <span class="social-btn" title="Legal Aid Services">🛡</span>
+            <!-- Institutional Agency Round Icons at Bottom -->
+            <div class="agency-row">
+                <span class="agency-circle" title="Judiciary of Uganda">⚖</span>
+                <span class="agency-circle" title="Uganda Prisons Service">🏛</span>
+                <span class="agency-circle" title="ODPP Directorate of Public Prosecutions">📜</span>
+                <span class="agency-circle" title="Legal Aid Services">🛡</span>
             </div>
         </div>
 
