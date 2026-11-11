@@ -257,7 +257,7 @@
            RIGHT FORM CONSOLE (Well-fitted, balanced, elegant spacing)
            ------------------------------------------------------------- */
         .form-console {
-            padding: 30px 38px 26px 24px;
+            padding: 36px 42px 28px 30px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -268,57 +268,12 @@
             height: 100%;
         }
 
-        /* Top Bar */
-        .console-top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-
-        .console-logo-link {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            text-decoration: none;
-        }
-
-        .console-logo-img {
-            width: 28px;
-            height: 28px;
-            object-fit: contain;
-        }
-
-        .console-brand-text {
-            font-size: 15.5px;
-            font-weight: 900;
-            color: #4a0e4e;
-            letter-spacing: 0.5px;
-        }
-
-        .console-brand-text span {
-            color: #d97706;
-        }
-
-        .console-ssl-pill {
-            font-size: 11px;
-            font-weight: 600;
-            color: #475569;
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 4px 10px;
-            border-radius: 9999px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
         /* Center Content Wrap - Perfectly Fills Assigned Space */
         .console-center-wrap {
             margin: auto 0;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 22px;
         }
 
         /* Greeting: "Hi Officer / Welcome to IDJTS Luzira Portal" */
@@ -631,21 +586,6 @@
              Direct, scrollable, zero gradients!
              ========================================================= -->
         <div class="form-console">
-            <!-- Top Bar: Logo on Left, Security Pill on Right -->
-            <div class="console-top-bar">
-                <a href="{{ route('login') }}" class="console-logo-link">
-                    <img src="{{ asset('images/judiciary-logo.png') }}" alt="Logo" class="console-logo-img">
-                    <div class="console-brand-text">IDJTS<span>LUZIRA</span></div>
-                </a>
-
-                <div class="console-ssl-pill">
-                    <span>🇺🇬</span>
-                    <span>UG</span>
-                    <span>•</span>
-                    <span>256-Bit SSL</span>
-                </div>
-            </div>
-
             <!-- Center Content: Greeting, Inputs & Action Button (Evenly Fitted) -->
             <div class="console-center-wrap">
                 <!-- Greeting: "Hi Officer / Welcome to IDJTS Luzira Portal" -->
