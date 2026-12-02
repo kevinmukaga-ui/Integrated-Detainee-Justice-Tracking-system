@@ -301,7 +301,7 @@ Choose **one** option.
 2. Create an empty database. Database names are case-sensitive on Linux, so use the same spelling in `.env`.
 
    ```sql
-   CREATE DATABASE idjts_luzira CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE DATABASE idjts-luzira-db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
 3. Open `.env` and set the database block (remove the `#` from the commented lines):
@@ -310,7 +310,7 @@ Choose **one** option.
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
    DB_PORT=3306
-   DB_DATABASE=idjts_Luzira
+   DB_DATABASE=idjts-luzira-db
    DB_USERNAME=root
    DB_PASSWORD=
    ```
@@ -340,7 +340,7 @@ This creates all tables and runs `database/seeders/DatabaseSeeder.php`, which ad
 *Alternative:* if a database dump (`.sql` file) was supplied with the project, you can import it instead of running the seeder:
 
 ```bash
-mysql -u your_mysql_username -p idjts_luzira < idjts_database.sql
+mysql -u your_mysql_username -p idjts-luzira-db < idjts_database.sql
 ```
 
 ### Step 7: Start the application
