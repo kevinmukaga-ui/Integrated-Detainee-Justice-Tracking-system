@@ -547,7 +547,7 @@
                     <h2 class="hero-system-title">IDJTS <span>LUZIRA</span></h2>
                     <div class="hero-system-sub">IDJTS LUZIRA PRISON</div>
                     <p class="hero-system-desc">
-                        Integrated Custodial Tracking & Constitutional Bail Limit Monitoring for Luzira Prison Complex.
+                        Integrated Detaniee justice tracking system for Luzira Prison Complex.
                     </p>
                 </div>
             </div>
@@ -649,7 +649,7 @@
             { name: 'Mutesi Susan', role: 'Court Liaison Officer', avatar: 'MS', email: 'escort@luzira.go.ug' },
             { name: 'Byamukama Tom', role: 'Judiciary Registrar', avatar: 'BT', email: 'court@judiciary.go.ug' },
             { name: 'Joseph Kigozi', role: 'Senior State Attorney', avatar: 'JK', email: 'prosecutor@dpp.go.ug' },
-            { name: 'Diana Namakula', role: 'Legal Aid Counsel', avatar: 'DN', email: 'defense@legalaid.ug' }
+            { name: 'Ishimwe Patience Allen', role: 'Legal Aid Counsel', avatar: 'DN', email: 'defense@legalaid.ug' }
         ];
 
         let currentIdx = 0;

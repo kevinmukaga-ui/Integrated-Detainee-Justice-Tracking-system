@@ -75,7 +75,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'name' => 'Mutesi Susan',
-                'email' => 'court@luzira.go.ug',
+                'email' => 'escort@luzira.go.ug',
                 'role' => 'court_liaison',
                 'station_id' => $murchisonBay->id,
                 'badge_number' => 'UPS-14529',
@@ -83,7 +83,7 @@ class DatabaseSeeder extends Seeder
                 'institution' => 'Uganda Prisons Service - Court Escort Unit',
             ],
             [
-                'name' => 'Ishimwe Patience Allen',
+                'name' => 'Counsel Diana Namakula',
                 'email' => 'it@luzira.go.ug',
                 'role' => 'it_officer',
                 'station_id' => $upperPrison->id,
@@ -93,7 +93,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'name' => 'Byamukama Kagame Tom',
-                'email' => 'registry@judiciary.go.ug',
+                'email' => 'court@judiciary.go.ug',
                 'role' => 'court_registry',
                 'station_id' => null,
                 'badge_number' => 'JUD-CR-904',
@@ -102,7 +102,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'name' => 'State Attorney Joseph Kigozi',
-                'email' => 'prosecution@odpp.go.ug',
+                'email' => 'prosecutor@dpp.go.ug',
                 'role' => 'state_attorney',
                 'station_id' => null,
                 'badge_number' => 'ODPP-AT-112',
@@ -110,8 +110,8 @@ class DatabaseSeeder extends Seeder
                 'institution' => 'Office of the Director of Public Prosecutions (ODPP)',
             ],
             [
-                'name' => 'Counsel Diana Namakula',
-                'email' => 'legalaid@justice.org',
+                'name' => 'Ishimwe Patience Allen',
+                'email' => 'defense@legalaid.ug',
                 'role' => 'legal_aid',
                 'station_id' => null,
                 'badge_number' => 'LAP-UG-309',

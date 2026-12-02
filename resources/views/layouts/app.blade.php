@@ -267,10 +267,10 @@
                                     'admin' => 'Admin (M. Kevin)',
                                     'records_officer' => 'Records (A. Mary)',
                                     'court_liaison' => 'Court Liaison (M. Susan)',
-                                    'it_officer' => 'IT / PMIS (I. Patience)',
+                                    'it_officer' => 'IT / PMIS ( D. Namakula)',
                                     'court_registry' => 'Judiciary (B. Tom)',
                                     'state_attorney' => 'ODPP (J. Kigozi)',
-                                    'legal_aid' => 'Legal Aid (D. Namakula)',
+                                    'legal_aid' => 'Legal Aid (I. Patience)',
                                 ];
                                 $allDemoUsers = \App\Models\User::orderBy('id')->get();
                             @endphp
